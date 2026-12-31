@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- For every module, the engines included (lint reads the lint.xml of the folders above a module). -->
+<lint>
+    <!-- One detector (androidx.fragment's UnsafeFragmentLifecycleObserverDetector) follows calls from method to
+         method without remembering where it has been: on the Android Auto engine it does not end within 45 minutes. -->
+    <issue id="FragmentLiveDataObserve" severity="ignore" />
+    <issue id="FragmentBackPressedCallback" severity="ignore" />
+    <issue id="FragmentAddMenuProvider" severity="ignore" />
+</lint>
