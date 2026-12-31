@@ -36,6 +36,12 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
+      # Robolectric downloads whole Android versions while the tests run: kept, so a network hiccup cannot fail them.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ matrix.name }}-${{ hashFiles('gradle/libs.versions.toml', '**/build.gradle.kts') }}
+          restore-keys: robolectric-${{ matrix.name }}-
       - run: ./gradlew --continue ${{ matrix.task }}
       - if: failure()
         uses: actions/upload-artifact@v4

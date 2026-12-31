@@ -14,7 +14,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [33], application = Application::class)
+@Config(sdk = [29], application = Application::class)
 class SoundAndLightTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
     private fun mayWrite(allowed: Boolean) = shadowOf(app.getSystemService(AppOpsManager::class.java)).setMode(
