@@ -221,6 +221,7 @@ fun SettingsScreen(vm: CarLinkViewModel, onBack: () -> Unit, navigate: (Route) -
             override fun setActAsZLink(on: Boolean) = vm.setActAsZLink(on)
             override fun setTurnBluetoothOn(on: Boolean) = vm.setTurnBluetoothOn(on)
             override fun setStereoCarLinkOff(off: Boolean) = vm.setStereoCarLinkOff(off)
+            override fun setBorrowStereoCarLink(on: Boolean) = vm.setBorrowStereoCarLink(on)
             override fun engineRowsVisible(visible: Boolean) { wantsEngineValues = visible }
             override fun restoreSettings() = runCatching { openBackup.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }
                 .getOrElse { toast(R.string.carlink_backup_failed) }

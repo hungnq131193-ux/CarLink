@@ -120,6 +120,12 @@ private fun LazyListScope.connectionPage(ui: SettingsUi, actions: SettingsAction
             c.stereoCarLinkOff?.let { off ->
                 SwitchRow(stringResource(R.string.carlink_settings_stereo_car_link), off, actions::setStereoCarLinkOff,
                     description = stringResource(R.string.carlink_settings_stereo_car_link_detail))
+                // Frozen for good leaves nothing to pause.
+                if (!off) {
+                    GroupDivider()
+                    SwitchRow(stringResource(R.string.carlink_settings_borrow_car_link), c.borrowStereoCarLink, actions::setBorrowStereoCarLink,
+                        description = stringResource(R.string.carlink_settings_borrow_car_link_detail))
+                }
                 if (ui.otherProjectionApps.isNotEmpty() || c.zLinkInstalled || c.zLinkBridgeOffered) GroupDivider()
             }
             if (c.zLinkInstalled) {
@@ -637,24 +643,4 @@ internal fun methodIcon(method: ConnectionMethod): Int = when (method) {
     ConnectionMethod.CAR_HOTSPOT -> R.drawable.carlink_ic_wifi_tethering
     ConnectionMethod.WIFI_DIRECT -> R.drawable.carlink_ic_p2p
     ConnectionMethod.HEADUNIT_SERVER -> R.drawable.carlink_ic_phone_android
-}
-
-internal fun dayNightIcon(mode: DayNight): Int = when (mode) {
-    DayNight.AUTOMATIC -> R.drawable.carlink_ic_brightness_auto
-    DayNight.SYSTEM -> R.drawable.carlink_ic_android
-    DayNight.DAY -> R.drawable.carlink_ic_light_mode
-    DayNight.NIGHT -> R.drawable.carlink_ic_dark_mode
-    DayNight.SCHEDULE -> R.drawable.carlink_ic_schedule
-}
-
-internal fun themeIcon(mode: ThemeMode): Int = when (mode) {
-    ThemeMode.FOLLOW_SYSTEM -> R.drawable.carlink_ic_brightness_auto
-    ThemeMode.DARK -> R.drawable.carlink_ic_dark_mode
-    ThemeMode.LIGHT -> R.drawable.carlink_ic_light_mode
-}
-
-internal fun layoutIcon(mode: UiProfileMode): Int = when (mode) {
-    UiProfileMode.AUTO -> R.drawable.carlink_ic_devices
-    UiProfileMode.CAR -> R.drawable.carlink_ic_directions_car
-    UiProfileMode.HANDHELD -> R.drawable.carlink_ic_tablet_android
 }

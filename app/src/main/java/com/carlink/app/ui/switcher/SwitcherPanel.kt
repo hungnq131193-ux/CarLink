@@ -59,9 +59,13 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Slider
 import com.carlink.app.R
 import com.carlink.app.switcher.SafeInsets
 import com.carlink.app.switcher.Spot
@@ -126,7 +130,7 @@ data class SwitcherUi(
     val otherPhones: List<PairedPhone> = emptyList(),
     /** UI only: the kinds of phone plugged in by USB, for "USB cable" under a phone. */
     val usbKinds: Set<PhoneKind> = emptySet(),
-    val interfaceSize: InterfaceSize = InterfaceSize.MEDIUM,
+    val interfaceSize: InterfaceSize = InterfaceSize.DEFAULT,
     /** Sizes that would show larger right now; null = all (Android Auto upright on a tablet stops at Medium). */
     val sizesThatGrow: List<InterfaceSize>? = null,
     /** The picture's size as a percent (100 % = Small): Smaller and Larger step from it. */
@@ -136,6 +140,10 @@ data class SwitcherUi(
     val sizePending: Boolean = false,
     /** The screen dimmer's step (0 = off), an index into switcher/ScreenDimmer.ALPHAS. */
     val dimmer: Int = 0,
+    /** The playing stream's volume in percent (switcher/SoundAndLight); null hides Volume. */
+    val volume: Int? = null,
+    /** The screen's brightness in percent; null until Android lets CarLink change it (Brightness then asks). */
+    val brightness: Int? = null,
     val page: SwitcherPage = SwitcherPage.MAIN,
     /** The phone [SwitcherPage.CONFIRM_SWITCH] asks about. */
     val confirmPhone: PairedPhone? = null,
@@ -149,6 +157,11 @@ interface SwitcherActions {
     fun askSwitch(phone: PairedPhone) {}
     fun switchTo(phone: PairedPhone) {}
     fun setDimmer(level: Int) {}
+    fun setVolume(percent: Int) {}
+    fun toggleMute() {}
+    fun setBrightness(percent: Int) {}
+    /** Opens Android's page that lets CarLink change the brightness. */
+    fun allowBrightness() {}
     fun setInterfaceSize(size: InterfaceSize) {}
     /** Smaller / Larger: [percent] (100 % = Small) as Settings' Custom size, applied live where the session can. */
     fun setSizePercent(percent: Int) {}
@@ -346,12 +359,22 @@ private fun phoneSub(phone: PairedPhone, ui: SwitcherUi): String {
     return "$kind · ${stringResource(if (plugged) R.string.carlink_transport_usb_cable else R.string.carlink_transport_wireless)}"
 }
 
-/** Home's dock cells, two by two: Dimmer (its levels inline), Picture size, the stereo's apps, and CarLink. */
+/** Volume and Brightness side by side, then Home's dock cells, two by two: Dimmer (its levels inline), Picture size, the stereo's apps, and CarLink. */
 @Composable
 private fun MiniDock(ui: SwitcherUi, actions: SwitcherActions) {
     val s = flowSizes
     val gap = 8.dp
     Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+            ui.volume?.let { LevelTile(Modifier.weight(1f), R.drawable.carlink_ic_volume_up, stringResource(R.string.carlink_switcher_volume), it,
+                actions::setVolume, onIcon = actions::toggleMute, iconLabel = stringResource(R.string.carlink_switcher_mute)) }
+            if (ui.brightness != null) LevelTile(Modifier.weight(1f), R.drawable.carlink_ic_brightness_medium,
+                stringResource(R.string.carlink_switcher_brightness), ui.brightness, actions::setBrightness)
+            else Tile(Modifier.weight(1f).height(levelHeight()), actions::allowBrightness) {
+                DockCellBody(R.drawable.carlink_ic_brightness_medium, stringResource(R.string.carlink_switcher_brightness),
+                    stringResource(R.string.carlink_switcher_brightness_allow), false, Modifier.padding(horizontal = 14.dp))
+            }
+        }
         Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(gap)) {
             Tile(Modifier.weight(1f)) {
                 Column(Modifier.padding(horizontal = 6.dp, vertical = 8.dp)) {
@@ -379,6 +402,31 @@ private fun MiniDock(ui: SwitcherUi, actions: SwitcherActions) {
                 DockCellBody(R.drawable.carlink_ic_home, stringResource(R.string.app_name),
                     stringResource(R.string.carlink_switcher_open), false, Modifier.padding(horizontal = 14.dp))
             }
+        }
+    }
+}
+
+@Composable
+private fun levelHeight(): Dp = flowSizes.kvRow * 1.25f
+
+/** Volume or Brightness: its icon (a button with [onIcon]: mute) and a slider, on a dock cell. */
+@Composable
+private fun LevelTile(modifier: Modifier, @DrawableRes icon: Int, name: String, percent: Int, onSet: (Int) -> Unit,
+                      onIcon: (() -> Unit)? = null, iconLabel: String? = null) {
+    val c = flowColors
+    val s = flowSizes
+    // The finger's level while it moves: the system's answer comes back in the stereo's own steps.
+    var dragged by remember { mutableStateOf<Float?>(null) }
+    Tile(modifier.height(levelHeight())) {
+        Row(Modifier.fillMaxWidth().padding(end = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.fillMaxHeight().width(s.icon + 24.dp).then(if (onIcon == null) Modifier
+                else Modifier.flowFocus().clickable(role = Role.Button, onClickLabel = iconLabel, onClick = onIcon)),
+                contentAlignment = Alignment.Center) {
+                Icon(painterResource(icon), iconLabel, Modifier.size(s.icon), tint = if (percent > 0) c.fg else c.dim)
+            }
+            Slider(dragged ?: percent.toFloat(), { dragged = it; if (it.roundToInt() != percent) onSet(it.roundToInt()) },
+                Modifier.weight(1f).semantics { contentDescription = name }, valueRange = 0f..100f, onValueChangeFinished = { dragged = null },
+                colors = SliderDefaults.colors(thumbColor = c.acc, activeTrackColor = c.acc, inactiveTrackColor = c.line))
         }
     }
 }

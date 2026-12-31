@@ -25,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.dp
 import com.carlink.app.R
 import com.carlink.app.ui.components.isolate
 import com.carlink.app.ui.components.phoneTitle
@@ -118,11 +117,3 @@ internal fun ForgetRepairDialog(phones: List<PairedPhone>, initial: PairedPhone?
 /** The phone a failure was about: the paired phone of that name, else Home's default one. */
 internal fun failedPhone(ui: HomeUi): PairedPhone? =
     ui.home.phones.firstOrNull { com.carlink.core.detect.PhonesRepository.isSessionPhone(it, ui.home.link) } ?: ui.home.usualPhone
-
-/** A "Forget and re-pair" glass button that asks first. */
-@Composable
-internal fun RepairButton(phone: PairedPhone, onRepair: (PairedPhone) -> Unit) {
-    var asking by rememberSaveable { mutableStateOf(false) }
-    GlassButton(stringResource(R.string.carlink_repair_action), { asking = true }, icon = R.drawable.carlink_ic_bluetooth_searching)
-    if (asking) ForgetRepairDialog(listOf(phone), phone, { asking = false; onRepair(it) }, { asking = false })
-}

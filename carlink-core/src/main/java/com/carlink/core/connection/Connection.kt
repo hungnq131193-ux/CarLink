@@ -315,6 +315,7 @@ object Connection {
                 val kind = DeviceEnvironment.carPlayRoute(app, plan)
                 route.enabled = kind != null
                 kind?.let { route.kind = it }
+                if (kind == com.shilapi.xcertplay.transport.ModuleIap2Route.Kind.FYT_RF_SERIAL) StereoCarLink.borrow(app)
                 // FYT's own Car Link app reads the same port; two readers split the iPhone's bytes.
                 // Asked again at each open: FYT's com.syu.ms can start a force-stopped one again (#126).
                 route.refusal = if (kind == com.shilapi.xcertplay.transport.ModuleIap2Route.Kind.FYT_RF_SERIAL) {
@@ -336,6 +337,7 @@ object Connection {
                 val moduleRoute = DeviceEnvironment.androidAutoRoute(app, plan)
                 if (moduleRoute != null && plan.transport == com.carlink.core.core.Transport.WIRELESS) {
                     com.carlink.core.diagnostics.EventLog.add("CarLink", "Android Auto Bluetooth through the stereo's module: $moduleRoute (experimental)")
+                    if (moduleRoute == com.andrerinas.openheadunit.connection.ExternalBtTransportPolicy.Route.BLINK) StereoCarLink.borrow(app)
                 }
                 val values = AaSessionSettings.values(settings, plan.transport, plan.path, profile,
                     carName = CarLinkCore.config.accessoryName, panelDensityDpi = app.resources.displayMetrics.densityDpi, wifi = wifi,

@@ -205,9 +205,6 @@ object SetupPermissions {
     fun runtimePermissions(sdk: Int = Build.VERSION.SDK_INT): List<String> =
         (connectionPermissions(sdk) + DevicePreflight.laterPermissions(sdk)).distinct()
 
-    fun missingIn(permissions: List<SetupPermission>, group: SetupGroup): List<SetupPermission> =
-        permissions.filter { it.item.group == group && !it.granted }
-
     /**
      * What Home's "Finish setup" card counts: what was skipped or refused that never blocks a
      * connection (microphone, notifications, background, overlay). The cable link consent is Home's
@@ -259,7 +256,7 @@ data class SetupUi(
     /** Opened from Home's "Pair a phone" after setup: only the pairing step, without the wizard's frame. */
     val pairOnly: Boolean = false,
     /** The connected phone's interface size (CarPlay's when none is known), offered on [SetupStep.DONE]. */
-    val interfaceSize: InterfaceSize = InterfaceSize.MEDIUM,
+    val interfaceSize: InterfaceSize = InterfaceSize.DEFAULT,
     /** The engine whose size alone the size step sets ([com.carlink.core.settings.UnifiedSettings.setupSizeEngineOnly]); null: both. */
     val sizeEngineOnly: com.carlink.core.core.Engine? = null,
     /** Enabled vendor projection apps that take the phone first (ZLink, FYT's Car Link), by name. */

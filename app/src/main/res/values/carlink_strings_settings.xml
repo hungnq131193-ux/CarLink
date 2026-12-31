@@ -131,8 +131,8 @@
     <string name="carlink_settings_size_large">Large</string>
     <string name="carlink_settings_size_default">Default</string>
     <string name="carlink_settings_size_extra_large">Extra large</string>
-    <string name="carlink_settings_size_small_detail">More fits on the screen</string>
-    <string name="carlink_settings_size_medium_detail">Recommended</string>
+    <string name="carlink_settings_size_small_detail">More fits on the screen (default)</string>
+    <string name="carlink_settings_size_medium_detail">Larger text and buttons</string>
     <string name="carlink_settings_size_large_detail">Easier to read and tap</string>
     <string name="carlink_settings_size_extra_large_detail">For a screen far from the driver</string>
     <string name="carlink_settings_daynight">Day and night</string>
@@ -262,7 +262,6 @@
     <!-- Fewer visual effects, for a slow head unit. -->
     <string name="carlink_settings_rendering_lite">Lite</string>
     <!-- %1$s = Full or Lite -->
-    <string name="carlink_settings_rendering_auto_value">Automatic · %1$s</string>
     <string name="carlink_settings_rendering_auto_detail_lite">Lite on this device, which has little memory or processor power</string>
     <string name="carlink_settings_rendering_auto_detail_full">Full on this device</string>
     <string name="carlink_settings_carlink_size">CarLink text size</string>
@@ -421,6 +420,8 @@
     <!-- FYT stereos: their own app "Car Link 2.0" (com.syu.carlink), switched off and on through the stereo's own ADB or root (connection/StereoCarLink). -->
     <string name="carlink_settings_stereo_car_link">Freeze the stereo’s Car Link 2.0</string>
     <string name="carlink_settings_stereo_car_link_detail">Turns it off until you unfreeze it here. While it is on, it uses the stereo’s Bluetooth module, and CarLink can’t connect wirelessly through it. While it is frozen, its own CarPlay and Android Auto don’t work. The stereo may ask to allow debugging. Unfreeze it before you uninstall CarLink.</string>
+    <string name="carlink_settings_borrow_car_link">Pause Car Link 2.0 only while connected</string>
+    <string name="carlink_settings_borrow_car_link_detail">CarLink switches it off as it connects through the stereo’s Bluetooth module, and on again about 30 seconds after it disconnects. Turn this off and wait for that before you uninstall CarLink.</string>
     <string name="carlink_stereo_car_link_restart_title">Restart the stereo</string>
     <string name="carlink_stereo_car_link_restart">Car Link 2.0 is frozen, but it keeps running until the stereo restarts.</string>
     <string name="carlink_stereo_car_link_approve_title">Allow debugging</string>

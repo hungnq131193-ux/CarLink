@@ -203,6 +203,7 @@ object SwitcherController {
         val active = state as? SessionState.Active
         // Any reconnect starts with the saved size, so nothing is waiting any more.
         if (active?.phase != SessionState.Phase.Connected) sizePending = false
+        if (active == null) SoundAndLight.onSessionOver(app)
         when {
             active?.phase == SessionState.Phase.Connected -> {
                 connectedRequest = active.request
@@ -383,6 +384,9 @@ object SwitcherController {
             sizeRange = if (engine == Engine.CARPLAY) CarPlaySettingsPolicy.CUSTOM_PERCENT_RANGE else AaSessionSettings.CUSTOM_PERCENT_RANGE,
             sizePending = sizePending,
             dimmer = ScreenDimmer.level,
+            // Sound through the car's Bluetooth plays outside this screen's volume.
+            volume = if (settings.soundThroughCarBluetooth) null else SoundAndLight.volume(app),
+            brightness = SoundAndLight.brightness(app),
             wheel = wheel,
         )
     }
@@ -504,6 +508,26 @@ object SwitcherController {
                 panel?.restack()
             }
             panelUi = panelUi?.copy(dimmer = ScreenDimmer.level)
+        }
+
+        override fun setVolume(percent: Int) {
+            SoundAndLight.setVolume(app, percent)
+            panelUi = panelUi?.copy(volume = SoundAndLight.volume(app))
+        }
+
+        override fun toggleMute() {
+            SoundAndLight.toggleMute(app)
+            panelUi = panelUi?.copy(volume = SoundAndLight.volume(app))
+        }
+
+        override fun setBrightness(percent: Int) {
+            SoundAndLight.setBrightness(app, percent)
+            panelUi = panelUi?.copy(brightness = SoundAndLight.brightness(app))
+        }
+
+        override fun allowBrightness() {
+            closePanel()
+            SoundAndLight.askForBrightness(app)
         }
 
         override fun setInterfaceSize(size: InterfaceSize) {

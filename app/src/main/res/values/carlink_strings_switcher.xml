@@ -41,6 +41,13 @@
     <!-- Name of a plugged-in phone that did not report one. -->
     <string name="carlink_switcher_phone_fallback">the new phone</string>
     <!-- Makes the whole screen darker at night. -->
+    <!-- Volume and Brightness (#161): the stereo's own. -->
+    <string name="carlink_switcher_volume">Volume</string>
+    <!-- The speaker icon beside Volume, as a button. -->
+    <string name="carlink_switcher_mute">Mute or unmute</string>
+    <string name="carlink_switcher_brightness">Brightness</string>
+    <!-- Under Brightness before Android allows it: tapping opens Android's own page. -->
+    <string name="carlink_switcher_brightness_allow">Tap to allow</string>
     <string name="carlink_switcher_dimmer">Dimmer</string>
     <string name="carlink_switcher_dimmer_off">Off</string>
 </resources>

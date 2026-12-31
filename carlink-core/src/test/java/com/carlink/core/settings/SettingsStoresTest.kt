@@ -190,7 +190,7 @@ class SettingsStoresTest {
         val loaded = UnifiedSettingsStore(app).load()
         assertEquals(ConnectionMethod.AUTOMATIC, loaded.connectionMethod)
         assertEquals(Picture.AUTOMATIC, loaded.picture)
-        assertEquals(InterfaceSize.MEDIUM, loaded.interfaceSize)
+        assertEquals(InterfaceSize.DEFAULT, loaded.interfaceSize)
         assertEquals(DayNight.AUTOMATIC, loaded.dayNight)
     }
 

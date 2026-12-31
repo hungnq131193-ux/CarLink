@@ -49,7 +49,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.carlink.app.R
-import com.carlink.app.ui.components.engineName
 import com.carlink.app.ui.components.focusRing
 import com.carlink.app.ui.flow.FlowSegmented
 import com.carlink.app.ui.flow.FlowSwitch
@@ -59,7 +58,6 @@ import com.carlink.app.ui.flow.flowSizes
 import com.carlink.app.ui.flow.flowText
 import com.carlink.app.ui.theme.CarLinkTokens
 import com.carlink.app.ui.theme.UiProfile
-import com.carlink.core.core.Engine
 
 /*
  * Settings building blocks in Concept E (concepts/E/build.py `srow`): flat rows on the ground,
@@ -120,13 +118,6 @@ internal fun GroupHeader(text: String, color: Color = flowColors.dim, @DrawableR
         }
         Text(text, style = flowText(flowSizes.label), color = color, maxLines = 2)
     }
-}
-
-/** "CARPLAY" / "ANDROID AUTO" header with the engine's glyph. */
-@Composable
-internal fun EngineHeader(engine: Engine, color: Color? = null) {
-    GroupHeader(engineName(engine), color = color ?: flowColors.dim,
-        icon = if (engine == Engine.CARPLAY) R.drawable.carlink_ic_phone_iphone else R.drawable.carlink_ic_android)
 }
 
 /** A rounded glass tile with a glyph: the leading mark of a row (the switcher's lists). */
@@ -350,10 +341,4 @@ internal fun RailTile(title: String, @DrawableRes icon: Int, selected: Boolean, 
             maxLines = 1, overflow = TextOverflow.Ellipsis)
         if (trailingIcon != null) Icon(painterResource(trailingIcon), null, Modifier.size(s.icon * 0.8f), tint = c.faint)
     }
-}
-
-/** A round glass icon button (back, close). */
-@Composable
-internal fun RoundGlassButton(@DrawableRes icon: Int, contentDescription: String, onClick: () -> Unit) {
-    com.carlink.app.ui.premium.RoundGlassIconButton(icon, contentDescription, onClick)
 }

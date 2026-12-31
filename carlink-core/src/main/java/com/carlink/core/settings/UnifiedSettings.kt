@@ -19,9 +19,9 @@ data class UnifiedSettings(
     val moreWifis: List<WifiDetails> = emptyList(),
     val picture: Picture = Picture.AUTOMATIC,
     /** CarPlay's size. Each engine keeps its own: the same step rarely suits both phones on one screen (#97). */
-    val interfaceSize: InterfaceSize = InterfaceSize.MEDIUM,
+    val interfaceSize: InterfaceSize = InterfaceSize.DEFAULT,
     /** Android Auto's size; until it is saved once, the size both engines shared before. */
-    val androidAutoSize: InterfaceSize = InterfaceSize.MEDIUM,
+    val androidAutoSize: InterfaceSize = InterfaceSize.DEFAULT,
     val dayNight: DayNight = DayNight.AUTOMATIC,
     /** Minutes after midnight, for [DayNight.SCHEDULE]. */
     val nightStartMinute: Int = 19 * 60,
@@ -117,7 +117,14 @@ enum class ConnectionMethod { AUTOMATIC, SAME_WIFI, CAR_HOTSPOT, WIFI_DIRECT, HE
 enum class Picture { AUTOMATIC, BEST, BALANCED, LIGHT, CUSTOM }
 
 /** [EXTRA_LARGE] for screens read from further away (GitHub #83); [CUSTOM] when Advanced set exact per-engine values. */
-enum class InterfaceSize { SMALL, MEDIUM, LARGE, EXTRA_LARGE, CUSTOM }
+enum class InterfaceSize {
+    SMALL, MEDIUM, LARGE, EXTRA_LARGE, CUSTOM;
+
+    companion object {
+        /** Until the driver chooses: the most map and the most apps on the screen. */
+        val DEFAULT = SMALL
+    }
+}
 
 /** [SYSTEM]: Android's dark theme, which many stereos switch with the headlights, and nothing else. */
 enum class DayNight { AUTOMATIC, SYSTEM, DAY, NIGHT, SCHEDULE }
@@ -144,9 +151,9 @@ class UnifiedSettingsStore(context: Context) {
         homeWifi = savedWifis.firstOrNull() ?: WifiDetails(),
         moreWifis = savedWifis.drop(1),
         picture = enumOr(prefs.getString("picture", null), Picture.AUTOMATIC),
-        interfaceSize = enumOr(prefs.getString("interface_size", null), InterfaceSize.MEDIUM),
+        interfaceSize = enumOr(prefs.getString("interface_size", null), InterfaceSize.DEFAULT),
         androidAutoSize = enumOr(prefs.getString("android_auto_size", null) ?: prefs.getString("interface_size", null),
-            InterfaceSize.MEDIUM),
+            InterfaceSize.DEFAULT),
         dayNight = enumOr(prefs.getString("day_night", null), DayNight.AUTOMATIC),
         nightStartMinute = prefs.getInt("night_start", 19 * 60),
         nightEndMinute = prefs.getInt("night_end", 7 * 60),

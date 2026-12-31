@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="carlink_core_usb_always_hint">Chọn “Luôn luôn” cho CarLink trong hộp thoại USB để iPhone kết nối mà không hỏi lại.</string>
+    <string name="carlink_core_ipad_no_carplay">iPad và iPod không chạy được CarPlay. Hãy cắm iPhone.</string>
+    <string name="carlink_core_wifi_direct_restarted">Đầu xe này đã khởi động lại khi dùng Wi-Fi Direct. Nếu còn lặp lại, hãy dùng hotspot của xe.</string>
+    <string name="carlink_core_phone_android">Điện thoại Android</string>
+    <string name="carlink_core_phone_of_maker">Điện thoại %1$s</string>
+    <string name="carlink_core_last_used">dùng gần nhất</string>
+</resources>

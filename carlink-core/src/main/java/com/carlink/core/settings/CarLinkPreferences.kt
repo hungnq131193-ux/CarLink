@@ -29,13 +29,6 @@ class CarLinkPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_START_ON_BOOT, false)
         set(value) = prefs.edit().putBoolean(KEY_START_ON_BOOT, value).apply()
 
-    /**
-     * "Wireless through the stereo's Bluetooth module (experimental)": where this stereo's
-     * Bluetooth is an external module (detect/ExternalBluetoothProbe), CarLink stops blocking
-     * wireless and wireless Android Auto runs its handshake through the module
-     * (DeviceEnvironment.moduleRoute). Off by default: untested on hardware. It replaced "Try
-     * wireless on this stereo anyway" and keeps its key.
-     */
     /** Settings › Connection › Root mode (advanced): grants and projection tweaks through `su` (RootMode). */
     var rootMode: Boolean
         get() = prefs.getBoolean(KEY_ROOT_MODE, false)
@@ -64,6 +57,19 @@ class CarLinkPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_STEREO_CAR_LINK_OFF, false)
         set(value) = prefs.edit().putBoolean(KEY_STEREO_CAR_LINK_OFF, value).apply()
 
+    /** Settings › Connection › "Pause Car Link 2.0 only while connected" (connection/StereoCarLink.borrow). */
+    var borrowStereoCarLink: Boolean
+        get() = prefs.getBoolean(KEY_BORROW_STEREO_CAR_LINK, false)
+        set(value) = prefs.edit().putBoolean(KEY_BORROW_STEREO_CAR_LINK, value).apply()
+
+    /**
+     * CarLink paused the stereo's Car Link 2.0 for a session and still owes switching it on again.
+     * Written with commit() before the pause: a kill right after it must find it.
+     */
+    var stereoCarLinkBorrowed: Boolean
+        get() = prefs.getBoolean(KEY_STEREO_CAR_LINK_BORROWED, false)
+        set(value) { prefs.edit().putBoolean(KEY_STEREO_CAR_LINK_BORROWED, value).commit() }
+
     /** Settings › Connection › "Act as zLink for the stereo" (FYT units only, connection/FytZLinkBridge). */
     var actAsZLink: Boolean
         get() = prefs.getBoolean(KEY_ACT_AS_ZLINK, true)
@@ -77,8 +83,6 @@ class CarLinkPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_FYT_LINK_CUT, false)
         set(value) { prefs.edit().putBoolean(KEY_FYT_LINK_CUT, value).commit() }
 
-    // On by default (2026-11-04): a stereo with an external module connects wirelessly through it
-    // out of the box, CarPlay included; the driver can still turn it off (Settings › Connection).
     /**
      * The driver chose this screen's own (Android) Bluetooth over a detected external module (Home's
      * Bluetooth chip). CarLink then treats the stereo as one without a module.
@@ -97,6 +101,13 @@ class CarLinkPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_USE_STEREO_BT, false)
         set(value) = prefs.edit().putBoolean(KEY_USE_STEREO_BT, value).apply()
 
+    /**
+     * "Wireless through the stereo's Bluetooth module (experimental)": where this stereo's
+     * Bluetooth is an external module (detect/ExternalBluetoothProbe), CarLink stops blocking
+     * wireless and wireless Android Auto runs its handshake through the module
+     * (DeviceEnvironment.moduleRoute), CarPlay included. On by default (2026-11-04). It replaced "Try
+     * wireless on this stereo anyway" and keeps its key.
+     */
     var wirelessOnExternalBluetooth: Boolean
         get() = prefs.getBoolean(KEY_WIRELESS_EXTERNAL_BT, true)
         set(value) = prefs.edit().putBoolean(KEY_WIRELESS_EXTERNAL_BT, value).apply()
@@ -128,6 +139,8 @@ class CarLinkPreferences(context: Context) {
         private const val KEY_AA_ON_SCREEN = "android_auto_on_screen"
         private const val KEY_PAUSE_ZLINK = "pause_zlink"
         private const val KEY_STEREO_CAR_LINK_OFF = "stereo_car_link_off"
+        private const val KEY_BORROW_STEREO_CAR_LINK = "borrow_stereo_car_link"
+        private const val KEY_STEREO_CAR_LINK_BORROWED = "stereo_car_link_borrowed"
         private const val KEY_ACT_AS_ZLINK = "act_as_zlink"
         private const val KEY_FYT_LINK_CUT = "fyt_phone_link_cut"
         private const val KEY_PAUSED_AT = "auto_connect_paused_at"

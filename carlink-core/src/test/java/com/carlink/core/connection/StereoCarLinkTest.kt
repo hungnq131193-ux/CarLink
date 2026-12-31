@@ -61,4 +61,39 @@ class StereoCarLinkTest {
         assertEquals("force stop is not the switch", false, StereoCarLink.off(State.STOPPED))
         assertEquals(true, StereoCarLink.off(State.DISABLED_PERSISTENT))
     }
+
+    private val marks = mutableListOf<Boolean>()
+
+    private fun borrow(vararg after: Pair<State, Result>): Result? {
+        val steps = after.toMutableList()
+        return StereoCarLink.borrow({ now }, { marks += it }) { steps.removeAt(0).let { (state, result) -> now = state; result } }
+    }
+
+    @Test fun aPauseIsOwedBackBeforeItHappens() {
+        val order = mutableListOf<String>()
+        StereoCarLink.borrow({ now }, { order += "mark $it" }) { off -> order += "off $off"; now = State.DISABLED; Result.DONE }
+        assertEquals(listOf("mark true", "off true"), order)
+    }
+
+    @Test fun aPauseThatDidNotWorkOwesNothing() {
+        assertEquals(Result.NOT_APPROVED, borrow(State.ENABLED to Result.NOT_APPROVED))
+        assertEquals(listOf(true, false), marks)
+    }
+
+    @Test fun aPersistentAppIsPutBackAtOnce() {
+        assertEquals(Result.RESTART, borrow(State.DISABLED_PERSISTENT to Result.RESTART, State.ENABLED to Result.DONE))
+        assertEquals(listOf(true, false), marks)
+        // Still off because switching it on failed: it stays owed.
+        marks.clear(); now = State.ENABLED
+        borrow(State.DISABLED_PERSISTENT to Result.RESTART, State.DISABLED_PERSISTENT to Result.REFUSED)
+        assertEquals(listOf(true), marks)
+    }
+
+    @Test fun whatTheDriverFrozeIsNotBorrowed() {
+        now = State.DISABLED
+        assertEquals(null, borrow())
+        now = State.ABSENT
+        assertEquals(null, borrow())
+        assertEquals(emptyList<Boolean>(), marks)
+    }
 }

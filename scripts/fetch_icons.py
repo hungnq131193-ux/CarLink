@@ -19,25 +19,25 @@ OUT = Path(__file__).resolve().parent.parent / "app/src/main/res/drawable"
 # name -> needs a filled variant
 ICONS = {
     "phone_iphone": False, "phone_android": False, "smartphone": False, "device_unknown": False,
-    "usb": False, "usb_off": False, "wifi": False, "wifi_off": False, "wifi_tethering": False,
+    "usb": False, "wifi": False, "wifi_tethering": False,
     "bluetooth": False, "bluetooth_disabled": False, "devices": False, "cable": False,
-    "link": True, "link_off": False, "check_circle": True, "check": False, "error": True,
+    "link": False, "link_off": False, "check_circle": True, "check": False, "error": True,
     "warning": True, "info": True, "help": False, "lock": False, "sync": False, "schedule": False,
     "radio_button_unchecked": False, "radio_button_checked": False,
-    "settings": True, "home": True, "arrow_back": False, "arrow_forward": False, "close": False,
-    "chevron_right": False, "more_vert": False, "add": False, "remove": False, "delete": False, "search": False,
-    "display_settings": True, "volume_up": True, "navigation": True, "directions_car": True,
-    "tune": True, "monitor_heart": True, "science": True, "dashboard": True,
+    "settings": False, "home": False, "arrow_back": False, "arrow_forward": False, "close": False,
+    "chevron_right": False, "add": False, "delete": False, "search": False,
+    "display_settings": False, "volume_up": False, "navigation": False, "directions_car": False,
+    "tune": False, "monitor_heart": False,
     "refresh": False, "restart_alt": False, "graphic_eq": False, "ios_share": False, "qr_code_2": False,
-    "translate": False, "brightness_auto": False, "dark_mode": False, "light_mode": False,
+    "translate": False, "brightness_auto": False, "light_mode": False, "brightness_medium": False,
     "mic": False, "location_on": False, "notifications": False, "battery_charging_full": False,
-    "layers": False, "terminal": False, "play_arrow": True, "eject": False, "stop_circle": False,
-    "open_in_new": False, "keyboard": False, "open_with": False, "text_fields": False,
+    "layers": False, "terminal": False, "play_arrow": False,
+    "open_in_new": False,
     # Onboarding (DESIGN_SPEC §6.4)
-    "local_parking": False, "wifi_find": False, "tablet_android": False, "aspect_ratio": False,
-    "android": False, "power_settings_new": False, "p2p": False, "bluetooth_searching": False,
+    "wifi_find": False, "tablet_android": False, "aspect_ratio": False,
+    "android": False, "p2p": False, "bluetooth_searching": False,
     # Home and Connecting (DESIGN_SPEC §6.1, §6.2)
-    "expand_more": False, "expand_less": False, "pause_circle": False,
+    "expand_more": False, "expand_less": False,
     # Phones list: change a phone's type
     "edit": False,
     # Diagnostics and About

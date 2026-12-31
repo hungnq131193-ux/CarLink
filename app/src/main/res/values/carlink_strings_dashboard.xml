@@ -425,7 +425,7 @@
     <string name="carlink_home_error_wifi_details_title_named">“%1$s” needs its password</string>
     <string name="carlink_home_error_car_link_title">The stereo’s Bluetooth is busy or blocked</string>
     <!-- "Car Link" is the name of the stereo's own app. -->
-    <string name="carlink_home_error_car_link_freeze_body">Its own Car Link 2.0 may be using it. Freeze it, and CarLink connects again. To unfreeze it: Settings › Connection.</string>
+    <string name="carlink_home_error_car_link_pause_body">Its own Car Link 2.0 may be using it. CarLink can pause it while you are connected and switch it on again afterwards.</string>
     <string name="carlink_home_fix_direct_once">Use Wi-Fi Direct once</string>
     <!-- %1$s: the saved connection type, for example Same Wi-Fi. -->
     <string name="carlink_home_fix_direct_once_sub">%1$s stays your choice</string>
@@ -448,8 +448,8 @@
     <string name="carlink_home_fix_type_sub">It is set to %1$s</string>
     <string name="carlink_home_fix_light_picture">Use Light picture</string>
     <string name="carlink_home_fix_picture_settings">Picture settings</string>
-    <string name="carlink_home_fix_freeze_car_link">Freeze Car Link 2.0</string>
-    <string name="carlink_home_fix_freezing_car_link">Freezing Car Link 2.0…</string>
+    <string name="carlink_home_fix_pause_car_link">Pause Car Link 2.0 and connect</string>
+    <string name="carlink_home_fix_pausing_car_link">Pausing Car Link 2.0…</string>
     <string name="carlink_home_fix_steps">Show the steps</string>
     <!-- "App page": Android's App info screen for CarLink. -->
     <string name="carlink_home_fix_app_page">Open CarLink’s app page</string>

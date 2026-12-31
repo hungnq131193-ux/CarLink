@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notification_channel_launch">Mở CarLink</string>
+    <string name="notification_phone_ready">%1$s đang ở gần. Chạm để kết nối.</string>
+    <string name="notification_open">Chạm để mở CarLink.</string>
+    <string name="carlink_notification_channel_android_auto">Kết nối Android Auto</string>
+    <string name="carlink_back">Quay lại</string>
+    <string name="carlink_transport_wireless">Không dây</string>
+    <string name="carlink_transport_cable">Cáp</string>
+    <string name="carlink_transport_usb_cable">Cáp USB</string>
+    <string name="carlink_transport_plugged_in">Đã cắm (USB)</string>
+    <string name="carlink_state_on">Bật</string>
+    <string name="carlink_state_off">Tắt</string>
+    <string name="carlink_state_selected">Đã chọn</string>
+</resources>

@@ -3,7 +3,7 @@ description: JDK 25, the SDK parts and NDKs the engines pin, and Gradle's cache
 runs:
   using: composite
   steps:
-    - uses: actions/setup-java@v4
+    - uses: actions/setup-java@v5
       with: { distribution: temurin, java-version: '25' }
     - uses: android-actions/setup-android@v3
       with: { packages: platform-tools, log-accepted-android-sdk-licenses: false }

@@ -94,11 +94,8 @@ val InterDisplay = FontFamily(Font(R.font.carlink_inter_display_semibold, FontWe
 object CarMotion {
     val Standard = CubicBezierEasing(0.2f, 0f, 0f, 1f)
     val EmphasizedDecelerate = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
-    val EmphasizedAccelerate = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
-    const val PRESS = 90
     const val SHORT = 150
     const val MEDIUM = 250
-    const val LONG = 350
     const val THEME = 300
 }
 

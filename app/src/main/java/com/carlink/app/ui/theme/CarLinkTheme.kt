@@ -31,10 +31,7 @@ enum class WidthClass { COMPACT, MEDIUM, EXPANDED, LARGE }
 /** Height classes; a short window (split screen, ultrawide) stacks less. */
 enum class HeightClass { COMPACT, MEDIUM, EXPANDED }
 
-data class WindowLayout(val width: WidthClass, val height: HeightClass, val widthDp: Dp, val heightDp: Dp) {
-    val isTwoPane: Boolean get() = width >= WidthClass.EXPANDED && heightDp >= 400.dp
-    val isLandscape: Boolean get() = widthDp > heightDp
-}
+data class WindowLayout(val width: WidthClass, val height: HeightClass, val widthDp: Dp, val heightDp: Dp)
 
 val LocalWindowLayout = staticCompositionLocalOf {
     WindowLayout(WidthClass.COMPACT, HeightClass.MEDIUM, 400.dp, 800.dp)

@@ -144,6 +144,8 @@ interface SettingsActions {
     fun setTurnBluetoothOn(on: Boolean) {}
     /** "Freeze the stereo's Car Link 2.0" (connection/StereoCarLink): the car may ask to allow debugging. */
     fun setStereoCarLinkOff(off: Boolean) {}
+    /** "Pause Car Link 2.0 only while connected" (connection/StereoCarLink.borrow). */
+    fun setBorrowStereoCarLink(on: Boolean) {}
     /** An Advanced view is open (true) or closed: the engines' values are read only while one is. */
     fun engineRowsVisible(visible: Boolean) {}
 }
@@ -184,17 +186,6 @@ internal val SettingsCategory.icon: Int
         SettingsCategory.NAVIGATION -> R.drawable.carlink_ic_navigation
         SettingsCategory.CAR -> R.drawable.carlink_ic_directions_car
         SettingsCategory.GENERAL -> R.drawable.carlink_ic_tune
-    }
-
-@get:DrawableRes
-internal val SettingsCategory.selectedIcon: Int
-    get() = when (this) {
-        SettingsCategory.CONNECTION -> R.drawable.carlink_ic_link_filled
-        SettingsCategory.DISPLAY -> R.drawable.carlink_ic_display_settings_filled
-        SettingsCategory.SOUND -> R.drawable.carlink_ic_volume_up_filled
-        SettingsCategory.NAVIGATION -> R.drawable.carlink_ic_navigation_filled
-        SettingsCategory.CAR -> R.drawable.carlink_ic_directions_car_filled
-        SettingsCategory.GENERAL -> R.drawable.carlink_ic_tune_filled
     }
 
 /** The bottom sheets Settings opens; saved by [key] so a rotation keeps the sheet open. */
@@ -374,14 +365,6 @@ internal fun renderingLabelRes(mode: com.carlink.app.ui.theme.RenderingMode): In
 @Composable
 internal fun renderingLabel(mode: com.carlink.app.ui.theme.RenderingMode): String = stringResource(renderingLabelRes(mode))
 
-/** The row's value: the choice, and for Automatic what it picked on this device. */
-@Composable
-internal fun renderingValue(display: com.carlink.app.ui.DisplayPrefs): String =
-    if (display.renderingMode == com.carlink.app.ui.theme.RenderingMode.AUTO) {
-        stringResource(R.string.carlink_settings_rendering_auto_value, stringResource(
-            if (display.autoLite) R.string.carlink_settings_rendering_lite else R.string.carlink_settings_rendering_full))
-    } else renderingLabel(display.renderingMode)
-
 @StringRes
 internal fun layoutLabelRes(mode: UiProfileMode): Int = when (mode) {
     UiProfileMode.AUTO -> R.string.carlink_settings_layout_auto
@@ -407,8 +390,6 @@ internal fun carLinkScaleLabelRes(scale: Float): Int = when (carLinkScales.index
 
 @Composable
 internal fun carLinkScaleLabel(scale: Float): String = stringResource(carLinkScaleLabelRes(scale))
-
-internal fun percentText(scale: Float): String = "${Math.round(scale * 100)}%"
 
 /** Minutes after midnight as 24-hour "HH:MM" (tabular digits, no locale surprises in the car). */
 internal fun clockText(minute: Int): String {

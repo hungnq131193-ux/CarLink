@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="carlink_switcher_bubble">Bảng điều khiển CarLink</string>
+    <string name="carlink_switcher_switch_body">%1$s sẽ dừng. %2$s sẽ mở trên %3$s.</string>
+    <string name="carlink_switcher_disconnect_title">Ngắt kết nối %1$s?</string>
+    <string name="carlink_switcher_disconnect_body">Chỉ đường và nhạc sẽ dừng. Tự động kết nối tạm dừng trong 10 phút.</string>
+    <plurals name="carlink_switcher_phones">
+        <item quantity="other">%1$d điện thoại</item>
+    </plurals>
+    <string name="carlink_switcher_picture_size">Cỡ hình</string>
+    <string name="carlink_switcher_stereo_apps">Ứng dụng của xe</string>
+    <string name="carlink_switcher_stereo_apps_value">Màn hình chính</string>
+    <string name="carlink_switcher_open">Mở</string>
+    <string name="carlink_switcher_open_carlink">Mở CarLink</string>
+    <string name="carlink_switcher_reconnecting">Đang kết nối lại</string>
+    <string name="carlink_switcher_step_of">Bước %1$d/%2$d</string>
+    <string name="carlink_switcher_picture_stopped">Hình đã dừng</string>
+    <string name="carlink_switcher_smaller">Nhỏ hơn</string>
+    <string name="carlink_switcher_larger">Lớn hơn</string>
+    <string name="carlink_switcher_size_hint">Hình đổi ngay. Điện thoại vẽ %1$s lớn hoặc nhỏ hơn.</string>
+    <string name="carlink_switcher_size_pending">Đã lưu. Cỡ này cần kết nối lại; từ giờ đến lúc đó hình giữ cỡ cũ.</string>
+    <string name="carlink_switcher_size_reconnect">Kết nối lại với cỡ mới</string>
+    <string name="carlink_switcher_size_upright">Khi dựng dọc, Android Auto chỉ đến %1$s</string>
+    <string name="carlink_switcher_size_percent">%1$d%%</string>
+    <string name="carlink_switcher_back">Quay lại</string>
+    <string name="carlink_switcher_plugged_in">Điện thoại đã cắm</string>
+    <string name="carlink_switcher_prompt_body">%1$s · %2$s. %3$s sẽ dừng.</string>
+    <string name="carlink_switcher_not_now">Để sau</string>
+    <string name="carlink_switcher_phone_fallback">điện thoại mới</string>
+    <string name="carlink_switcher_volume">Âm lượng</string>
+    <string name="carlink_switcher_mute">Tắt hoặc bật tiếng</string>
+    <string name="carlink_switcher_brightness">Độ sáng</string>
+    <string name="carlink_switcher_brightness_allow">Chạm để cho phép</string>
+    <string name="carlink_switcher_dimmer">Giảm sáng</string>
+    <string name="carlink_switcher_dimmer_off">Tắt</string>
+</resources>

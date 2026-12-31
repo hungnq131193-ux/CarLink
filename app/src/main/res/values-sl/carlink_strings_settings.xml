@@ -130,8 +130,8 @@
     <string name="carlink_settings_size_large">Velika</string>
     <string name="carlink_settings_size_default">Privzeta</string>
     <string name="carlink_settings_size_extra_large">Zelo velika</string>
-    <string name="carlink_settings_size_small_detail">Na zaslon gre več</string>
-    <string name="carlink_settings_size_medium_detail">Priporočeno</string>
+    <string name="carlink_settings_size_small_detail">Na zaslon gre več (privzeto)</string>
+    <string name="carlink_settings_size_medium_detail">Večje besedilo in gumbi</string>
     <string name="carlink_settings_size_large_detail">Lažje branje in tapanje</string>
     <string name="carlink_settings_size_extra_large_detail">Za zaslon daleč od voznika</string>
     <string name="carlink_settings_daynight">Dan in noč</string>
@@ -257,7 +257,6 @@
     <!-- Fewer visual effects, for a slow head unit. -->
     <string name="carlink_settings_rendering_lite">Lahko</string>
     <!-- %1$s = Full or Lite -->
-    <string name="carlink_settings_rendering_auto_value">Samodejno · %1$s</string>
     <string name="carlink_settings_rendering_auto_detail_lite">Lahko na tej napravi, ki ima malo pomnilnika ali procesorske moči</string>
     <string name="carlink_settings_rendering_auto_detail_full">Polno na tej napravi</string>
     <string name="carlink_settings_carlink_size">Velikost besedila CarLink</string>

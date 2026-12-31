@@ -128,8 +128,8 @@
     <string name="carlink_settings_size_large">Grande</string>
     <string name="carlink_settings_size_default">Par défaut</string>
     <string name="carlink_settings_size_extra_large">Très grande</string>
-    <string name="carlink_settings_size_small_detail">Plus de contenu à l’écran</string>
-    <string name="carlink_settings_size_medium_detail">Recommandé</string>
+    <string name="carlink_settings_size_small_detail">Plus de contenu à l’écran (par défaut)</string>
+    <string name="carlink_settings_size_medium_detail">Texte et boutons plus grands</string>
     <string name="carlink_settings_size_large_detail">Plus facile à lire et à toucher</string>
     <string name="carlink_settings_size_extra_large_detail">Pour un écran éloigné du conducteur</string>
     <string name="carlink_settings_daynight">Jour et nuit</string>
@@ -255,7 +255,6 @@
     <!-- Fewer visual effects, for a slow head unit. -->
     <string name="carlink_settings_rendering_lite">Réduits</string>
     <!-- %1$s = Full or Lite -->
-    <string name="carlink_settings_rendering_auto_value">Automatique · %1$s</string>
     <string name="carlink_settings_rendering_auto_detail_lite">Réduits : cet appareil a peu de mémoire ou n’est pas puissant</string>
     <string name="carlink_settings_rendering_auto_detail_full">Complets sur cet appareil</string>
     <string name="carlink_settings_carlink_size">Taille du texte de CarLink</string>

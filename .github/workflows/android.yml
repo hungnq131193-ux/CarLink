@@ -30,7 +30,7 @@ jobs:
           - { name: android-auto, task: ':androidauto:testGithubDebugUnitTest' }
           - { name: carplay, task: ':carplay-shared:testDebugUnitTest :carplay-common:testDebugUnitTest' }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
       - run: ./gradlew --continue ${{ matrix.task }}
       - if: failure()
@@ -45,7 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: python3 scripts/resource_collisions.py --check
       - uses: ./.github/actions/setup
       - run: ./gradlew :app:lintDebug
@@ -63,7 +63,7 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
       - id: version
         run: echo "version=$(sed -n 's/^ *versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts | head -1)" >> "$GITHUB_OUTPUT"
@@ -106,7 +106,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       VERSION: ${{ needs.build.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
         with: { name: 'CarLink-${{ needs.build.outputs.version }}', path: dist }
       - run: |

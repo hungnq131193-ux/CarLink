@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back_to_diplay">Về CarLink</string>
+    <string name="could_not_start_carplay_return_to_diplay_and_check_app_per">Không mở được CarPlay. Hãy về CarLink và kiểm tra quyền của ứng dụng.</string>
+    <string name="allow_nearby_devices_for_diplay_in_the_head_unit_s_app_per">Hãy cho phép CarLink dùng Thiết bị ở gần trong phần quyền ứng dụng của đầu xe.</string>
+    <string name="allow_precise_location_for_diplay_in_the_head_unit_s_app_p">Hãy cho phép CarLink dùng Vị trí chính xác trong phần quyền ứng dụng của đầu xe.</string>
+    <string name="existing_wifi_instructions">Cho xe và iPhone vào cùng một mạng Wi-Fi bên ngoài trong cài đặt hệ thống. Nhập đúng tên mạng và mật khẩu WPA2 bên dưới; chỉ để trống mật khẩu nếu mạng không khóa. Trên router, dùng WPA2 hoặc chế độ kết hợp WPA2/WPA3 và tắt cách ly thiết bị. CarLink giữ nguyên kết nối Wi-Fi này và không tạo hotspot.</string>
+    <string name="open_diplay_settings_hint">Khi đang dùng CarPlay, vuốt xuống bằng %1$d ngón tay để mở menu CarPlay.</string>
+    <string name="carplay_settings">Menu CarPlay</string>
+    <string name="side_panel_full_screen">Toàn màn hình</string>
+    <string name="setup_error_auth">Bản dựng này thiếu tệp xác thực CarPlay. Mục Chẩn đoán của CarLink (Cài đặt, ở cuối thanh bên) giải thích cần những gì.</string>
+    <string name="cluster_waiting_for_map">CarLink · đang chờ bản đồ CarPlay</string>
+    <string name="wheel_key_service_label">Phím vô lăng CarLink</string>
+    <string name="wheel_key_service_description">Cho phép CarLink dùng các phím vô lăng đã chọn để phóng to, thu nhỏ bản đồ CarPlay trên cụm đồng hồ và di chuyển trên màn hình CarPlay. Dịch vụ chỉ nhận phím bấm, không đọc nội dung màn hình.</string>
+    <string name="exit_dialog_stop">Ngắt kết nối</string>
+    <string name="exit_dialog_background">Chạy nền</string>
+    <string name="gesture_hint">Mẹo: vuốt từ mép trái vào bằng hai ngón tay để mở menu Android Auto.</string>
+    <string name="notification_service_running">Android Auto đã sẵn sàng</string>
+    <string name="boot_loop_paused_generic">Thiết bị này đã khởi động lại ba lần liên tiếp ngay sau khi CarLink bật Android Auto không dây, nên lần này CarLink để không dây ở trạng thái tắt. USB vẫn dùng được. Mở CarLink để bật lại.</string>
+    <string name="boot_loop_paused_native_wifi_direct">Thiết bị này đã khởi động lại ba lần liên tiếp ngay sau khi CarLink bật Android Auto không dây, nên lần này CarLink để không dây ở trạng thái tắt. Trên một số đầu xe, chip Wi-Fi làm sập cả hệ thống khi điện thoại vào mạng Wi-Fi Direct. Hãy thử dùng hotspot của xe để kết nối không dây. USB vẫn dùng được.</string>
+    <string name="android_auto_starting">Đang mở Android Auto…</string>
+    <string name="connection_interrupted">Mất kết nối</string>
+    <string name="connection_interrupted_detail">Đang thử lại…</string>
+    <string name="exit_dialog_pip">Hình trong hình</string>
+    <string name="shortcut_disconnect_title">Ngắt kết nối</string>
+    <string name="renderer_confirm_question">Bạn có thấy màn hình Android Auto không?</string>
+    <string name="renderer_confirm_yes">Có</string>
+    <string name="renderer_confirm_switch">Đổi cách hiển thị</string>
+    <string name="renderer_fallback_surface">Hình liên tục bị đứng nên lần này đã chuyển sang hiển thị bằng SurfaceView.</string>
+    <string name="boot_loop_paused_title">Đã tạm dừng khởi động không dây</string>
+    <string name="notification_projection_active">Android Auto đang hiển thị</string>
+    <string name="exit">Thoát</string>
+    <string name="media_session_aa_status_placeholder">Đã kết nối</string>
+</resources>
