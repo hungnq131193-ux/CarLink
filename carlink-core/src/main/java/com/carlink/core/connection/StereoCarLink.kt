@@ -12,9 +12,12 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /**
@@ -41,6 +44,9 @@ object StereoCarLink {
     private const val SETTLE_MILLIS = 500L
     /** A reconnect or the next phone within this time finds the port still free. */
     private const val GIVE_BACK_MILLIS = 30_000L
+
+    /** Counts [borrow]'s pauses, for [install]. */
+    private val pauses = MutableStateFlow(0)
 
     enum class Result {
         DONE,
@@ -95,6 +101,7 @@ object StereoCarLink {
         val result = borrow({ state(app) }, { preferences.stereoCarLinkBorrowed = it }) { off -> run(app, off, mayAsk = ask) } ?: return null
         // A persistent app only stops with the stereo: pausing it for a session cannot work here.
         if (result == Result.RESTART) preferences.borrowStereoCarLink = false
+        pauses.update { it + 1 }
         EventLog.add(TAG, "stereo's Car Link paused for the session: $result (now ${state(app)})")
         return result
     }
@@ -117,7 +124,8 @@ object StereoCarLink {
         if (off(state(app)) == null) return
         val session = Connection.get(app).state
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
-            session.map { it.isActive }.distinctUntilChanged().collectLatest { active ->
+            // A new pause restarts the wait too: the driver may leave the failed connection without another session.
+            combine(session.map { it.isActive }.distinctUntilChanged(), pauses) { active, _ -> active }.collectLatest { active ->
                 if (active) return@collectLatest
                 delay(GIVE_BACK_MILLIS)
                 giveBack(app) { session.value.isActive }
