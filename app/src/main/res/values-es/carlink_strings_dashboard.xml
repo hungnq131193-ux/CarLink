@@ -52,7 +52,7 @@
     <string name="carlink_home_try_again">Reintentar</string>
     <string name="carlink_home_diagnostics">Diagnóstico</string>
     <string name="carlink_home_error_auth_title">CarPlay no puede conectarse</string>
-    <string name="carlink_home_error_auth_body">Esta versión no puede iniciar CarPlay sin un chip MFi en la pantalla. Para un iPhone, usa el CarLink original; pueden estar instaladas las dos apps.</string>
+    <string name="carlink_home_error_auth_body">Esta versión necesita un chip MFi en la pantalla. Para un iPhone, instala también el CarLink original.</string>
     <string name="carlink_home_error_iphone_title">Primero vincula tu iPhone</string>
     <string name="carlink_home_error_iphone_body">Vincúlalo una vez por Bluetooth, o prueba con un cable USB: con cable no hace falta vincular.</string>
     <string name="carlink_home_error_hotspot_details_title">Añade el Wi-Fi del coche</string>

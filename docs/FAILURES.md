@@ -52,7 +52,7 @@ current one to `app/build/failures-table.md`.
 | LINK_TOO_WEAK: on the cable | The connection was interrupted | Unplug the phone and plug it in again, or try another cable. | **Try again** | Connect wirelessly; Check the cable |
 | PICTURE_DECODER | This screen couldn’t show the picture | The phone connected, but the video chip couldn’t play the picture. A lighter one may work. | **Use Light picture** | Picture settings; Try again |
 | PICTURE_DECODER: Picture is Light already | This screen couldn’t show the picture | The phone connected, but the video chip couldn’t play the picture. Other picture settings may work. | **Picture settings** | Try again |
-| CARPLAY_AUTH_MISSING | CarPlay can’t sign in | This build can’t sign in to CarPlay without an MFi chip in the stereo. For an iPhone, use the original CarLink; both apps can stay installed. | **Diagnostics** | Another phone |
+| CARPLAY_AUTH_MISSING | CarPlay can’t sign in | This build can’t sign in without an MFi chip in the stereo. For an iPhone, install the original CarLink next to this one. | **Diagnostics** | Another phone |
 | CARPLAY_AUTH_FAILED | CarPlay couldn’t sign in | The sign-in check failed on this screen. Try it once more. | **Try again** | Use a USB cable |
 | MFI_CHIP_SILENT | This device’s MFi chip doesn’t answer | Your iPhone is fine. Restart this device, or turn off “Use this device’s MFi chip” in Settings › Connection › Show advanced. | **Try again** | Another phone; Diagnostics |
 | EXTERNAL_BLUETOOTH | Wireless isn’t available on this stereo yet | Its Bluetooth is a separate module that phones can’t use for this. Try a USB cable. | **Use a USB cable** | Use this screen’s Bluetooth |

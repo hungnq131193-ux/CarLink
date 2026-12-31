@@ -52,7 +52,7 @@
     <string name="carlink_home_try_again">Tentar de novo</string>
     <string name="carlink_home_diagnostics">Diagnóstico</string>
     <string name="carlink_home_error_auth_title">O CarPlay não consegue se autenticar</string>
-    <string name="carlink_home_error_auth_body">Esta versão não autentica o CarPlay sem um chip MFi na central. Para um iPhone, use o CarLink original; os dois apps podem ficar instalados.</string>
+    <string name="carlink_home_error_auth_body">Esta versão precisa de um chip MFi na central. Para um iPhone, instale também o CarLink original.</string>
     <string name="carlink_home_error_iphone_title">Pareie seu iPhone primeiro</string>
     <string name="carlink_home_error_iphone_body">Pareie uma vez por Bluetooth ou tente um cabo USB, que dispensa o pareamento.</string>
     <string name="carlink_home_error_hotspot_details_title">Adicione o hotspot do carro</string>
