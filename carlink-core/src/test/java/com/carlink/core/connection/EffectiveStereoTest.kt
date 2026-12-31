@@ -123,6 +123,18 @@ class BluetoothChoiceTest {
         "Home choice=not chosen", "Always use the stereo's Bluetooth=off", "Wireless through the stereo's module=on",
         "probe FYT_MODULE -> FYT_MODULE", "Android Auto route=BLINK (module switch on)", "CarPlay=module FYT_RF_SERIAL")
 
+    // WINCA uis8581a, 2026-12-31: every try over the module was refused while Car Link 2.0 was on, even a chosen one.
+    @Test fun aModuleCarLink2HoldsGivesWayToThisScreensBluetooth() {
+        for (chosen in listOf(false, true)) assertHas(DeviceEnvironment.bluetoothChoice(false, chosen, true, fyt(), moduleHeld = true),
+            "probe FYT_MODULE -> NONE", "Android Auto route=NORMAL (Car Link 2.0 holds the module), CarPlay=this screen's Bluetooth")
+        val on = com.andrerinas.openheadunit.connection.blink.StockCarLink.State.ENABLED
+        val stopped = com.andrerinas.openheadunit.connection.blink.StockCarLink.State.STOPPED
+        assertEquals(true, DeviceEnvironment.moduleHeld(StereoBluetooth.FYT_MODULE, mayPause = false) { on })
+        assertEquals("CarLink may pause it", false, DeviceEnvironment.moduleHeld(StereoBluetooth.FYT_MODULE, mayPause = true) { on })
+        assertEquals("not running", false, DeviceEnvironment.moduleHeld(StereoBluetooth.FYT_MODULE, mayPause = false) { stopped })
+        assertEquals("another module", false, DeviceEnvironment.moduleHeld(StereoBluetooth.ZLINK_DAEMON, mayPause = false) { on })
+    }
+
     @Test fun homesAndroidBluetoothChoiceIsTheReasonForNormal() = assertHas(DeviceEnvironment.bluetoothChoice(true, false, true, fyt()),
         "Home choice=this screen's", "Wireless through the stereo's module=on (overridden by Home: this screen's Bluetooth)",
         "probe FYT_MODULE -> NONE", "route=NORMAL (Home: this screen's Bluetooth), CarPlay=this screen's Bluetooth")

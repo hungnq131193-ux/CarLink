@@ -160,7 +160,8 @@ object Checks {
         results += bluetooth(app, inputs)
         results += ExternalBluetoothProbe.await(app).let {
             stereoBluetooth(it, inputs.wirelessOnExternalBluetooth, com.carlink.core.connection.DeviceEnvironment.provenRoute(app, it),
-                ownName = if (!com.carlink.core.settings.CarLinkPreferences(app).useAndroidBluetooth) null else runCatching {
+                ownName = if (!com.carlink.core.settings.CarLinkPreferences(app).useAndroidBluetooth &&
+                    !com.carlink.core.connection.DeviceEnvironment.moduleHeld(app, it)) null else runCatching {
                     app.getSystemService(android.bluetooth.BluetoothManager::class.java)?.adapter?.name
                 }.getOrNull().orEmpty())
         }

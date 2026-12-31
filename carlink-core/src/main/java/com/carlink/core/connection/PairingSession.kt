@@ -84,6 +84,7 @@ class PairingSession(context: Context) {
             ContextCompat.registerReceiver(app, receiver, filter, ContextCompat.RECEIVER_EXPORTED)
             registered = true
         }
+        HandsFreeStandIn.refresh() // The phone reads this screen's services as it pairs.
         refresh()
     }
 

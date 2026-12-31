@@ -6,6 +6,14 @@ is what the in-app update popup shows.
 
 ## [Unreleased]
 
+## [1.2.5] - 2026-12-31
+
+Wireless Android Auto on FYT stereos (such as WINCA) whose phone says call audio is refused. From photos of the stereo; not yet confirmed on a stereo.
+
+- **"Phone calls" refused by the screen's Bluetooth:** CarLink answered the phone's call connection only while it was trying to connect. A phone pairing or connecting at any other moment found nobody there and reported a refusal, and wireless Android Auto needs that very connection. CarLink now answers whenever it is open. **Pair once more with CarLink open:** remove the screen on the phone and the phone on the screen first.
+- **Car Link 2.0 holds the stereo's Bluetooth module:** CarLink could still choose that module, where every try was refused. It now uses this screen's own Bluetooth by itself. No ADB, and Car Link 2.0 can stay on.
+- **Diagnostics** then names the Bluetooth to pair with, and the log says when the phone's call connection arrives and how it ends (`hands-free: …`).
+
 ## [1.2.4] - 2026-12-31
 
 Wireless Android Auto on FYT stereos (such as WINCA), and updates from inside the app. From a new log and photos; not yet confirmed on a stereo.

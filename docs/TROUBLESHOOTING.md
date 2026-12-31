@@ -52,8 +52,9 @@ add wireless for your stereo, tap **Report on GitHub** in Diagnostics (or **Shar
 of module it is. Details: [design/EXTERNAL_BLUETOOTH.md](../design/EXTERNAL_BLUETOOTH.md).
 
 **FYT stereo (such as WINCA), first time.** Install CarLink on the stereo only, not on the phone.
-Without ADB or root: in Diagnostics tap **Pause Car Link 2.0**, then **Use this screen's Bluetooth**, and pair the
-phone with this screen (Home › **New Android phone**). Car Link 2.0 can stay on: while it connects, CarLink has the
+Without ADB or root: open CarLink and pair the phone with this screen (Home › **New Android phone**); while Car Link
+2.0 is on, CarLink uses this screen's own Bluetooth by itself. The phone says the screen refused call audio? Remove the
+pairing on both, then pair again with CarLink open: the log should show `hands-free: ready for the phone`. Car Link 2.0 can stay on: while it connects, CarLink has the
 stereo's module let the phone go, and gives it back for calls when the picture is up. The log then shows
 `unlinking it so that it answers CarLink` and `hfp-slc-done`.
 Through the module instead (needs ADB or root): pair the phone in the stereo's own Bluetooth app. In Diagnostics tap **Pause Car Link 2.0**, then on Home open the phones list and
