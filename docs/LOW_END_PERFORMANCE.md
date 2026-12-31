@@ -76,7 +76,7 @@ ProfileInstaller does (`am broadcast -a androidx.profileinstaller.action.INSTALL
 stop, `cmd package compile -m speed-profile -f` (status `speed-profile` in both runs), then:
 
 1. 10 × (`force-stop`, 2 s, `am start -W -S`, read TotalTime and the `Displayed` line);
-2. 10 s idle on Home, `dumpsys meminfo` for `com.carlink.app` and `com.carlink.app:aa`;
+2. 10 s idle on Home, `dumpsys meminfo` for `vn.carlink.app` and `vn.carlink.app:aa`;
 3. `dumpsys gfxinfo reset`, 10 s idle on Home, read frames;
 4. `gfxinfo reset`, tap Settings and Back three times, read;
 5. in Settings: `gfxinfo reset`, two down/up swipes of the content, tap Display, General,
@@ -164,7 +164,7 @@ Connected, a failure, the Phones sheet, Settings › General and the Visual effe
 - **The decoder probe for Automatic picture runs in the same deferred step**, on a low-priority
   thread, so the first session does not pay for it (5 ms on the emulator; longer on units with
   many codecs).
-- **Baseline profile** (`app/src/main/baseline-prof.txt` lists all of `com.carlink.app`,
+- **Baseline profile** (`app/src/main/baseline-prof.txt` lists all of `vn.carlink.app`,
   `carlink-core/src/main/baseline-prof.txt` all of `com.carlink.core`), so ART compiles CarLink's
   own code at install (with ProfileInstaller) instead of interpreting it on the first launches.
   AGP merges the library's profile, and those of Compose and Material 3, into the APK.
@@ -299,7 +299,7 @@ Target: the user's FYT stereo (Unisoc UIS8581A: 8× Cortex-A55 at 1.6 GHz, Power
 | Topic | Finding | Source (date) | For CarLink |
 |---|---|---|---|
 | Baseline profiles, sideloaded | Outside Play, a profile is not compiled at install: "users don't see the benefits until background dexopt runs, which is likely overnight". ProfileInstaller writes it ~5 s after the first frame (plus up to 1 s jitter) | [Baseline Profiles overview](https://developer.android.com/topic/performance/baselineprofiles/overview) (updated 2026-10-07); [ProfileInstallerInitializer](https://android.googlesource.com/platform/frameworks/support/+/refs/heads/androidx-main/profileinstaller/profileinstaller/src/main/java/androidx/profileinstaller/ProfileInstallerInitializer.java) | Declared `androidx.profileinstaller` 1.4.1 explicitly |
-| Background dexopt on Android 10 | `BackgroundDexOptService` runs once a day and only while the device is **idle and charging** | [AOSP android10-release](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/android10-release/services/core/java/com/android/server/pm/BackgroundDexOptService.java) | A stereo that powers off with the ignition may never compile the profile. One adb command after installing does it: `cmd package compile -f -m speed-profile com.carlink.app` ([manual measurement page](https://developer.android.com/topic/performance/baselineprofiles/manually-create-measure), updated 2026-10-01) |
+| Background dexopt on Android 10 | `BackgroundDexOptService` runs once a day and only while the device is **idle and charging** | [AOSP android10-release](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/android10-release/services/core/java/com/android/server/pm/BackgroundDexOptService.java) | A stereo that powers off with the ignition may never compile the profile. One adb command after installing does it: `cmd package compile -f -m speed-profile vn.carlink.app` ([manual measurement page](https://developer.android.com/topic/performance/baselineprofiles/manually-create-measure), updated 2026-10-01) |
 | Startup profile (dex layout) | Needs R8; puts start-up classes first in `classes.dex`; "15-30 % faster than with Baseline Profiles alone" | [Dex layout optimizations](https://developer.android.com/topic/performance/baselineprofiles/dex-layout-optimizations) (updated 2026-06-16) | Works without dexopt (it is the APK's layout), so it is the part that reaches a stereo that never dexopts |
 | Profile generation | BaselineProfileRule needs root below API 33; benchmark / baselineprofile plugin **1.5.0** (2026-09-09) supports AGP 9 | [Create baseline profiles](https://developer.android.com/topic/performance/baselineprofiles/create-baselineprofile) (2026-10-07); [benchmark releases](https://developer.android.com/jetpack/androidx/releases/benchmark) | Generated on CarLink's API 30 AVD with `adb root` |
 | Compose versions | BOM 2026.02.01 = Compose 1.10.4 (pausable composition in lazy prefetch on by default). 1.12 (Aug 2026) claims start-up TTID comparable to Views; needs AGP ≥ 9.1.1 | [BOM mapping](https://developer.android.com/develop/ui/compose/bom/bom-mapping); [Dec 2025](https://android-developers.googleblog.com/2025/12/whats-new-in-jetpack-compose-december.html), [Aug 2026](https://android-developers.googleblog.com/2026/08/jetpack-compose-august-2026-release.html) posts | Upgrade not done here (it moves every screen; separate change with a gallery re-render) |
@@ -387,7 +387,7 @@ compresses a little worse); `baseline.prof` 7.7 → 14.2 KB. The shipping arm-on
   CarLink, 4,642 Compose, 177 DiPlay, 143 DiAuto). The hand-written wildcard profiles of `:app` and
   `:carlink-core` stay and are merged. R8 lays out a start-up `classes.dex` (2,409 classes). The
   journeys run without a phone, so the connecting states are not in the generated profile; they
-  are covered by the wildcard profile of `com.carlink.app`. Regenerate with
+  are covered by the wildcard profile of `vn.carlink.app`. Regenerate with
   `ANDROID_SERIAL=emulator-5564 ./gradlew :app:generateReleaseBaselineProfile -Pcarlink.emulatorAbi=true`
   (signing variables as `dev.sh build-release` sets them); measure with
   `:baselineprofile:connectedBenchmarkReleaseAndroidTest`. `androidx.profileinstaller` 1.4.1 is
@@ -441,7 +441,7 @@ with Lab › Video surface = SurfaceView and CarPlay with Smooth video on, again
   layout alone showed none (the emulator reads the APK from a fast host disk with a warm page
   cache; slow eMMC is where layout should matter). The stereo only gets the AOT part after a
   background dexopt, which on Android 10 needs idle and charging; run
-  `adb shell cmd package compile -f -m speed-profile com.carlink.app` once after installing.
+  `adb shell cmd package compile -f -m speed-profile vn.carlink.app` once after installing.
 - **AOT code costs memory**: the same APK compiled with `verify` used 37 MB of main-process PSS
   against 46 MB with `speed-profile` (the compiled code). On a 1 GB unit that is a real trade-off;
   not changed (the start-up and first-frame gains were measured worth it in round 1).

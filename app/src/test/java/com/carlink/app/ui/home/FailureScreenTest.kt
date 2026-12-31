@@ -240,7 +240,7 @@ class FailureScreenTest {
 
     @Test fun anFytStereoOpensItsCarLinkAppsPage() {
         show { HomeContent(ui(LinkProblem.EXTERNAL_MODULE, "FYT stereo with its Car Link app"), actions) }
-        rule.onNodeWithText("Freeze Car Link 2.0").performClick()
+        rule.onNodeWithText("Pause Car Link 2.0 and connect").performClick()
         assertEquals(listOf("pause"), calls)
     }
 

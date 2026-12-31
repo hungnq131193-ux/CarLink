@@ -7,7 +7,7 @@ a connection, then a verdict per attempt. Read-only: never changes the device.
 
 usage: report.py [--serial S] [--package P] [--since HH:MM[:SS]] [--all]
 
-A release build (--package com.carlink.app, `dev.sh install-release`) is not debuggable, so its
+A release build (--package vn.carlink.app, `dev.sh install-release`) is not debuggable, so its
 files cannot be read with run-as; the engines' lines then come from logcat (by the app's uid),
 which rotates within minutes: run the report right after the test.
 """

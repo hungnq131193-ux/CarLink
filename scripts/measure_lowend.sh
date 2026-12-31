@@ -17,7 +17,7 @@
 set -euo pipefail
 
 SERIAL="${1:?serial}"; APK="${2:?apk}"; LABEL="${3:-run}"; COMPILE="${4:-speed-profile}"
-PKG="${CARLINK_MEASURE_PKG:-com.carlink.app}"
+PKG="${CARLINK_MEASURE_PKG:-vn.carlink.app}"
 ADB="$HOME/android-sdk/platform-tools/adb"
 OUT="${OUT:-build/lowend/$LABEL}"
 mkdir -p "$OUT"

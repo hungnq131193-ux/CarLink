@@ -156,7 +156,7 @@ $S shot home    # /tmp/carlink-shots/home.png — then LOOK at it with the Read 
 $S size 1080x2400 420   # phone; "1920x1080 240" head unit; "reset" to restore
 $S logs
 ./gradlew --no-daemon :app:recordScreenshots   # docs/screenshots gallery (half-size WebP), no device needed
-$S build-release                        # the shrunk (R8) release APKs (universal + per ABI), com.carlink.app
+$S build-release                        # the shrunk (R8) release APKs (universal + per ABI), vn.carlink.app
 CARLINK_TARGET=tablet $S install-release   # install it on the tablet and launch it
 ```
 
@@ -169,19 +169,18 @@ engine's consumer file (`vendor/diplay/shared/ambient-consumer-rules.pro`,
 member keeps for CarLink's code (the class-identity rules in `carlink.keep` keep no members).
 `build-release` signs with the local debug key unless `ANDROID_KEYSTORE_PATH`/`_PASSWORD`,
 `ANDROID_KEY_ALIAS`/`_PASSWORD` name the release key (none exists on this PC). The release
-package `com.carlink.app` installs next to the debug `com.carlink.app.hudtest`; both answer USB
+package `vn.carlink.app` installs next to the debug `com.carlink.app.hudtest`; both answer USB
 plugs and Bluetooth, so uninstall or stop the other one for a clean test (the user decides; the
 debug app's data, e.g. pairings, goes with it). It is not debuggable: `run-as` fails, and
-`report.py --package com.carlink.app` takes the engines' lines from logcat instead (run it right
+`report.py --package vn.carlink.app` takes the engines' lines from logcat instead (run it right
 after the test). R8 output: `app/build/outputs/mapping/release/` (`mapping.txt` to retrace inlined
 frames, `configuration.txt`, `usage.txt`, `seeds.txt`); `./gradlew :app:analyzeReleaseR8Config`
 for the keep-rule report. Any R8 change is verified on the tablet with the device matrix in the
 research note, not only by a green build.
 
 **Releases and the in-app updater.** Versions are `versionName` only (`versionCode` = major·10000
-+ minor·100 + patch). Releases are built and signed locally with `scripts/release.sh X.Y.Z`
-(stops at `dist/`; `--publish` tags and uploads; never in CI; `docs/RELEASING.md`), with the key
-in `~/.carlink-private/release/`. The updater (`app/.../update/`, UI-free, and
++ minor·100 + patch). GitHub Actions builds, signs and publishes a release when a
+`versionName` without one reaches `main` (`docs/RELEASING.md`). The updater (`app/.../update/`, UI-free, and
 `ui/update/UpdateDialog.kt`) reads GitHub's `releases/latest`, only in the release package signed
 with the pinned key, never during a session, and installs only after the SHA-256, package/version
 and signer checks pass. A release carries the universal `CarLink-X.Y.Z.apk` (the only asset
@@ -292,4 +291,4 @@ Small commits with an imperative subject and a body explaining why. No Claude cr
 no `Co-Authored-By` line, no "Generated with Claude Code" in commits, PRs, releases or issue
 replies (the user's rule, 2026-11-04). Run `$S test` and `$S build` before
 each commit; never push a commit that does not compile. The remote is the user's private repo
-`F-e-n-y-x/CarLink` (`git push` from `main`).
+`hungnq131193-ux/CarLink` (`git push` from `main`).

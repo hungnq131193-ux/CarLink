@@ -6,13 +6,15 @@
   <img alt="CarLink logo" src="docs/assets/carlink-mark-light.svg" width="72">
 </picture>
 
-# CarLink
+# CarLink VN
 
 **CarPlay and Android Auto in one free app, for Android car stereos and tablets.**
 
 Connect your phone by cable or wirelessly. No dongle to buy, no account, no ads.
 
-<a href="https://github.com/F-e-n-y-x/CarLink/releases/latest"><img src="docs/assets/readme/download.webp" width="300" alt="Download CarLink for your stereo"></a>
+*Bản riêng của [CarLink](https://github.com/F-e-n-y-x/CarLink), có tiếng Việt, cài song song với bản gốc.*
+
+<a href="https://github.com/hungnq131193-ux/CarLink/releases/latest"><img src="docs/assets/readme/download.webp" width="300" alt="Download CarLink for your stereo"></a>
 
 Needs Android 7.1 or newer on the stereo.<br>
 [Does it fit my stereo?](#does-it-fit-your-stereo) · [How to install](#install) · [Get help](#faq) ·
@@ -23,11 +25,23 @@ Needs Android 7.1 or newer on the stereo.<br>
   <img src="docs/assets/readme/hero.webp" width="838" alt="A car's dashboard at dusk. The stereo shows CarLink: Connect Sara's iPhone? with a Connect button, and a list with an iPhone and an Android phone.">
 </picture>
 
-[![Latest release](https://img.shields.io/github/v/release/F-e-n-y-x/CarLink?label=release)](https://github.com/F-e-n-y-x/CarLink/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/F-e-n-y-x/CarLink/total)](https://github.com/F-e-n-y-x/CarLink/releases)
+[![Latest release](https://img.shields.io/github/v/release/hungnq131193-ux/CarLink?label=release)](https://github.com/hungnq131193-ux/CarLink/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/hungnq131193-ux/CarLink/total)](https://github.com/hungnq131193-ux/CarLink/releases)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 
 </div>
+
+## Khác gì bản gốc / What is different here
+
+- **Cài song song:** gói `vn.carlink.app`, khóa ký riêng, tự cập nhật từ kho này. Không cần gỡ CarLink gốc
+  (`com.carlink.app`); chỉ nên mở một app chiếu tại một thời điểm.
+- **Car Link 2.0 của đầu xe FYT:** CarLink có thể chỉ *tạm dừng* nó khi đang kết nối rồi bật lại, thay vì phải tắt hẳn.
+  Cần ADB hoặc root trên đầu xe.
+- **Hình mặc định nhỏ hơn** để thấy nhiều nội dung hơn. Đổi ở Cài đặt › Hiển thị hoặc nút nổi.
+- **Tiếng Việt**, theo ngôn ngữ của đầu Android. Màn hình CarPlay / Android Auto theo ngôn ngữ của điện thoại.
+- **Âm lượng và độ sáng** ngay trong bảng của nút nổi.
+
+Bản phát hành do GitHub Actions kiểm tra, build và ký ([cách làm](docs/RELEASING.md)).
 
 ## <a name="features"></a>What it does
 
@@ -79,26 +93,21 @@ differently.
 
 We also tested a Redmi Pad Pro tablet: CarPlay and Android Auto, by cable and over Wi-Fi Direct
 ([times](docs/USER_GUIDE.md#connection-times)). Your stereo is not here? Try it, and
-[tell us how it went](https://github.com/F-e-n-y-x/CarLink/issues/new/choose).
+[tell us how it went](https://github.com/hungnq131193-ux/CarLink/issues/new/choose).
 
 ## CarPlay notice
 
 > [!WARNING]
-> CarLink is **not an Apple-certified product**. As in DiPlay's releases, the release APK bundles
-> an experimental accessory identity recovered from public Carlinkit firmware, not a newly
-> provisioned MFi identity for CarLink. A bundled private key is extractable. Acceptance after
-> future iOS updates, reliability across head units and suitability of that identity for general
-> distribution are unresolved: **there is no guarantee that CarPlay keeps working after an iOS
-> update.** Builds from this source contain no accessory identity
-> ([building](docs/BUILDING.md#carplay-authentication-files-not-in-git)). Android Auto does not
-> depend on it.
+> CarLink is **not an Apple-certified product**. The APKs released here carry **no CarPlay accessory
+> identity**, so CarPlay works only on a stereo with an MFi chip that CarLink can use
+> ([building](docs/BUILDING.md#carplay-authentication-files-not-in-git)). Android Auto does not depend on it.
 
 ## Install
 
 Install CarLink on the **stereo**, not on your phone.
 
 1. **Download.** On the stereo, open the
-   [latest release](https://github.com/F-e-n-y-x/CarLink/releases/latest) and download the `.apk`
+   [latest release](https://github.com/hungnq131193-ux/CarLink/releases/latest) and download the `.apk`
    file. No internet there? Use a computer and a USB stick.
 2. **Open the file.** Android asks if this browser or file manager may install apps. Allow it, go
    back, and tap **Install**.
@@ -136,10 +145,10 @@ GitHub shows the SHA-256 of every file next to it in the release. This must prin
 sha256sum CarLink-X.Y.Z.apk
 ```
 
-The package is `com.carlink.app`, signed with CarLink's own release key. The certificate's SHA-256:
+The package is `vn.carlink.app`, signed with this repository's own release key. The certificate's SHA-256:
 
 ```
-03:74:68:CA:5B:EB:70:EA:5F:68:54:33:29:B0:33:68:24:7D:FB:39:3D:3F:62:6A:6B:47:2D:10:E5:65:7D:21
+13:5C:66:D7:AB:E9:80:DD:D2:15:1F:B8:77:E2:FC:3D:78:99:D7:56:F0:BE:A1:CD:55:6E:6C:CC:E6:89:85:FF
 ```
 
 The [user guide](docs/USER_GUIDE.md#install) shows how to check it with `apksigner`. An APK signed
@@ -153,8 +162,8 @@ with another key is not an official build and cannot update CarLink.
 <br>
 
 [Obtainium](https://github.com/ImranR98/Obtainium) follows CarLink's releases on GitHub and installs
-new ones. Tap **Add app** and paste `https://github.com/F-e-n-y-x/CarLink`, or open
-`obtainium://add/https://github.com/F-e-n-y-x/CarLink` on a device that has Obtainium
+new ones. Tap **Add app** and paste `https://github.com/hungnq131193-ux/CarLink`, or open
+`obtainium://add/https://github.com/hungnq131193-ux/CarLink` on a device that has Obtainium
 ([deep links](https://wiki.obtainium.imranr.dev/deep_links/)). If it asks which APK, choose as above.
 
 </details>
@@ -168,7 +177,7 @@ before it installs one.
 **Something doesn't work.** See [troubleshooting](docs/TROUBLESHOOTING.md) for every message
 Home shows. Still stuck? Tap **Report on GitHub** in CarLink's Diagnostics. It fills in the details
 for you. You need a GitHub account to send it. You can also use **Share log** and
-[open an issue](https://github.com/F-e-n-y-x/CarLink/issues/new/choose) yourself.
+[open an issue](https://github.com/hungnq131193-ux/CarLink/issues/new/choose) yourself.
 
 **Wireless doesn't connect.** Tap the blue button on the screen first. If CarLink says "Wireless isn't
 available on this stereo yet", use a cable and
@@ -187,7 +196,8 @@ car turns on**. Some stereos also need CarLink allowed in their own auto-start l
 
 **Android 4.4 to 7.0?** Not supported: CarLink needs Android 7.1 or newer.
 
-**Other languages?** CarLink is in English for now. Translations are welcome:
+**Other languages?** English, Vietnamese, Spanish, French, Brazilian Portuguese and Slovenian (some texts
+still in English). CarLink follows the stereo's language; Settings › General › Language changes it.
 [docs/TRANSLATING.md](docs/TRANSLATING.md) explains how to add one.
 
 **More questions?** The user guide answers them: [connecting](docs/USER_GUIDE.md#how-connections-work),
@@ -197,46 +207,8 @@ car turns on**. Some stereos also need CarLink allowed in their own auto-start l
 
 ## Support CarLink
 
-CarLink is free and built in spare time. Your support pays for stereos, Bluetooth modules, phones and
-adapters to test with, so that more stereos work.
-
-### Anywhere in the world: GitHub Sponsors
-
-Monthly or one-time, by card, straight through GitHub (GitHub takes no fee).
-
-<p align="center">
-  <a href="https://github.com/sponsors/F-e-n-y-x"><img src="https://img.shields.io/badge/Sponsor_on_GitHub-%E2%9D%A4-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor CarLink on GitHub"></a>
-</p>
-
-### In India: UPI
-
-<p align="center">
-  <img src="docs/assets/carlink-upi-card.svg" width="640" alt="Support CarLink by UPI. Scan the QR code with any UPI app, or pay to the UPI ID ayushsoni2911@okaxis (Ayush Soni).">
-</p>
-
-| | |
-| :--- | :--- |
-| **UPI ID** | `ayushsoni2911@okaxis` |
-| **Name** | Ayush Soni |
-| **Apps** | Google Pay, PhonePe, Paytm, BHIM or any UPI app (India) |
-
-Can't send money? Star the repository, [report a problem](https://github.com/F-e-n-y-x/CarLink/issues)
-with your stereo's log, or tell another driver. It helps just as much.
-
-### Sponsors
-
-Thank you to everyone who supports CarLink:
-
-<table>
-  <tr>
-    <td align="center" width="120">
-      <a href="https://github.com/thehijacker">
-        <img src="https://github.com/thehijacker.png?size=120" width="80" height="80" alt="thehijacker"><br>
-        <sub><b>@thehijacker</b></sub>
-      </a>
-    </td>
-  </tr>
-</table>
+CarLink is made by [F-e-n-y-x](https://github.com/F-e-n-y-x); to support its development, see the
+[original project](https://github.com/F-e-n-y-x/CarLink#support-carlink).
 
 ## For developers
 
@@ -250,7 +222,7 @@ can also use its connection code in a launcher or another app, as the `:carlink-
 
 ## Credits
 
-CarLink is built on two engines, both by [shihabal3amri](https://github.com/shihabal3amri), kept
+This is a fork of [F-e-n-y-x/CarLink](https://github.com/F-e-n-y-x/CarLink). CarLink is built on two engines, both by [shihabal3amri](https://github.com/shihabal3amri), kept
 with their full history:
 
 - **[DiPlay](https://github.com/shihabal3amri/DiPlay)** (CarPlay), based on

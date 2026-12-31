@@ -22,12 +22,10 @@ python3 scripts/resource_collisions.py --check
 The debug APK (`com.carlink.app.hudtest`) is in `app/build/outputs/apk/debug/`. It installs
 alongside DiAuto and DiPlay. Run one projection app at a time.
 
-The project uses **no GitHub Actions**: tests run locally, before every pull request and (through
-`scripts/release.sh`) before every release. `dev.sh test` (below) runs the same checks as the
-commands above.
+GitHub Actions (`.github/workflows/android.yml`) runs the same checks and builds the signed APKs on every
+push. `dev.sh test` (below) runs them locally.
 
-Releases are built, signed and published from the maintainer's computer with
-`scripts/release.sh`: [RELEASING.md](RELEASING.md). Versions and changes:
+Releases come from the same workflow: [RELEASING.md](RELEASING.md). Versions and changes:
 [CHANGELOG.md](../CHANGELOG.md).
 
 ## CarPlay authentication files (not in git)
@@ -64,7 +62,7 @@ $S build        # debug APK; includes ~/.carlink-private CarPlay files when pres
 $S test         # resource-collision check + all five unit-test suites (app, carlink-core, engines)
 $S install      # install on the emulator and launch
 $S shot home    # screenshot of the running app
-$S build-release   # the shrunk (R8) release APK, com.carlink.app
+$S build-release   # the shrunk (R8) release APK, vn.carlink.app
 ```
 
 Release builds run R8; debug builds do not. A change that adds reflection, JNI or a class loaded

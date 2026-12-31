@@ -1,7 +1,7 @@
 # Contributing to CarLink
 
 How to build, test and submit a change to CarLink. Bug reports and ideas are welcome too: use the
-[issue forms](https://github.com/F-e-n-y-x/CarLink/issues/new/choose).
+[issue forms](https://github.com/hungnq131193-ux/CarLink/issues/new/choose).
 
 ## Before you start
 
@@ -17,8 +17,7 @@ How to build, test and submit a change to CarLink. Bug reports and ideas are wel
 
 ## Build and test
 
-The project uses **no GitHub Actions or other CI**. Run the tests locally before every pull
-request:
+GitHub Actions runs every test on each push and pull request. To run them locally first:
 
 ```sh
 S=.claude/skills/carlink-dev/scripts/dev.sh

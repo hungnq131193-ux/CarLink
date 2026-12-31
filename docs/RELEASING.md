@@ -1,13 +1,25 @@
-# Releasing CarLink
+# Releasing CarLink VN
 
-CarLink releases are built, signed and uploaded **on the maintainer's computer**, never by GitHub
-Actions. Two things exist only on that computer: the release signing key and the CarPlay
-accessory identity (`offline-mfi/`). The project uses no GitHub Actions at all: tests run locally
-(`dev.sh test`, and `scripts/release.sh` runs them before every release).
+GitHub Actions tests, builds, signs and publishes every release (`.github/workflows/android.yml`).
+Installed copies find new versions through GitHub's "latest release" API and install them only
+after checking them (see "What the app checks").
 
-Installed copies of CarLink find new versions through GitHub's "latest release" API and install
-them only after checking them (see "What the app checks" below). A release is therefore
-published exactly as `scripts/release.sh` produces it.
+## Release a version
+
+1. Raise `versionName` in `app/build.gradle.kts`.
+2. Add a `## [X.Y.Z] - YYYY-MM-DD` section to `CHANGELOG.md`, and update the README if a feature changed.
+3. Push to `main` (or merge into it).
+
+| Push | What runs |
+|---|---|
+| any branch, any pull request | resource check, lint, the unit tests of the app, the core and both engines, and the APKs, which stay in the run's artifacts for 30 days |
+| `main`, with a `versionName` that has no release yet | the same, then the release `vX.Y.Z` with the four APKs and their `.sha256` files, once everything passed |
+| `main`, with a version that is out already | the same as any branch: a published release is never replaced |
+| only `*.md`, `docs/` or `design/` | nothing |
+
+`scripts/package_release.sh` checks every APK before it is published: exactly one signer, the
+pinned certificate; the right package, versionName and versionCode; not debuggable; no signing
+material inside.
 
 ## Versions
 
@@ -33,136 +45,58 @@ published exactly as `scripts/release.sh` produces it.
   install: smaller download, slower install, and the installed app takes the extracted libraries'
   space in addition to the APK.
 - `CHANGELOG.md` gets a `## [X.Y.Z] - YYYY-MM-DD` section, written for drivers. Its text becomes
-  the release notes that the update popup shows (unless you pass `--notes-file`).
+  the release notes that the update popup shows.
 
 ## The release page
 
-The GitHub release page is the changelog text, then a line that is exactly `<!-- more -->`,
-then `scripts/release-notes-footer.md` with its placeholders filled in (`{{TAG}}`, `{{APK}}`,
-`{{DOWNLOADS}}` (the table of APKs with sizes), `{{CERT}}`): screenshots, download
-and install steps, how to check a download, the signing certificate, the CarPlay notice, and source and license. `scripts/release.sh`
-refuses to publish a page that still contains a `{{placeholder}}`.
-
-- **The in-app popup shows only the text above `<!-- more -->`** (`ReleaseInfo.MORE_MARKER`), so
-  keep everything a driver should read in the popup above it, and the install material below.
-- If your notes file already contains a `<!-- more -->` line, the script adds no footer: you
-  then write the whole page yourself.
-- Keep the footer consistent with the README: the same CarPlay notice, the same "Android 7.1 or
-  newer", the same certificate fingerprint and the same Diagnostics path. When you change one,
-  change the other. A published page can be edited on GitHub (or with `gh release edit`)
-  without touching its assets.
+The changelog section, a line that is exactly `<!-- more -->`, then `scripts/release-notes-footer.md`
+with `{{TAG}}` and `{{APK}}` filled in. The in-app popup shows only the text above that line.
 
 ## The signing key
 
-| File | Holds |
+The key and its passwords are GitHub secrets of this repository, and exist outside it only where the
+owner keeps them. The certificate's SHA-256 is
+`13:5C:66:D7:AB:E9:80:DD:D2:15:1F:B8:77:E2:FC:3D:78:99:D7:56:F0:BE:A1:CD:55:6E:6C:CC:E6:89:85:FF`,
+pinned in `gradle.properties`: the updater accepts no other.
+
+| Secret | Holds |
 |---|---|
-| `~/.carlink-private/release/carlink-release.jks` | the release keystore |
-| `~/.carlink-private/release/signing.env` | `ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` (read by `app/build.gradle.kts`) |
-| `~/.carlink-private/offline-mfi/` | the CarPlay accessory identity (`identity.pk8`, `certificate.p7b`) |
+| `ANDROID_KEYSTORE_BASE64` | the keystore, base64 |
+| `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | what opens it |
+| `CARPLAY_IDENTITY_BASE64` (optional, not set) | a tar.gz with `offline-mfi/identity.pk8` and `offline-mfi/certificate.p7b` ([BUILDING.md](BUILDING.md#carplay-authentication-files-not-in-git)) |
 
-The certificate's SHA-256 is
-`03:74:68:CA:5B:EB:70:EA:5F:68:54:33:29:B0:33:68:24:7D:FB:39:3D:3F:62:6A:6B:47:2D:10:E5:65:7D:21`.
-It is pinned in `app/src/main/java/com/carlink/app/update/UpdateVerifier.kt` (`ReleaseKey`), and
-`scripts/release.sh` reads it from there.
+**Back the key up** in two places. GitHub never shows a secret again. Without the key nobody can
+update installed copies: Android accepts only the same signer. If it leaks, anyone can sign an "update".
 
-**Back the key up.** Copy `~/.carlink-private/` (keystore, `signing.env` and `offline-mfi/`) to
-at least two places you control and that are not this computer, for example an encrypted USB
-stick and an encrypted password-manager attachment. Keep the passwords with it.
+## Take over the original project's updates
 
-**If the key is lost, nobody can update CarLink any more.** Android installs an update only when
-it is signed with the same key as the installed app, and the in-app updater refuses any other
-key. A new key would mean a new app: every user would have to uninstall CarLink (losing its
-settings and phone pairings) and install it again by hand. If the key leaks, anyone can sign an
-"update" that installed copies would accept; treat it like a password.
-
-Never commit any of these files. `.gitignore` blocks `*.jks`, `*.keystore`, `*.pk8`, `*.p7b`,
-`*.apk` and `dist/`, but check `git status` anyway.
-
-## Release steps
-
-1. On `main`, with everything committed and pushed: set `versionName` in
-   `app/build.gradle.kts` and add the `CHANGELOG.md` section. Commit and push.
-2. Build and check, without publishing:
-
-   ```sh
-   scripts/release.sh 1.0.0
-   ```
-
-   It stops with `release: ERROR: …` at the first problem. In order it checks that:
-   1. the tree is clean, the branch is `main`, and `versionName` is `1.0.0`;
-   2. `~/.carlink-private/release/signing.env` exists and sets all four signing variables (it is
-      sourced, never printed);
-   3. `~/.carlink-private/offline-mfi/identity.pk8` exists (`DIPLAY_AUTH_ASSETS_DIR` is set to
-      `~/.carlink-private`, so the APK carries CarPlay's identity);
-   4. `dev.sh test` passes (resource collisions and all unit-test suites);
-   5. `:app:assembleRelease -Pcarlink.abiSplits=true` builds (R8 and lint vital) the universal
-      APK and one per ABI;
-   6. for every APK, `apksigner verify --print-certs` shows exactly one signer, the pinned
-      certificate; the APK contains `assets/offline-mfi/`; it is not debuggable; its package,
-      versionCode and versionName are right; and it carries native libraries for exactly its
-      ABI (the universal one for all three);
-   7. it copies the APKs to `dist/` (`CarLink-1.0.0.apk`, `CarLink-1.0.0-arm64-v8a.apk`, …) and
-      writes a `.sha256` next to each (only the universal one's is uploaded).
-3. Install `dist/CarLink-1.0.0.apk` (and the per-ABI APK for the tablet) on the test tablet and check CarPlay and Android Auto over
-   USB and wirelessly (the `carlink-device` skill). The release package `com.carlink.app` installs
-   next to the debug build; stop or uninstall one of them for a clean test.
-4. Publish:
-
-   ```sh
-   scripts/release.sh 1.0.0 --publish                 # notes from CHANGELOG.md
-   scripts/release.sh 1.0.0 --notes-file notes.md --publish
-   ```
-
-   This repeats every check and the build, then also requires that `main` equals `origin/main`
-   (the release's source must be public under the AGPL), that the tag does not exist yet, and
-   that `gh` is logged in. It then creates the annotated tag `v1.0.0`, pushes it, and runs
-   `gh release create v1.0.0 <the four APKs and CarLink-1.0.0.apk.sha256> --title
-   "CarLink 1.0.0" --notes-file … --latest` (a full release, not a pre-release, marked latest),
-   with the notes followed by `<!-- more -->` and the footer (see "The release page").
-   Last, it compares the SHA-256 GitHub gives for each file with the one in `dist/`.
-   Installed copies see the release within six hours.
-
-## Beta versions (pre-releases)
-
-A beta is an ordinary release (same `vX.Y.Z` tag, same assets, same key and checks)
-that GitHub marks as a pre-release. Only copies set to Settings › About › Versions you get › **Beta**
-see it: they read `GET /repos/F-e-n-y-x/CarLink/releases?per_page=20` instead of
-`releases/latest` and take the highest usable version, pre-release or not
-(`ReleaseParser.newest`). Every other copy keeps reading `releases/latest`, which GitHub never
-points at a pre-release. The download is verified exactly as for a release.
+The original is the remote `upstream` (`git remote add upstream https://github.com/F-e-n-y-x/CarLink.git`).
 
 ```sh
-scripts/release.sh 1.0.16                          # build and check, as for a release
-scripts/release.sh 1.0.16 --prerelease --publish   # tag v1.0.16, "CarLink 1.0.16 (beta)"
+git fetch upstream && git switch -c upstream-update main
+git merge upstream/main
 ```
 
-`--prerelease` changes only the last step: `gh release create … --prerelease --latest=false`.
-All checks (branch `main` equal to `origin/main`, the changelog section, tests, signer) still run.
+What differs here on purpose, so conflicts are quick to settle:
 
-- The `test-<date>` builds for one reporter are something else: the separate package
-  `com.carlink.app.hudtest`, with a tag the updater never offers.
-- The version number is used up: the next build, test or release, needs a higher version.
-- To make a tested pre-release the release for everyone, without rebuilding:
-  `gh release edit v1.0.16 --prerelease=false --latest` (and edit the title).
-- A driver who goes back to Stable keeps the installed beta until a higher release
-  appears; Android cannot install a lower versionCode over it.
+- **Identity:** package, repository and certificate are in `gradle.properties`; keep this repository's.
+- **Own files:** `connection/StereoCarLink.kt` (the pause), `switcher/SoundAndLight.kt`, `res/values-vi/`, `.github/`.
+- **Moved code:** the session's types are in `connection/SessionState.kt` (before: the top of `SessionManager.kt`), the
+  screens' models in `ui/UiModels.kt` (before: the top of `CarLinkViewModel.kt`).
+- **Default size:** `InterfaceSize.DEFAULT`.
+- **New texts:** `python3 scripts/translation_missing.py vi` lists what still needs Vietnamese.
 
-A rehearsal on another branch: `CARLINK_RELEASE_ALLOW_BRANCH=1 scripts/release.sh 1.0.0`. It runs
-every check except the branch and refuses `--publish`.
-
-If publishing fails after the tag was pushed, finish the release in GitHub's web page with the four
-APKs and `CarLink-1.0.0.apk.sha256` from `dist/`, or delete the tag (`git push origin :refs/tags/v1.0.0` and `git tag -d v1.0.0`)
-and run the script again. Never replace the assets of a published release: copies that already
-downloaded it would see a checksum mismatch. Publish a new patch version instead.
+Push the branch: the checks run. Merge it into `main` with a new version when they pass. The engines
+in `vendor/` come with it; update them by hand only as [VENDOR_CHANGES.md](VENDOR_CHANGES.md) says.
 
 ## What the app checks
 
 The updater lives in `app/src/main/java/com/carlink/app/update/` (logic, no UI) and
 `ui/update/UpdateDialog.kt` (the popup).
 
-- Only the release package `com.carlink.app`, signed with the pinned key, checks for updates.
+- Only the release package `vn.carlink.app`, signed with the pinned key, checks for updates.
   Debug builds (`com.carlink.app.hudtest`) and builds signed with any other key never do.
-- `GET https://api.github.com/repos/F-e-n-y-x/CarLink/releases/latest` (on
+- `GET https://api.github.com/repos/hungnq131193-ux/CarLink/releases/latest` (on
   Beta, `releases?per_page=20`, pre-releases included; choosing it checks at once), at most every 6 hours
   (Home in front, setup finished, "Automatically check for updates" on, and no projection
   session starting, running or asking to switch), or when the driver taps Check for updates.
@@ -174,7 +108,7 @@ The updater lives in `app/src/main/java/com/carlink/app/update/` (logic, no UI) 
   has not chosen "Ignore this version" for that tag.
 - The APK is downloaded into the app's cache. Before installing, all three must pass, or the file
   is deleted and the popup says why: its SHA-256 equals GitHub's `digest` of the asset (else the `.sha256` asset); PackageManager reads
-  it as `com.carlink.app` with a higher versionCode; its only signer is the pinned certificate.
+  it as `vn.carlink.app` with a higher versionCode; its only signer is the pinned certificate.
 - It is installed with a PackageInstaller session. When Android does not yet allow CarLink to
   install apps, the popup explains it and opens "Install unknown apps" for CarLink; the install
   continues when CarLink comes back to the front.

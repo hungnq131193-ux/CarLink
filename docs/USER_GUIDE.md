@@ -91,7 +91,7 @@ CarLink updates itself from this repository's Releases:
   offered again), **Later** (asks again at the next check) and **Download & install**.
 - The download goes to CarLink's private storage with a progress bar and **Cancel**. Before
   anything is installed, CarLink checks that the file matches the SHA-256 GitHub gives for it, that
-  it is CarLink (`com.carlink.app`) with a higher version, and that it is signed with CarLink's
+  it is CarLink (`vn.carlink.app`) with a higher version, and that it is signed with CarLink's
   release key. If any check fails, it says why and deletes the file.
 - Android asks once to let CarLink install apps, then shows its own install confirmation.
 - **Settings › About › Check for updates** checks now ("You're up to date" or the popup);

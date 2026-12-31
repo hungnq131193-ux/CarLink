@@ -21,7 +21,7 @@ The index of CarLink's documentation: what each page covers and who it is for. S
 | [BUILDING.md](BUILDING.md) | Toolchain, build and test commands, CarPlay authentication files, the screenshot gallery, testing on a real device |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | The one-APK, two-process design, the modules, where each part of the connection layer lives |
 | [INTEGRATION.md](INTEGRATION.md) | Reusing the backend: the `:carlink-core` library, `CarLinkCore.install`, the host interface, a minimal launcher |
-| [RELEASING.md](RELEASING.md) | Versions, the signing key, `scripts/release.sh`, and what the in-app updater checks |
+| [RELEASING.md](RELEASING.md) | Versions, the signing key, the GitHub Actions release, taking over upstream updates, and what the in-app updater checks |
 | [VENDOR_CHANGES.md](VENDOR_CHANGES.md) | Every change made inside the vendored DiPlay and DiAuto engines, and how to audit them |
 | [LOW_END_PERFORMANCE.md](LOW_END_PERFORMANCE.md) | Measurements and rules for cheap head units: lite rendering, deferred start-up, smaller APK |
 | [perf/LEDGER.md](perf/LEDGER.md) | The performance loop: KPIs per device class, experiments (A/B, kill switch), backlog, field tests. `scripts/perf/analyze.py` reads its logs; it is a dev tool, not part of the app |

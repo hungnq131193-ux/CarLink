@@ -1,12 +1,23 @@
 # Changelog
 
 CarLink's releases, newest first. Versions follow `major.minor.patch`; each one is a release on
-[GitHub](https://github.com/F-e-n-y-x/CarLink/releases) with its APK. The text under each version
+[GitHub](https://github.com/hungnq131193-ux/CarLink/releases) with its APK. The text under each version
 is what the in-app update popup shows.
 
 ## [Unreleased]
 
-- **Freeze Car Link 2.0 (FYT stereos):** when the stereo's own Car Link 2.0 blocks the Bluetooth module, the failure screen has a **Freeze** button that turns it off and connects again. The switch in Settings › Connection is now called "Freeze the stereo's Car Link 2.0". Without ADB or root, CarLink explains how to turn on ADB on the stereo. Thanks to @wipika for the idea (#126).
+## [1.2.0] - 2026-12-31
+
+First version of CarLink VN. It installs next to the original CarLink, which you can keep; use one of them at a time.
+
+- **Vietnamese.** CarLink follows the stereo's language, as before. CarPlay and Android Auto themselves use the phone's language.
+- **Smaller picture by default,** so more of the map and more apps fit. A size you already chose stays. Change it in Settings › Display or with the floating button.
+- **Pause Car Link 2.0 (FYT stereos):** when the stereo's own Car Link 2.0 blocks the Bluetooth module, the failure screen can now pause it: CarLink switches it off as it connects and on again about 30 seconds after it disconnects. Settings › Connection has the switch, and "Freeze" turns it off for good. Both need ADB or root on the stereo; CarLink explains how. Not yet confirmed on a stereo.
+- **Volume and brightness in the floating panel.** Brightness asks once for Android's permission; automatic brightness comes back after the session. After an idea in #161 and work by @reason706.
+- **CarPlay:** this build carries no CarPlay accessory identity, so CarPlay needs a stereo with an MFi chip that CarLink can use. Android Auto is not affected.
+
+From the original project since 1.1.2:
+
 - **New setting, "Turn on Bluetooth":** for stereos that start with Bluetooth off. It works up to Android 12L; newer versions don't let apps do this. Off by default (#255).
 - **"Keep Bluetooth music disconnected"** now also works when CarPlay's sound plays through the car's own Bluetooth. If you hear CarPlay through this stereo's Bluetooth, keep it off, or there is no sound (#202).
 - **CarPlay in a launcher card (experimental):** with "Fit CarPlay to a split screen" on too, CarPlay fits the card and the full screen without reconnecting, once it has been in both. That now includes stereos whose home screen reports the card as a split screen, where it still reconnected after every start (#244).

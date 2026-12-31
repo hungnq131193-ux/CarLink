@@ -5,14 +5,14 @@ security.
 
 ## Supported versions
 
-Only the latest release on [GitHub Releases](https://github.com/F-e-n-y-x/CarLink/releases/latest)
+Only the latest release on [GitHub Releases](https://github.com/hungnq131193-ux/CarLink/releases/latest)
 gets fixes. The in-app updater offers new releases to installed copies.
 
 ## Reporting a vulnerability
 
 Please do not open a public issue for a security problem. Report it privately through GitHub:
 **Security › Report a vulnerability** on this repository
-([direct link](https://github.com/F-e-n-y-x/CarLink/security/advisories/new)). If that is not
+([direct link](https://github.com/hungnq131193-ux/CarLink/security/advisories/new)). If that is not
 available, open an issue that asks for a private contact, without any details.
 
 Include the CarLink version, the device and Android version, what an attacker can do and the
@@ -29,8 +29,8 @@ release.
   and a report that it can be extracted is not a vulnerability. Builds from source contain no
   identity ([docs/BUILDING.md](docs/BUILDING.md#carplay-authentication-files-not-in-git)).
 - **Updates are verified before they are installed.** The updater only runs in the release
-  package `com.carlink.app` signed with CarLink's key, and installs a download only when its
-  SHA-256 matches the one GitHub gives for the file (or the release's `.sha256` file), it is `com.carlink.app` with a higher version,
+  package `vn.carlink.app` signed with CarLink's key, and installs a download only when its
+  SHA-256 matches the one GitHub gives for the file (or the release's `.sha256` file), it is `vn.carlink.app` with a higher version,
   and its only signer is the pinned certificate
   ([docs/RELEASING.md › What the app checks](docs/RELEASING.md#what-the-app-checks)). A way
   around any of these checks is a vulnerability.

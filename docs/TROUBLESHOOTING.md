@@ -41,7 +41,7 @@ neither CarPlay nor Android Auto can start wirelessly. Re-pairing or turning Blu
 does not help. Connect the phone with a USB cable (**Use a USB cable** shows how); it works the
 same. Diagnostics shows **Car stereo Bluetooth is a separate module** with what was found. To help
 add wireless for your stereo, tap **Report on GitHub** in Diagnostics (or **Share log** and
-[open an issue](https://github.com/F-e-n-y-x/CarLink/issues/new/choose)): the report says which kind
+[open an issue](https://github.com/hungnq131193-ux/CarLink/issues/new/choose)): the report says which kind
 of module it is. Details: [design/EXTERNAL_BLUETOOTH.md](../design/EXTERNAL_BLUETOOTH.md).
 
 **Trying wireless Android Auto through the stereo's module (experimental).** Settings ›
@@ -50,12 +50,13 @@ Connection › **Advanced** › **Wireless through the stereo's Bluetooth module
 instead. It is on by default. It works on some stereos (see
 [stereos confirmed on a module route](../design/EXTERNAL_BLUETOOTH.md#stereos-confirmed-on-a-module-route));
 others are still untested. On an FYT stereo, first disable
-the stereo's own **Car Link 2.0** app (`com.syu.carlink`): Settings › Connection › **Freeze the
-stereo's Car Link 2.0**, or **Freeze Car Link 2.0** on the screen that says the stereo's Bluetooth is busy.
+the stereo's own **Car Link 2.0** app (`com.syu.carlink`): Settings › Connection › **Pause Car
+Link 2.0 only while connected** (off as CarLink connects, on again about 30 seconds after), or **Freeze the stereo's Car
+Link 2.0** (off for good). **Pause Car Link 2.0 and connect** is also on the screen that says the stereo's Bluetooth is busy.
 CarLink uses the stereo's own ADB or root for it, so turn on **USB debugging** (and **ADB over network**, if there
 is one) in the stereo's Developer options when it asks for it. Freezing is Android's own Disable: nothing is
 deleted, and its own CarPlay and Android Auto don't work until you unfreeze it with the same switch. Do that
-before you uninstall CarLink. Without ADB or root, choose **Disable** on the app's page in Android Settings, or
+before you uninstall CarLink; for a pause, turn its switch off and wait 30 seconds. Without ADB or root, choose **Disable** on the app's page in Android Settings, or
 **Force stop** where Disable is missing. Force stop may not last: FYT's system app can start Car Link 2.0 again
 within seconds. [App Manager](https://github.com/MuntashirAkon/AppManager) (free, open source) can freeze it too,
 but needs the same ADB or root access (suggested by @wipika in #126). Then pair the phone with the stereo as usual, tap **Connect**, and afterwards send
@@ -66,7 +67,7 @@ CarPlay also goes through the module on stereos that pass the phone's data throu
 
 **"The stereo's Bluetooth is busy or blocked"** or **"Couldn't reach the stereo's Bluetooth module".** The
 experimental setting above is on, but the module did not answer. On an FYT stereo the stereo's own Car Link
-app is usually still enabled: tap **Freeze Car Link 2.0**, and
+app is usually still enabled: tap **Pause Car Link 2.0 and connect**, and
 CarLink tries again. Otherwise this stereo's module is not one CarLink can talk to yet. Turn the setting off and use the
 USB cable, and send the report from Diagnostics so support can be added.
 
@@ -152,7 +153,7 @@ mobile data on the phone.
 
 **"CarPlay can't sign in".** This build has no CarPlay authentication files: you are running a
 build from source. Install the release APK from
-[Releases](https://github.com/F-e-n-y-x/CarLink/releases/latest). Android Auto works either way.
+[Releases](https://github.com/hungnq131193-ux/CarLink/releases/latest). Android Auto works either way.
 
 **CarPlay: sound but black screen (iOS 27).** The iPhone connects and plays music, touches work,
 but no picture appears and Home stays on **Starting the picture**. On iOS 27 some iPhones open the
@@ -275,7 +276,7 @@ one projection app at a time: uninstall or stop the others.
 
 **"Couldn't reach GitHub" or "Update not installed".** Check the internet connection and try
 **Settings › About › Check for updates** again. A download that fails a check is deleted and the
-popup says why; only the official release (`com.carlink.app`, signed with CarLink's key) updates
+popup says why; only the official release (`vn.carlink.app`, signed with CarLink's key) updates
 itself.
 
 ## Reporting a problem
@@ -312,7 +313,7 @@ the file from **Share log**.
    merges CarPlay, Android Auto and CarLink's own decisions, with addresses hidden. It ends with
    CarLink's own lines from Android's system log (a crash or a freeze shows there), with names,
    addresses and identifiers hidden and any line that could hold a password left out.
-2. [Open a bug report](https://github.com/F-e-n-y-x/CarLink/issues/new/choose) with: the screen
+2. [Open a bug report](https://github.com/hungnq131193-ux/CarLink/issues/new/choose) with: the screen
    (head unit or tablet model) and its Android version, the phone and its iOS or Android version,
    CarPlay or Android Auto, USB or wireless (and which wireless method), what you expected and
    what happened, and the log.

@@ -8,7 +8,7 @@
 #   dev.sh size <WxH> [dpi] resize the emulator screen (e.g. 1080x2400 420 for a phone; "reset")
 #   dev.sh logs             CarLink/engine log lines since the last install
 #   dev.sh build-release    the shrunk (R8) release APK; signed with the debug key unless ANDROID_KEYSTORE_* is set
-#   dev.sh install-release  install the release APK (package com.carlink.app) and launch it
+#   dev.sh install-release  install the release APK (package vn.carlink.app) and launch it
 #
 # The emulator is the default target. The user's tablet (192.168.10.103:5555) may be used for live
 # connection testing (permission given 2026-10-09): pass CARLINK_TARGET=tablet explicitly.
@@ -31,7 +31,7 @@ ADB="$HOME/android-sdk/platform-tools/adb"
 APK="$ROOT/app/build/outputs/apk/debug/app-debug.apk"
 PKG="com.carlink.app.hudtest"
 RELEASE_APK="$ROOT/app/build/outputs/apk/release/app-universal-release.apk" # next to app-<abi>-release.apk
-RELEASE_PKG="com.carlink.app"
+RELEASE_PKG="vn.carlink.app"
 SHOTS="/tmp/carlink-shots"
 export ANDROID_HOME="$HOME/android-sdk"
 export ANDROID_SDK_ROOT="$HOME/android-sdk"  # Gradle refuses to configure when the two disagree (the shell sets /opt/android-sdk).
@@ -79,7 +79,7 @@ case "$cmd" in
             ANDROID_KEY_ALIAS=androiddebugkey ANDROID_KEY_PASSWORD=android)
     fi
     # Lint vital is skipped: this is a test build, and it doubles the build time.
-    # The universal APK and one per ABI, as released (scripts/release.sh).
+    # The universal APK and one per ABI, as released (.github/workflows/android.yml).
     rm -f "$ROOT"/app/build/outputs/apk/release/*.apk
     env "${auth[@]}" "${sign[@]}" "${GRADLE_LOCK[@]}" ./gradlew --no-daemon -q :app:assembleRelease -x lintVitalAnalyzeRelease \
       -Pcarlink.abiSplits=true ${CARLINK_GRADLE_ARGS:-}

@@ -17,8 +17,8 @@ standalone DiPlay app. In CarLink they are reference only. Where they differ, Ca
   them. Settings live in CarLink's UI (`app/.../ui/settings`) and reach the engines through
   `UnifiedSettings` and `CarPlaySettings`.
 - English is the source; translations are welcome, one pull request per language with a named checker
-  (`docs/TRANSLATING.md`). New CarLink strings go in `values/` with the `carlink_` prefix; don't add or
-  change a translation yourself, and never touch the engines' own `values-*` folders. Logs, the log
+  (`docs/TRANSLATING.md`). New CarLink strings go in `values/` with the `carlink_` prefix; Vietnamese (`values-vi`) is kept complete here with every new text; don't
+  change another translation yourself, and never touch the engines' own `values-*` folders. Logs, the log
   summary and issue reports stay English (`AppLanguage.english(context)`).
 - Change engine code only through small `// CarLink` hooks, each with a row in
   `docs/VENDOR_CHANGES.md`. Update an engine with the upstream-diff procedure in that file, never
