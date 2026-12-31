@@ -218,7 +218,7 @@
     <string name="carlink_settings_battery_failed">Preverjanje ni uspelo</string>
     <string name="carlink_settings_ev_model">Model avtomobila</string>
     <string name="carlink_settings_ev_model_detail">Nastavi velikost baterije in porabo energije avtomobila za postanke za polnjenje v Google Zemljevidih</string>
-    <string name="carlink_settings_ev_model_unknown_detail">Izberite svoj avto ali pa ga Android Auto prikaže kot električnega, ko CarLink prebere napolnjenost 50 % ali več</string>
+    <string name="carlink_settings_ev_model_unknown_detail">Izberite svoj avto ali pa ga Android Auto prikaže kot električnega, ko CarLink prebere napolnjenost vsaj 50 %</string>
     <string name="carlink_settings_ev_model_sheet_body">Google Zemljevidi z velikostjo baterije ter težo in obliko avtomobila napovejo napolnjenost ob prihodu. Izberite baterijo, ki jo ima vaš avto.</string>
     <string name="carlink_settings_ev_model_automatic">Samodejno</string>
     <string name="carlink_settings_ev_model_automatic_detail">Velikost baterije prebere iz avtomobila</string>
