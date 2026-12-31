@@ -35,6 +35,8 @@
     <string name="carlink_settings_auto_usb_detail">Démarre dès que vous branchez un téléphone en USB</string>
     <string name="carlink_settings_start_boot">Démarrer avec la voiture</string>
     <string name="carlink_settings_start_boot_detail">CarLink s’ouvre quand l’autoradio s’allume. Sur certains autoradios, ajoutez aussi CarLink à la liste de démarrage automatique.</string>
+    <string name="carlink_settings_turn_bluetooth_on">Activer le Bluetooth</string>
+    <string name="carlink_settings_turn_bluetooth_on_detail">Pour les autoradios qui démarrent avec le Bluetooth désactivé. CarLink active le Bluetooth de cet écran au réveil de l’autoradio et à l’ouverture de CarLink.</string>
     <string name="carlink_settings_paused_title">La connexion automatique est en pause</string>
     <string name="carlink_settings_paused_body">Vous avez déconnecté le téléphone : CarLink attend que vous le reconnectiez.</string>
     <string name="carlink_settings_resume">Réactiver</string>
@@ -412,12 +414,16 @@
     <!-- FYT stereos: their own app "Car Link 2.0" (com.syu.carlink), switched off and on through the stereo's own ADB or root (connection/StereoCarLink). -->
     <string name="carlink_settings_stereo_car_link">Désactiver le Car Link 2.0 de l’autoradio</string>
     <string name="carlink_settings_stereo_car_link_detail">Tant qu’il est activé, il utilise le module Bluetooth de l’autoradio et CarLink ne peut pas se connecter sans fil par ce module. Tant qu’il est désactivé, son propre CarPlay et son Android Auto ne fonctionnent pas. L’autoradio peut demander d’autoriser le débogage. Réactivez-le avant de désinstaller CarLink.</string>
+    <string name="carlink_settings_borrow_car_link">Mettre Car Link 2.0 en pause seulement pendant la connexion</string>
+    <string name="carlink_settings_borrow_car_link_detail">CarLink le désactive en se connectant par le module Bluetooth de l’autoradio et le réactive environ 30 secondes après la déconnexion. Désactivez cette option et attendez sa réactivation avant de désinstaller CarLink.</string>
     <string name="carlink_stereo_car_link_restart_title">Redémarrez l’autoradio</string>
     <string name="carlink_stereo_car_link_restart">Car Link 2.0 est désactivé, mais il continue de fonctionner jusqu’au redémarrage de l’autoradio.</string>
     <string name="carlink_stereo_car_link_approve_title">Autorisez le débogage</string>
+    <string name="carlink_stereo_car_link_approve_retry">Si l’autoradio demande « Autoriser le débogage USB ? », choisissez Toujours autoriser. Puis réessayez.</string>
     <string name="carlink_stereo_car_link_by_hand_title">CarLink ne peut pas le changer ici</string>
     <!-- %1$s: a command to type on a computer. Disable, Enable and Force stop are Android's own buttons. -->
     <string name="carlink_stereo_car_link_by_hand_off">Cet autoradio ne l’autorise pas à CarLink, mais vous pouvez le faire sur la page de l’application :\n\n• Choisissez Désactiver.\n• Pas de bouton Désactiver ? Essayez Forcer l’arrêt, puis revenez et touchez Se connecter. Certains autoradios rouvrent Car Link 2.0 en quelques secondes. Dans ce cas, seule la commande ci-dessous fonctionne.\n\nAvec un ordinateur et ADB :\n%1$s</string>
+    <string name="carlink_stereo_car_link_need_debugging">Pour cela, CarLink a besoin de l’ADB de l’autoradio :\n\n1. Dans Paramètres › À propos de l’autoradio, touchez 7 fois le numéro de build.\n2. Dans les options pour les développeurs, activez le débogage USB et ADB via le réseau. Certains autoradios n’ont pas les deux.\n3. Revenez et réessayez.\n\nImpossible ? Ouvrez la page de l’application et choisissez Désactiver. S’il n’y a que Forcer l’arrêt, certains autoradios rouvrent Car Link 2.0 en quelques secondes.\n\nOu avec un ordinateur et ADB :\n%1$s</string>
     <string name="carlink_stereo_car_link_by_hand_on">Cet autoradio ne l’autorise pas à CarLink. Sur la page de l’application, choisissez Activer.\n\nOu avec un ordinateur et ADB :\n%1$s</string>
     <string name="carlink_stereo_car_link_open">Ouvrir la page de l’application</string>
     <string name="carlink_settings_daynight_projection">CarPlay et Android Auto</string>

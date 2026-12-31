@@ -35,6 +35,8 @@
     <string name="carlink_settings_auto_usb_detail">Empieza en cuanto conectas un móvil con un cable USB</string>
     <string name="carlink_settings_start_boot">Abrir al encender el coche</string>
     <string name="carlink_settings_start_boot_detail">CarLink se abre cuando se enciende el autorradio. En algunos autorradios, añade también CarLink a su lista de inicio automático.</string>
+    <string name="carlink_settings_turn_bluetooth_on">Activar el Bluetooth</string>
+    <string name="carlink_settings_turn_bluetooth_on_detail">Para autorradios que arrancan con el Bluetooth desactivado. CarLink activa el Bluetooth de esta pantalla cuando el autorradio se enciende y cuando abres CarLink.</string>
     <string name="carlink_settings_paused_title">La conexión automática está en pausa</string>
     <string name="carlink_settings_paused_body">Has desconectado el móvil: CarLink no volverá a conectar solo hasta que tú lo hagas.</string>
     <string name="carlink_settings_resume">Reactivar</string>
@@ -215,7 +217,7 @@
     <string name="carlink_settings_battery_failed">No se pudo comprobar</string>
     <string name="carlink_settings_ev_model">Modelo de coche</string>
     <string name="carlink_settings_ev_model_detail">Indica el tamaño de la batería y el consumo, para las paradas de carga de Google Maps</string>
-    <string name="carlink_settings_ev_model_unknown_detail">Elige tu coche. Si no, Android Auto lo tratará como eléctrico cuando CarLink lea una carga del 50 % o más</string>
+    <string name="carlink_settings_ev_model_unknown_detail">Elige tu coche. Si no, Android Auto lo tratará como eléctrico cuando CarLink lea una carga del 50 % o más</string>
     <string name="carlink_settings_ev_model_sheet_body">Google Maps usa la batería, el peso y la forma del coche para calcular la carga al llegar. Elige la batería de tu coche.</string>
     <string name="carlink_settings_ev_model_automatic">Automático</string>
     <string name="carlink_settings_ev_model_automatic_detail">El coche indica el tamaño de su batería</string>
@@ -412,12 +414,16 @@
     <!-- FYT stereos: their own app "Car Link 2.0" (com.syu.carlink), switched off and on through the stereo's own ADB or root (connection/StereoCarLink). -->
     <string name="carlink_settings_stereo_car_link">Desactivar el Car Link 2.0 del autorradio</string>
     <string name="carlink_settings_stereo_car_link_detail">Mientras está activado, usa el módulo Bluetooth del autorradio y CarLink no puede conectarse sin cable a través de él. Mientras está desactivado, su propio CarPlay y su Android Auto no funcionan. El autorradio puede pedir permiso para la depuración. Vuelve a activarlo antes de desinstalar CarLink.</string>
+    <string name="carlink_settings_borrow_car_link">Pausar Car Link 2.0 solo durante la conexión</string>
+    <string name="carlink_settings_borrow_car_link_detail">CarLink lo desactiva al conectarse por el módulo Bluetooth del autorradio y lo vuelve a activar unos 30 segundos después de desconectarse. Desactiva esta opción y espera a que lo haga antes de desinstalar CarLink.</string>
     <string name="carlink_stereo_car_link_restart_title">Reinicia el autorradio</string>
     <string name="carlink_stereo_car_link_restart">Car Link 2.0 está desactivado, pero sigue funcionando hasta que se reinicie el autorradio.</string>
     <string name="carlink_stereo_car_link_approve_title">Permite la depuración</string>
+    <string name="carlink_stereo_car_link_approve_retry">Si el autorradio pregunta «¿Permitir depuración por USB?», elige Permitir siempre. Luego inténtalo de nuevo.</string>
     <string name="carlink_stereo_car_link_by_hand_title">CarLink no puede cambiarlo aquí</string>
     <!-- %1$s: a command to type on a computer. Disable, Enable and Force stop are Android's own buttons. -->
     <string name="carlink_stereo_car_link_by_hand_off">Este autorradio no se lo permite a CarLink, pero puedes hacerlo tú en la página de la app:\n\n• Elige «Inhabilitar».\n• ¿No aparece? Prueba «Forzar detención», vuelve y toca Conectar. Algunos autorradios vuelven a abrir Car Link 2.0 en segundos. En ese caso solo sirve el comando de abajo.\n\nCon un ordenador y ADB:\n%1$s</string>
+    <string name="carlink_stereo_car_link_need_debugging">CarLink necesita para esto el ADB del propio autorradio:\n\n1. En Ajustes › Información del autorradio, toca 7 veces el número de compilación.\n2. En Opciones para desarrolladores, activa la depuración por USB y ADB por red. No todos los autorradios tienen ambas opciones.\n3. Vuelve e inténtalo de nuevo.\n\n¿No es posible? Abre la página de la app y elige «Inhabilitar». Si solo aparece «Forzar detención», algunos autorradios vuelven a abrir Car Link 2.0 en segundos.\n\nO con un ordenador y ADB:\n%1$s</string>
     <string name="carlink_stereo_car_link_by_hand_on">Este autorradio no se lo permite a CarLink. En la página de la app, elige «Habilitar».\n\nO con un ordenador y ADB:\n%1$s</string>
     <string name="carlink_stereo_car_link_open">Abrir la página de la app</string>
     <string name="carlink_settings_daynight_projection">CarPlay y Android Auto</string>

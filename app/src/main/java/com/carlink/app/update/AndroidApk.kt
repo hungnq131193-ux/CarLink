@@ -17,7 +17,7 @@ class AndroidApkInspector(context: Context) : ApkInspector {
 
     override fun inspect(file: File): ApkFacts? {
         val path = file.absolutePath
-        val info = archiveInfo(pm, path, modern = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P)
+        val info = archiveInfo(pm, path)
             ?: return null
         return facts(info)
     }
@@ -39,8 +39,8 @@ class AndroidApkInspector(context: Context) : ApkInspector {
 
         @Suppress("DEPRECATION")
         @SuppressLint("PackageManagerGetSignatures")
-        private fun archiveInfo(pm: PackageManager, path: String, modern: Boolean): PackageInfo? {
-            if (modern) {
+        private fun archiveInfo(pm: PackageManager, path: String): PackageInfo? {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 val info = pm.getPackageArchiveInfo(path, PackageManager.GET_SIGNING_CERTIFICATES)
                 if (info?.signingInfo != null) return info
             }

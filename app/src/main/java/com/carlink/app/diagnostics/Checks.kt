@@ -254,7 +254,7 @@ object Checks {
             cm?.allNetworks.orEmpty().any { network ->
                 val caps = cm?.getNetworkCapabilities(network) ?: return@any false
                 caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN) &&
-                    (Build.VERSION.SDK_INT < 29 || caps.ownerUid != android.os.Process.myUid())
+                    (Build.VERSION.SDK_INT < 30 || caps.ownerUid != android.os.Process.myUid())
             }
         }.getOrDefault(false)
         return CheckResult(CheckId.OTHER_VPN, if (other) CheckStatus.WARN else CheckStatus.PASS,

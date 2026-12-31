@@ -218,7 +218,7 @@
     <string name="carlink_settings_battery_failed">Preverjanje ni uspelo</string>
     <string name="carlink_settings_ev_model">Model avtomobila</string>
     <string name="carlink_settings_ev_model_detail">Nastavi velikost baterije in porabo energije avtomobila za postanke za polnjenje v Google Zemljevidih</string>
-    <string name="carlink_settings_ev_model_unknown_detail">Izberite svoj avto ali pa ga Android Auto prikaže kot električnega, ko CarLink prebere napolnjenost 50 % ali več</string>
+    <string name="carlink_settings_ev_model_unknown_detail">Izberite svoj avto ali pa ga Android Auto prikaže kot električnega, ko CarLink prebere napolnjenost 50 % ali več</string>
     <string name="carlink_settings_ev_model_sheet_body">Google Zemljevidi z velikostjo baterije ter težo in obliko avtomobila napovejo napolnjenost ob prihodu. Izberite baterijo, ki jo ima vaš avto.</string>
     <string name="carlink_settings_ev_model_automatic">Samodejno</string>
     <string name="carlink_settings_ev_model_automatic_detail">Velikost baterije prebere iz avtomobila</string>
@@ -423,6 +423,8 @@
     <!-- FYT stereos: their own app "Car Link 2.0" (com.syu.carlink), switched off and on through the stereo's own ADB or root (connection/StereoCarLink). -->
     <string name="carlink_settings_stereo_car_link">Zamrzni Car Link 2.0 avtoradia</string>
     <string name="carlink_settings_stereo_car_link_detail">Izklopi ga, dokler ga tukaj ne odmrznete. Ko je vklopljen, uporablja modul Bluetooth avtoradia, zato se CarLink prek njega ne more povezati brezžično. Ko je zamrznjen, njegova CarPlay in Android Auto ne delujeta. Avtoradio lahko vpraša za dovoljenje za odpravljanje napak. Odmrznite ga, preden odstranite CarLink.</string>
+    <string name="carlink_settings_borrow_car_link">Začasno ustavi Car Link 2.0 samo med povezavo</string>
+    <string name="carlink_settings_borrow_car_link_detail">CarLink ga izklopi, ko se poveže prek modula Bluetooth avtoradia, in ga znova vklopi približno 30 sekund po prekinitvi povezave. Preden odstranite CarLink, izklopite to možnost in počakajte, da se to zgodi.</string>
     <string name="carlink_stereo_car_link_restart_title">Znova zaženite avtoradio</string>
     <string name="carlink_stereo_car_link_restart">Car Link 2.0 je zamrznjen, vendar deluje, dokler avtoradia znova ne zaženete.</string>
     <string name="carlink_stereo_car_link_approve_title">Dovolite odpravljanje napak</string>

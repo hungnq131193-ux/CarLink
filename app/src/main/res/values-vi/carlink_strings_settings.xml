@@ -189,7 +189,7 @@
     <string name="carlink_settings_battery_failed">Không kiểm tra được</string>
     <string name="carlink_settings_ev_model">Mẫu xe</string>
     <string name="carlink_settings_ev_model_detail">Đặt dung lượng pin và mức tiêu thụ của xe, để Google Maps tính điểm dừng sạc</string>
-    <string name="carlink_settings_ev_model_unknown_detail">Hãy chọn xe của bạn; nếu không, Android Auto chỉ hiện xe điện khi CarLink đọc được mức pin từ 50 % trở lên</string>
+    <string name="carlink_settings_ev_model_unknown_detail">Hãy chọn xe của bạn; nếu không, Android Auto chỉ hiện xe điện khi CarLink đọc được mức pin từ 50 % trở lên</string>
     <string name="carlink_settings_ev_model_sheet_body">Google Maps dùng dung lượng pin, trọng lượng và hình dáng xe để dự đoán mức pin khi đến nơi. Hãy chọn loại pin của xe bạn.</string>
     <string name="carlink_settings_ev_model_automatic">Tự động</string>
     <string name="carlink_settings_ev_model_automatic_detail">Tìm hiểu dung lượng pin từ xe</string>

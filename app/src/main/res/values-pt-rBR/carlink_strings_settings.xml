@@ -35,6 +35,8 @@
     <string name="carlink_settings_auto_usb_detail">Inicia assim que um celular é conectado com um cabo USB</string>
     <string name="carlink_settings_start_boot">Iniciar quando o carro ligar</string>
     <string name="carlink_settings_start_boot_detail">Abre o CarLink quando a central liga. Em algumas centrais, também é preciso permitir o CarLink na lista de início automático delas.</string>
+    <string name="carlink_settings_turn_bluetooth_on">Ativar o Bluetooth</string>
+    <string name="carlink_settings_turn_bluetooth_on_detail">Para centrais que ligam com o Bluetooth desativado. O CarLink ativa o Bluetooth desta tela quando a central liga e quando você abre o CarLink.</string>
     <string name="carlink_settings_paused_title">A conexão automática está pausada</string>
     <string name="carlink_settings_paused_body">Você desconectou, então o CarLink não reconecta sozinho até você conectar de novo.</string>
     <string name="carlink_settings_resume">Retomar</string>
@@ -412,12 +414,16 @@
     <!-- FYT stereos: their own app "Car Link 2.0" (com.syu.carlink), switched off and on through the stereo's own ADB or root (connection/StereoCarLink). -->
     <string name="carlink_settings_stereo_car_link">Desativar o Car Link 2.0 da central</string>
     <string name="carlink_settings_stereo_car_link_detail">Quando está ativado, ele usa o módulo Bluetooth da central, e o CarLink não consegue conectar sem fio por esse módulo. Quando está desativado, o CarPlay e o Android Auto dele não funcionam. A central pode pedir para permitir a depuração. Reative o Car Link 2.0 antes de desinstalar o CarLink.</string>
+    <string name="carlink_settings_borrow_car_link">Pausar o Car Link 2.0 só durante a conexão</string>
+    <string name="carlink_settings_borrow_car_link_detail">O CarLink o desativa ao conectar pelo módulo Bluetooth da central e o ativa de novo cerca de 30 segundos depois de desconectar. Desative esta opção e espere a reativação antes de desinstalar o CarLink.</string>
     <string name="carlink_stereo_car_link_restart_title">Reinicie a central</string>
     <string name="carlink_stereo_car_link_restart">O Car Link 2.0 está desativado, mas continua funcionando até a central reiniciar.</string>
     <string name="carlink_stereo_car_link_approve_title">Permita a depuração</string>
+    <string name="carlink_stereo_car_link_approve_retry">Se a central perguntar “Permitir a depuração USB?”, escolha Sempre permitir. Depois, tente de novo.</string>
     <string name="carlink_stereo_car_link_by_hand_title">O CarLink não consegue mudar isso aqui</string>
     <!-- %1$s: a command to type on a computer. Disable, Enable and Force stop are Android's own buttons. -->
     <string name="carlink_stereo_car_link_by_hand_off">Esta central não deixa o CarLink fazer isso, mas você pode fazer na página do app:\n\n• Escolha Desativar.\n• Não há o botão Desativar? Tente Forçar parada, depois volte e toque em Conectar. Algumas centrais abrem o Car Link 2.0 de novo em segundos. Nesse caso, só o comando abaixo resolve.\n\nCom um computador e o ADB:\n%1$s</string>
+    <string name="carlink_stereo_car_link_need_debugging">Para isso, o CarLink precisa do ADB da própria central:\n\n1. Em Configurações › Sobre da central, toque 7 vezes no número da versão.\n2. Nas opções do desenvolvedor, ative a depuração USB e o ADB pela rede. Nem toda central tem os dois.\n3. Volte e tente de novo.\n\nNão é possível? Abra a página do app e escolha Desativar. Se só houver Forçar parada, algumas centrais abrem o Car Link 2.0 de novo em segundos.\n\nOu com um computador e o ADB:\n%1$s</string>
     <string name="carlink_stereo_car_link_by_hand_on">Esta central não deixa o CarLink fazer isso. Na página do app, escolha Ativar.\n\nOu com um computador e o ADB:\n%1$s</string>
     <string name="carlink_stereo_car_link_open">Abrir a página do app</string>
     <string name="carlink_settings_daynight_projection">CarPlay e Android Auto</string>

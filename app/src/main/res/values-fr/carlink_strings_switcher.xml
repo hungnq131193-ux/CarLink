@@ -40,6 +40,10 @@
     <string name="carlink_switcher_not_now">Pas maintenant</string>
     <!-- Name of a plugged-in phone that did not report one. -->
     <string name="carlink_switcher_phone_fallback">le nouveau téléphone</string>
+    <string name="carlink_switcher_volume">Volume</string>
+    <string name="carlink_switcher_mute">Couper ou rétablir le son</string>
+    <string name="carlink_switcher_brightness">Luminosité</string>
+    <string name="carlink_switcher_brightness_allow">Touchez pour autoriser</string>
     <!-- Makes the whole screen darker at night. -->
     <string name="carlink_switcher_dimmer">Assombrir l’écran</string>
     <string name="carlink_switcher_dimmer_off">Désactivé</string>

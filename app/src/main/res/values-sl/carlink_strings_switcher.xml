@@ -42,6 +42,10 @@
     <string name="carlink_switcher_not_now">Ne zdaj</string>
     <!-- Name of a plugged-in phone that did not report one. -->
     <string name="carlink_switcher_phone_fallback">nov telefon</string>
+    <string name="carlink_switcher_volume">Glasnost</string>
+    <string name="carlink_switcher_mute">Izklopi ali vklopi zvok</string>
+    <string name="carlink_switcher_brightness">Svetlost</string>
+    <string name="carlink_switcher_brightness_allow">Tapnite, da dovolite</string>
     <!-- Makes the whole screen darker at night. -->
     <string name="carlink_switcher_dimmer">Zatemnitev</string>
     <string name="carlink_switcher_dimmer_off">Izklopljeno</string>

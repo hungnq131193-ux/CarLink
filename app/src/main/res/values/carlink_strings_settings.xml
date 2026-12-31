@@ -220,7 +220,7 @@
     <string name="carlink_settings_battery_failed">Could not check</string>
     <string name="carlink_settings_ev_model">Car model</string>
     <string name="carlink_settings_ev_model_detail">Sets the battery size and how much energy the car uses, for Google Maps\' charging stops</string>
-    <string name="carlink_settings_ev_model_unknown_detail">Choose your car, or Android Auto shows it as electric once CarLink has read a charge of 50 % or more</string>
+    <string name="carlink_settings_ev_model_unknown_detail">Choose your car, or Android Auto shows it as electric once CarLink has read a charge of 50 % or more</string>
     <string name="carlink_settings_ev_model_sheet_body">Google Maps uses the battery size and the car\'s weight and shape to predict the charge on arrival. Pick the battery your car has.</string>
     <string name="carlink_settings_ev_model_automatic">Automatic</string>
     <string name="carlink_settings_ev_model_automatic_detail">Learns the battery size from the car</string>
