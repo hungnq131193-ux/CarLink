@@ -57,7 +57,7 @@ class FytHeadUnitTest {
         fyt.engaged(Engine.CARPLAY)
         main.idle()
         assertEquals(1, bound)
-        assertEquals(listOf(9, 13), bt.registered)
+        assertEquals(listOf(9, 13, 15), bt.registered)
 
         fyt.engaged(Engine.CARPLAY) // a path switch: no second binding or registration
         fyt.engaged(null, keepSource = true) // a wireless recovery pause keeps the watch
@@ -65,13 +65,13 @@ class FytHeadUnitTest {
         fyt.engaged(Engine.CARPLAY) // the resume
         main.idle()
         assertEquals(1, bound)
-        assertEquals(listOf(9, 13), bt.registered)
+        assertEquals(listOf(9, 13, 15), bt.registered)
         assertTrue(bt.unregistered.isEmpty())
 
         fyt.engaged(null)
         main.idle()
         assertEquals(0, bound)
-        assertEquals(listOf(9, 13), bt.unregistered)
+        assertEquals(listOf(9, 13, 15), bt.unregistered)
         assertEquals("the audio source (APPID) is watched too", listOf(0), mainModule.registered)
         assertEquals(listOf(0), mainModule.unregistered)
     }
