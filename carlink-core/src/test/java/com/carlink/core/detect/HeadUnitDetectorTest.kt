@@ -77,4 +77,17 @@ class HeadUnitDetectorTest {
         assertEquals("a dashboard screen turned by an app", true, dash(720, 1920, Surface.ROTATION_90))
         assertEquals("no size yet", false, dash(0, 0))
     }
+
+    @Test @Config(qualifiers = "w411dp-h914dp-port") fun aPhoneIsAPhoneUnlessTheDriverSaysScreen() {
+        assertEquals(true, HeadUnitDetector.isPhone(app))
+        autoRotate(false)
+        assertEquals("auto-rotate says nothing about it", true, HeadUnitDetector.isPhone(app))
+        ScreenType.forcedHandheld = false
+        assertEquals(false, HeadUnitDetector.isPhone(app))
+    }
+
+    @Test @Config(qualifiers = "w1280dp-h480dp-land-hdpi") fun aStereoWithAModemIsNoPhone() {
+        builtInWide()
+        assertEquals(false, HeadUnitDetector.isPhone(app))
+    }
 }

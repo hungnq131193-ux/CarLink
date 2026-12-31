@@ -55,6 +55,9 @@
     <string name="carlink_diag_stereo_bt_maybe_body">Tìm thấy: %1$s. Điện thoại đã ghép nối với Bluetooth Android của đầu xe nên không dây vẫn có thể chạy. Nếu không, hãy dùng cáp USB.</string>
     <string name="carlink_diag_stereo_bt_proven_module">Lần không dây gần nhất kết nối qua mô-đun Bluetooth của đầu xe, nên CarLink dùng mô-đun đó.</string>
     <string name="carlink_diag_stereo_bt_proven_own">Lần không dây gần nhất kết nối qua Bluetooth Android của đầu xe, nên CarLink dùng Bluetooth đó.</string>
+    <!-- %1$s = this screen's Bluetooth name -->
+    <string name="carlink_diag_stereo_bt_own_title">Đầu xe này có hai Bluetooth</string>
+    <string name="carlink_diag_stereo_bt_own_body">CarLink đang dùng Bluetooth của màn hình này, như bạn đã chọn. Trên điện thoại, hãy ghép nối với “%1$s”. Bluetooth còn lại của đầu xe vẫn dùng để gọi điện và nghe nhạc.</string>
     <string name="carlink_diag_stereo_bt_override_note">“Không dây qua mô-đun Bluetooth của đầu xe (thử nghiệm)” đang bật trong Cài đặt.</string>
     <string name="carlink_diag_stereo_signal_service">dịch vụ mô-đun Bluetooth đang chạy</string>
     <string name="carlink_diag_stereo_signal_fyt_setting">cài đặt đầu xe có tên một mô-đun Bluetooth ngoài</string>

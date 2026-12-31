@@ -44,12 +44,20 @@ object UpdatePolicy {
         pendingSwitch == null && (state is SessionState.Idle || state is SessionState.Failed)
 
     /**
+     * May Android's install screen open now? Only a picture on screen holds it back. Waiting for [sessionQuiet]
+     * left a finished download at "Checking" for good on a stereo whose tries never end (WINCA, 2026-12-31).
+     */
+    fun mayInstall(state: SessionState): Boolean = (state as? SessionState.Active)?.phase != SessionState.Phase.Connected
+
+    /**
      * May the offer open by itself now? Only when nothing else asks something: no session or phone
      * switch, no failure on Home ([onHome]; the driver is busy with that), and no other question
      * ([otherQuestion]: which phone, or "Wi-Fi Direct restarted this stereo").
+     * On About the driver asked for it: there a try that only connects, or is blocked, does not hide the answer.
      */
     fun offerNow(state: SessionState, pendingSwitch: SessionRequest?, otherQuestion: Boolean, onHome: Boolean): Boolean =
-        sessionQuiet(state, pendingSwitch) && !otherQuestion && !(onHome && state is SessionState.Failed)
+        !otherQuestion && if (onHome) sessionQuiet(state, pendingSwitch) && state !is SessionState.Failed
+        else pendingSwitch == null && mayInstall(state)
 
     /** Offer [release]: newer than [current], and not the version the driver ignored (unless they asked). */
     fun shouldOffer(release: ReleaseInfo, current: AppVersion, ignoredTag: String?, manual: Boolean): Boolean =

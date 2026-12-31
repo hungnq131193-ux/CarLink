@@ -6,4 +6,7 @@
     <string name="carlink_core_phone_android">Điện thoại Android</string>
     <string name="carlink_core_phone_of_maker">Điện thoại %1$s</string>
     <string name="carlink_core_last_used">dùng gần nhất</string>
+    <!-- A short message while CarLink replaces a pairing the phone no longer has. -->
+    <string name="carlink_core_pairing_renew">Điện thoại đã quên màn hình này. Hãy xác nhận ghép nối trên điện thoại và tại đây.</string>
+    <string name="carlink_core_pairing_renew_failed">Chưa ghép nối được. Hãy xóa ghép nối cũ trên điện thoại và trên màn hình này, rồi ghép nối lại.</string>
 </resources>

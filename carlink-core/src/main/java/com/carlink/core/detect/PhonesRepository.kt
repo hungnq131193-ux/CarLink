@@ -141,9 +141,7 @@ class PhonesRepository(
         val device = runCatching { adapter?.getRemoteDevice(address) }.getOrNull()
         val bonded = hasPermission() && device != null &&
             runCatching { device.bondState == BluetoothDevice.BOND_BONDED }.getOrDefault(false)
-        val unpaired = !bonded || runCatching {
-            BluetoothDevice::class.java.getMethod("removeBond").invoke(device) as? Boolean == true
-        }.getOrDefault(false)
+        val unpaired = !bonded || unpair(device!!)
         refresh()
         return unpaired
     }
@@ -261,6 +259,11 @@ class PhonesRepository(
     }
 
     companion object {
+        /** Android's hidden `removeBond`; whether it began. */
+        internal fun unpair(device: BluetoothDevice): Boolean = runCatching {
+            BluetoothDevice::class.java.getMethod("removeBond").invoke(device) as? Boolean == true
+        }.getOrDefault(false)
+
         /** Phones sharing a name ("iPhone") get the end of their address, so the driver can tell them apart. */
         fun distinguishSameNames(phones: List<PairedPhone>): List<PairedPhone> {
             val counts = phones.groupingBy { it.name.trim().lowercase() }.eachCount()

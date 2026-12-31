@@ -46,6 +46,8 @@ class NativeAaHandshakeManager(
     private val scope: CoroutineScope
 ) {
     companion object {
+        /** CarLink: a poke's hands-free link this long without one answer is reported to the host. */
+        private const val HFP_SILENT_MS = 10_000L
         private val AA_UUID = UUID.fromString("4de17a00-52cb-11e6-bdf4-0800200c9a66")
         private val HFP_UUID = UUID.fromString("0000111e-0000-1000-8000-00805f9b34fb")
         // The phone-wake targets, and the rules for when a poke may run at all, live in
@@ -811,6 +813,9 @@ class NativeAaHandshakeManager(
                     "via=$via stage=${progress.stage} steps=${progress.commandsSent} ms=${elapsed()}")
                 AppLog.i("NativeAA: the hands-free connection ($label) did not complete in ${elapsed()}ms: " +
                     "$why. Android Auto will not start wireless setup without one.")
+                // CarLink: a poke cut short by the phone's own call is no silence.
+                if (progress.stage == HfpSlcInitiator.Stage.BRSF && elapsed() >= HFP_SILENT_MS) com.andrerinas.openheadunit.HostIntegration
+                    .engineEvent(null, com.andrerinas.openheadunit.HostIntegration.EngineEvent.HANDS_FREE_SILENT, "ms=${elapsed()}")
             }
             if (closeWhenDone) {
                 try { socket.close() } catch (e: Exception) {}

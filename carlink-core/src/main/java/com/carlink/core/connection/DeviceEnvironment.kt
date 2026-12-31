@@ -501,6 +501,14 @@ class DeviceEnvironment(
             return stereo.blocksWireless && moduleEnabled(stereo, preferences.wirelessOnExternalBluetooth)
         }
 
+        /**
+         * CarLink on a phone starts nothing by itself for a device it never connected to: that is most likely the car.
+         * Its try took the car's hands-free link and listened as a second Android Auto screen while the car was
+         * connecting to this very phone (HONOR BRT-AN00 with a WINCA stereo, 2026-12-31).
+         */
+        fun leftToDriver(context: Context, kind: com.carlink.core.core.PhoneKind, address: String): Boolean =
+            HeadUnitDetector.isPhone(context) && kind.engine?.let { PathMemory(context).wasWireless(it, address) } != true
+
         /** A known phone can start when Home shows: paired with Android, or reached through the module, which only its own engine decides (#18). */
         internal fun mayStartFromHome(context: Context, address: String, kind: com.carlink.core.core.PhoneKind, paired: Boolean): Boolean =
             paired || kind.engine?.let { moduleCarriesBluetooth(context, it, address) } == true

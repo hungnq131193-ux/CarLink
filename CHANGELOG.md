@@ -6,6 +6,15 @@ is what the in-app update popup shows.
 
 ## [Unreleased]
 
+## [1.2.4] - 2026-12-31
+
+Wireless Android Auto on FYT stereos (such as WINCA), and updates from inside the app. From a new log and photos; not yet confirmed on a stereo.
+
+- **The phone has forgotten the pairing:** the stereo kept a Bluetooth pairing the phone no longer had. The phone took the connection and never answered, so Android Auto could not start. CarLink now notices, removes the old pairing and asks the phone to pair again. Confirm on the phone and on the stereo; it then connects by itself.
+- **Two Bluetooths:** CarLink does not create one. Such a stereo has two: its own module for calls, and Android's. Diagnostics now names the one CarLink uses, and which name to pair with on the phone. Before, it could send you to the wrong one.
+- **CarLink installed on the phone too:** it no longer starts by itself for a device it never connected to. It was calling the stereo while the stereo was calling the phone. The phone does not need CarLink.
+- **Update from inside the app:** the offer in About stayed hidden, and a finished download waited, for as long as CarLink was trying to connect. Now only a running CarPlay or Android Auto picture holds it back. A download that breaks off goes on where it stopped, and an error says why.
+
 ## [1.2.3] - 2026-12-31
 
 Wireless Android Auto on FYT stereos (such as WINCA) without ADB, from a new log and photos of the stereo. Not yet confirmed on a stereo.

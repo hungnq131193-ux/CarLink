@@ -48,11 +48,13 @@ object Updates {
             current = current,
             supported = supported,
             downloadDir = File(app.cacheDir, "updates"),
-            log = { Log.i(TAG, it) },
+            log = {
+                Log.i(TAG, it)
+                com.carlink.core.diagnostics.EventLog.add("CarLink", "update: $it") // a shared log says why one failed
+            },
             awaitSessionQuiet = {
                 val connection = com.carlink.core.connection.Connection.get(app)
-                kotlinx.coroutines.flow.combine(connection.state, connection.pendingSwitch) { s, p -> UpdatePolicy.sessionQuiet(s, p) }
-                    .first { quiet -> quiet.also { if (!it) Log.i(TAG, "update ready; installing once the session ends") } }
+                connection.state.first { s -> UpdatePolicy.mayInstall(s).also { if (!it) Log.i(TAG, "update ready; installing once the session ends") } }
             },
         )
     }

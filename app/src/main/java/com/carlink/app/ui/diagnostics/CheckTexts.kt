@@ -126,6 +126,10 @@ private fun stereoText(result: CheckResult): CheckText {
     result.provenBluetooth?.let {
         return CheckText(stringResource(R.string.carlink_diag_stereo_bt_ok), stringResource(provenBodyRes(it)))
     }
+    // Not the module's text: it sent the driver to pair the phone with the Bluetooth CarLink was not using.
+    result.ownBluetoothName?.let {
+        return CheckText(stringResource(R.string.carlink_diag_stereo_bt_own_title), stringResource(R.string.carlink_diag_stereo_bt_own_body, it))
+    }
     val evidence = report!!.signals.map { stringResource(signalText(it)) }
         .joinToString(stringResource(R.string.carlink_diag_stereo_signal_separator))
     val note = if (result.overridden) stringResource(R.string.carlink_diag_stereo_bt_override_note) else null

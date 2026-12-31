@@ -126,6 +126,7 @@ class AndroidAutoAdapter internal constructor(
         if (kind == "PHONE_INFO") return@receiver learnPhone(s.plan, detail)
         if (kind == "WIFI_DIRECT_GROUP_FAILED") WifiDirectSupport.noteAndroidAutoGroupFailure(app, detail)
         if (kind == "MODULE_PHONE_SILENT") return@receiver FytZLinkBridge.relinkPhone()
+        if (kind == "HANDS_FREE_SILENT") return@receiver (s.plan.phoneAddress ?: s.plan.pokeAddress)?.let { PairingRenewal.renew(app, it) } ?: Unit
         deliver(s, s.tracker.onEvent(kind, detail, clock()))
     }
 

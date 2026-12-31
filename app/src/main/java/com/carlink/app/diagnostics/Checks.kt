@@ -122,6 +122,8 @@ data class CheckResult(
     val overridden: Boolean = false,
     /** [CheckId.STEREO_BLUETOOTH]: the Bluetooth sessions last connected over (DeviceEnvironment.provenRoute). */
     val provenBluetooth: com.carlink.core.connection.BluetoothRoute? = null,
+    /** [CheckId.STEREO_BLUETOOTH]: the driver chose this screen's own Bluetooth, which phones see under this name. */
+    val ownBluetoothName: String? = null,
     /** [CheckId.COMPETING_APPS]: the enabled competing apps' labels. */
     val apps: List<String> = emptyList(),
     /** [CheckId.WIFI_DIRECT]: since when Automatic skips Wi-Fi Direct on this stereo (wall clock); null while it does not. */
@@ -156,7 +158,10 @@ object Checks {
         results += carPlayAuthentication(app)
         results += bluetooth(app, inputs)
         results += ExternalBluetoothProbe.await(app).let {
-            stereoBluetooth(it, inputs.wirelessOnExternalBluetooth, com.carlink.core.connection.DeviceEnvironment.provenRoute(app, it))
+            stereoBluetooth(it, inputs.wirelessOnExternalBluetooth, com.carlink.core.connection.DeviceEnvironment.provenRoute(app, it),
+                ownName = if (!com.carlink.core.settings.CarLinkPreferences(app).useAndroidBluetooth) null else runCatching {
+                    app.getSystemService(android.bluetooth.BluetoothManager::class.java)?.adapter?.name
+                }.getOrNull().orEmpty())
         }
         if (Build.VERSION.SDK_INT >= 31 && Manifest.permission.BLUETOOTH_CONNECT in requested) {
             results += permission(app, CheckId.BLUETOOTH_PERMISSION, CheckStatus.FAIL,
@@ -374,12 +379,17 @@ object Checks {
      * over one of the two ([proven]).
      */
     fun stereoBluetooth(report: StereoBluetoothReport, overridden: Boolean,
-                        proven: com.carlink.core.connection.BluetoothRoute? = null): CheckResult = CheckResult(
+                        proven: com.carlink.core.connection.BluetoothRoute? = null, ownName: String? = null): CheckResult = CheckResult(
         CheckId.STEREO_BLUETOOTH,
-        if (report.classification == StereoBluetooth.NONE || proven != null) CheckStatus.PASS else CheckStatus.WARN,
+        when {
+            report.classification == StereoBluetooth.NONE || proven != null -> CheckStatus.PASS
+            ownName != null -> CheckStatus.INFO
+            else -> CheckStatus.WARN
+        },
         stereo = report,
         overridden = overridden && report.classification.hasSignals,
         provenBluetooth = proven,
+        ownBluetoothName = ownName,
     )
 
     /** [CheckResult.count] is the number of paired phones; [CheckResult.unknownCount] those not yet identified. */

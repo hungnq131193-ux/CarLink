@@ -26,7 +26,11 @@ interface UpdateHttp {
 }
 
 /** [UpdateHttp] on [HttpURLConnection]: timeouts, size limits, no extra dependencies. */
-class UrlConnectionHttp(private val userAgent: String) : UpdateHttp {
+class UrlConnectionHttp(
+    private val userAgent: String,
+    private val pause: (millis: Long) -> Unit = Thread::sleep,
+    private val connect: (url: String) -> HttpURLConnection = { URL(it).openConnection() as HttpURLConnection },
+) : UpdateHttp {
 
     override fun getText(url: String, accept: String?): HttpText {
         val connection = open(url)
@@ -43,18 +47,50 @@ class UrlConnectionHttp(private val userAgent: String) : UpdateHttp {
         }
     }
 
+    /**
+     * A link that breaks is taken up again where it stopped ([MAX_STALLS] tries in a row without one new byte end it):
+     * a stereo on a phone's hotspot or a weak Wi-Fi rarely keeps one connection for the whole APK. The caller checks
+     * the file's SHA-256, so a wrongly joined file is never installed.
+     */
     override fun download(url: String, destination: File, isCancelled: () -> Boolean, onProgress: (Long, Long?) -> Unit) {
         destination.parentFile?.mkdirs()
+        try {
+            var written = 0L
+            var stalls = 0
+            while (true) {
+                val before = written
+                try {
+                    fetch(url, destination, written, isCancelled) { bytes, total -> written = bytes; onProgress(bytes, total) }
+                    return
+                } catch (e: IOException) {
+                    if (e is DownloadCancelledException || e is RefusedException) throw e
+                    stalls = if (written > before) 0 else stalls + 1
+                    if (stalls >= MAX_STALLS) throw e
+                    pause(RETRY_MILLIS * (stalls + 1))
+                    if (isCancelled()) throw DownloadCancelledException()
+                }
+            }
+        } catch (failure: Throwable) {
+            destination.delete()
+            throw failure
+        }
+    }
+
+    /** One connection: the file from byte [from] on, or all of it when the server does not continue. */
+    private fun fetch(url: String, destination: File, from: Long, isCancelled: () -> Boolean, onProgress: (Long, Long?) -> Unit) {
         val connection = open(url)
         connection.readTimeout = DOWNLOAD_READ_TIMEOUT_MILLIS
+        if (from > 0) connection.setRequestProperty("Range", "bytes=$from-")
         try {
             val code = connection.responseCode
+            if (code in 400..499 && code != 408 && code != 429) throw RefusedException("download failed: HTTP $code")
             if (code !in 200..299) throw IOException("download failed: HTTP $code")
-            val total = connection.contentLengthLong.takeIf { it > 0 }
-            if (total != null && total > MAX_APK_BYTES) throw IOException("download too large: $total bytes")
-            var written = 0L
+            val start = if (code == HttpURLConnection.HTTP_PARTIAL) from else 0L
+            val total = connection.contentLengthLong.takeIf { it > 0 }?.plus(start)
+            if (total != null && total > MAX_APK_BYTES) throw RefusedException("download too large: $total bytes")
+            var written = start
             connection.inputStream.use { input ->
-                destination.outputStream().use { output ->
+                java.io.FileOutputStream(destination, start > 0).use { output ->
                     val buffer = ByteArray(64 * 1024)
                     while (true) {
                         if (isCancelled()) throw DownloadCancelledException()
@@ -62,24 +98,24 @@ class UrlConnectionHttp(private val userAgent: String) : UpdateHttp {
                         if (read < 0) break
                         output.write(buffer, 0, read)
                         written += read
-                        if (written > MAX_APK_BYTES) throw IOException("download too large")
+                        if (written > MAX_APK_BYTES) throw RefusedException("download too large")
                         onProgress(written, total)
                     }
                     output.fd.sync()
                 }
             }
             if (total != null && written != total) throw IOException("incomplete download: $written of $total bytes")
-        } catch (failure: Throwable) {
-            destination.delete()
-            throw failure
         } finally {
             connection.disconnect()
         }
     }
 
+    /** Trying again cannot help. */
+    private class RefusedException(message: String) : IOException(message)
+
     private fun open(url: String): HttpURLConnection {
         require(url.startsWith("https://")) { "updates use HTTPS only" }
-        return (URL(url).openConnection() as HttpURLConnection).apply {
+        return connect(url).apply {
             requestMethod = "GET"
             connectTimeout = CONNECT_TIMEOUT_MILLIS
             readTimeout = READ_TIMEOUT_MILLIS
@@ -111,6 +147,8 @@ class UrlConnectionHttp(private val userAgent: String) : UpdateHttp {
         const val CONNECT_TIMEOUT_MILLIS = 10_000
         const val READ_TIMEOUT_MILLIS = 15_000
         const val DOWNLOAD_READ_TIMEOUT_MILLIS = 30_000
+        const val MAX_STALLS = 5
+        const val RETRY_MILLIS = 2_000L
         const val MAX_TEXT_BYTES = 1024 * 1024
         const val MAX_APK_BYTES = 512L * 1024 * 1024
     }

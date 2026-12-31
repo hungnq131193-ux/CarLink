@@ -197,7 +197,8 @@ object Connection {
         // Every phone CarLink knows, with whether its Bluetooth is connected now (PhoneChoice). On an
         // ordinary stereo a phone no longer paired with Android cannot start: it failed "not paired"
         // on every Home (issue #18), so only paired phones are candidates there.
-        val options = known.all().filter { (address, kind) -> DeviceEnvironment.mayStartFromHome(app, address, kind, paired = address in bonded) }.map { (address, kind) ->
+        val options = known.all().filter { (address, kind) -> DeviceEnvironment.mayStartFromHome(app, address, kind, paired = address in bonded) &&
+            !DeviceEnvironment.leftToDriver(app, kind, address) }.map { (address, kind) ->
             PhoneOption(address, known.label(address, bonded[address]) ?: known.nameOf(address), kind,
                 present = address in bonded && BluetoothWarmup.linked(app, address))
         }

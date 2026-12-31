@@ -87,6 +87,10 @@ class SystemEventReceiver : BroadcastReceiver() {
                 KindEvidence.mayBePhone(runCatching { device.bluetoothClass?.majorDeviceClass }.getOrNull())) awaitSdp(context, device)
             return
         }
+        if (com.carlink.core.connection.DeviceEnvironment.leftToDriver(context, kind, device.address)) {
+            EventLog.add("CarLink", "Bluetooth link ignored: CarLink runs on a phone and never connected to this device")
+            return
+        }
         act(context, device, kind)
     }
 

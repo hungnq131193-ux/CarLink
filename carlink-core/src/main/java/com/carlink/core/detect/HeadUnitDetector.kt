@@ -56,6 +56,20 @@ object HeadUnitDetector {
         return pm.hasSystemFeature(PackageManager.FEATURE_TELEPHONY) || hasBattery(context)
     }
 
+    /**
+     * This is somebody's phone, not a screen in the car: a phone radio, a battery and a small screen built in
+     * upright. Used only to leave the first connection to the driver, so a doubtful device counts as a screen.
+     */
+    fun isPhone(context: Context): Boolean {
+        if (ScreenType.forcedHandheld == false || isFyt || looksLikeCarDisplay(context, trustCarMode = false)) return false
+        @Suppress("DEPRECATION") val display = context.getSystemService(DisplayManager::class.java)?.getDisplay(Display.DEFAULT_DISPLAY) ?: return false
+        val size = DisplayMetrics().also { @Suppress("DEPRECATION") display.getRealMetrics(it) }
+        val turned = display.rotation == Surface.ROTATION_90 || display.rotation == Surface.ROTATION_270
+        val upright = if (turned) size.widthPixels > size.heightPixels else size.heightPixels > size.widthPixels
+        return upright && context.resources.configuration.smallestScreenWidthDp < 600 &&
+            context.packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY) && hasBattery(context)
+    }
+
     /** The built-in screen has the shape of a dashboard screen ([isDashShape]). */
     @Suppress("DEPRECATION") // getRealMetrics is the API-25-compatible way to read the panel.
     private fun dashScreen(context: Context): Boolean {

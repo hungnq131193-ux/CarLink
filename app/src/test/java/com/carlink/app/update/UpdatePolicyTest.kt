@@ -50,6 +50,20 @@ class UpdatePolicyTest {
         assertFalse("a phone switch is asked", UpdatePolicy.offerNow(SessionState.Idle, request, otherQuestion = false, onHome = true))
     }
 
+    /** Blocked or endless tries hid the answer on About and held a finished download back for good. */
+    @Test fun onlyAPictureHoldsBackWhatTheDriverAskedFor() {
+        val blocked = SessionState.Blocked(request, listOf(Problem.PHONE_NOT_PAIRED))
+        val trying = SessionState.Active(request, null, 1, SessionState.Phase.Starting)
+        val connected = SessionState.Active(request, null, 1, SessionState.Phase.Connected)
+        for (s in listOf(SessionState.Idle, blocked, trying)) {
+            assertTrue("$s", UpdatePolicy.mayInstall(s))
+            assertTrue("$s", UpdatePolicy.offerNow(s, null, otherQuestion = false, onHome = false))
+        }
+        assertFalse(UpdatePolicy.mayInstall(connected))
+        assertFalse(UpdatePolicy.offerNow(connected, null, otherQuestion = false, onHome = false))
+        assertFalse("not by itself over Home", UpdatePolicy.offerNow(blocked, null, otherQuestion = false, onHome = true))
+    }
+
     @Test fun offersNewerUnlessIgnored() {
         val release = release("v1.1.0")
         val current = AppVersion(1, 0, 0)

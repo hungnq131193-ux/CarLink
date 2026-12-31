@@ -291,7 +291,7 @@ one projection app at a time: uninstall or stop the others.
 
 **"Couldn't reach GitHub" or "Update not installed".** Check the internet connection and try
 **Settings › About › Check for updates** again. A download that fails a check is deleted and the
-popup says why; only the official release (`vn.carlink.app`, signed with CarLink's key) updates
+popup says why. A broken download goes on by itself where it stopped. Only the official release (`vn.carlink.app`, signed with CarLink's key) updates
 itself.
 
 ## Reporting a problem

@@ -171,6 +171,8 @@ object HostIntegration {
          * already linked for calls opens it only when that link comes up again. Detail: `route=`.
          */
         MODULE_PHONE_SILENT,
+        /** CarLink: the phone took the hands-free connection of a wake poke and never answered on it. Detail: `ms=`. */
+        HANDS_FREE_SILENT,
         /** USB permission was denied, or its request failed. Detail: `device=`. */
         USB_PERMISSION_DENIED,
         /** The first video frame of a session was rendered. */

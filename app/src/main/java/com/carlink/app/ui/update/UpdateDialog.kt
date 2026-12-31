@@ -283,7 +283,7 @@ private fun progressText(bytes: Long, total: Long?): String {
 
 @Composable
 private fun errorText(error: UpdateError, detail: String?): String = when (error) {
-    UpdateError.DOWNLOAD -> stringResource(R.string.carlink_update_error_download)
+    UpdateError.DOWNLOAD -> stringResource(R.string.carlink_update_error_download) + (detail?.let { " ($it)" } ?: "")
     UpdateError.CHECKSUM_MISSING -> stringResource(R.string.carlink_update_error_checksum_missing)
     UpdateError.CHECKSUM_MISMATCH -> stringResource(R.string.carlink_update_error_checksum)
     UpdateError.UNREADABLE -> stringResource(R.string.carlink_update_error_unreadable)
