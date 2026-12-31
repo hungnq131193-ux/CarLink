@@ -8,6 +8,10 @@ on:
     paths-ignore: ['**/*.md', 'docs/**', 'design/**']
   pull_request:
   workflow_dispatch:
+    inputs:
+      extra_apk:
+        description: 'Address of another APK to install beside this one in the smoke test (the original CarLink)'
+        required: false
 
 concurrency:
   group: android-${{ github.ref }}
@@ -95,9 +99,43 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: 'CarLink-${{ steps.version.outputs.version }}', path: dist/, if-no-files-found: error, retention-days: 30 }
 
+  smoke:
+    name: Open the APK on Android ${{ matrix.api }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 25, target: default, arch: x86 }       # the oldest supported, as cheap stereos
+          - { api: 33, target: google_apis, arch: x86_64 } # per-app language
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { name: 'CarLink-${{ needs.build.outputs.version }}', path: dist }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        env:
+          EXTRA_APK: ${{ github.event.inputs.extra_apk && 'extra.apk' || '' }}
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
+          arch: ${{ matrix.arch }}
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -skin 1280x720
+          script: |
+            if [ -n "${{ github.event.inputs.extra_apk }}" ]; then curl -fsSLo extra.apk "${{ github.event.inputs.extra_apk }}"; fi
+            scripts/smoke_test.sh "$(ls dist/*.apk | grep -vE -- '-(arm64-v8a|armeabi-v7a|x86)\.apk$' | head -1)"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'smoke-${{ matrix.api }}', path: smoke/, retention-days: 7 }
+
   release:
     name: Publish the release
-    needs: [test, lint, build]
+    needs: [test, lint, build, smoke]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
