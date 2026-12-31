@@ -316,15 +316,13 @@ private fun ColumnScope.SessionPage(ui: SwitcherUi, content: SwitcherContent, ac
     PanelHeader(stringResource(R.string.carlink_home_connection_title),
         ui.connectedSince?.let { pluralStringResource(R.plurals.carlink_home_connection_minutes, minutes, minutes) })
     KvRow(R.string.carlink_home_kv_phone, link.phoneName?.let { isolate(phoneTitle(it)) } ?: "", first = true)
-    KvRow(R.string.carlink_home_kv_running, link.engine?.let { engineName(it) } ?: "")
-    sessionPath(link)?.let { KvRow(R.string.carlink_home_kv_path, it) }
+    // One row for both, and no heading over the other phone: Disconnect must stay visible on a car's low screen.
+    KvRow(R.string.carlink_home_kv_running, listOfNotNull(link.engine?.let { engineName(it) }, sessionPath(link)).joinToString(" · "))
     when (content.switchRow) {
         SwitchRow.NONE -> Unit
         SwitchRow.ONE -> {
             val phone = ui.otherPhones.first()
-            Text(stringResource(R.string.carlink_home_switch_phone_heading), style = flowText(s.label), color = flowColors.dim,
-                modifier = Modifier.padding(start = 8.dp, top = s.gap * 0.6f, bottom = 2.dp))
-            PanelRow(phoneIcon(phone.kind), isolate(phoneTitle(phone.name)), phoneSub(phone, ui), { actions.askSwitch(phone) }, first = true) {
+            PanelRow(phoneIcon(phone.kind), isolate(phoneTitle(phone.name)), phoneSub(phone, ui), { actions.askSwitch(phone) }) {
                 SwitchMini()
             }
         }
