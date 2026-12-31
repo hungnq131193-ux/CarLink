@@ -52,7 +52,7 @@
     <string name="carlink_home_try_again">Try again</string>
     <string name="carlink_home_diagnostics">Diagnostics</string>
     <string name="carlink_home_error_auth_title">CarPlay can’t sign in</string>
-    <string name="carlink_home_error_auth_body">This build of CarLink lacks the files CarPlay needs, so no iPhone can connect. Diagnostics has the details.</string>
+    <string name="carlink_home_error_auth_body">This build can’t sign in to CarPlay without an MFi chip in the stereo. For an iPhone, use the original CarLink; both apps can stay installed.</string>
     <string name="carlink_home_error_iphone_title">Pair your iPhone first</string>
     <string name="carlink_home_error_iphone_body">Pair it once over Bluetooth, or try a USB cable: that needs no pairing.</string>
     <string name="carlink_home_error_hotspot_details_title">Add the car hotspot</string>

@@ -52,8 +52,8 @@
     <string name="carlink_diag_auth_ok">Datoteke za preverjanje pristnosti CarPlay so prisotne</string>
     <string name="carlink_diag_auth_bundled">Vključene v to različico.</string>
     <string name="carlink_diag_auth_installed">Namestila jih je prejšnja različica. Ta različica jih ne vključuje.</string>
-    <string name="carlink_diag_auth_missing">V tej različici manjkajo datoteke za preverjanje pristnosti CarPlay</string>
-    <string name="carlink_diag_auth_missing_note">CarPlay se ne more povezati, dokler jih različica ne vključuje. Na Android Auto to ne vpliva.</string>
+    <string name="carlink_diag_auth_missing">Ta različica ne vključuje CarPlaya</string>
+    <string name="carlink_diag_auth_missing_note">Potrebna je naprava s čipom MFi, ki ga CarLink lahko uporablja. Sicer za iPhone uporabite izvirni CarLink; obe aplikaciji sta lahko nameščeni. Na Android Auto to ne vpliva.</string>
     <string name="carlink_diag_auth_external">CarPlay uporablja zunanje preverjanje pristnosti</string>
     <!-- %1$s is one of the carlink_diag_auth_target_* strings. -->
     <string name="carlink_diag_auth_external_body">Nastavitve CarPlay uporabljajo %1$s, zato vgrajene datoteke niso potrebne.</string>

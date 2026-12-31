@@ -34,7 +34,7 @@
     <string name="carlink_home_try_again">Thử lại</string>
     <string name="carlink_home_diagnostics">Chẩn đoán</string>
     <string name="carlink_home_error_auth_title">CarPlay không xác thực được</string>
-    <string name="carlink_home_error_auth_body">Bản CarLink này thiếu tệp mà CarPlay cần nên không iPhone nào kết nối được. Xem chi tiết trong Chẩn đoán.</string>
+    <string name="carlink_home_error_auth_body">Bản này không xác thực được CarPlay nếu màn hình không có chip MFi. Với iPhone, hãy dùng CarLink gốc; hai app cài song song được.</string>
     <string name="carlink_home_error_iphone_title">Hãy ghép nối iPhone trước</string>
     <string name="carlink_home_error_iphone_body">Ghép nối một lần qua Bluetooth, hoặc dùng cáp USB: cách này không cần ghép nối.</string>
     <string name="carlink_home_error_hotspot_details_title">Thêm hotspot của xe</string>

@@ -333,8 +333,8 @@ object Checks {
         }
         val status = when (source) {
             CarPlayAuthSource.BUNDLED, CarPlayAuthSource.INSTALLED -> CheckStatus.PASS
-            CarPlayAuthSource.EXTERNAL -> CheckStatus.INFO
-            CarPlayAuthSource.MISSING -> CheckStatus.FAIL
+            // Missing is how this fork is built, not a fault to fix here; Android Auto does not need the files.
+            CarPlayAuthSource.EXTERNAL, CarPlayAuthSource.MISSING -> CheckStatus.INFO
         }
         return CheckResult(CheckId.CARPLAY_AUTHENTICATION, status, authSource = source, mfiTarget = target)
     }

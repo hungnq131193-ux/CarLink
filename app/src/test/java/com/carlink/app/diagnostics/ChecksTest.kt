@@ -18,9 +18,9 @@ import java.io.File
 class ChecksTest {
     private val context: Application get() = RuntimeEnvironment.getApplication()
 
-    @Test fun sourceBuildWithoutAuthenticationFilesFailsCarPlayCheck() {
+    @Test fun aBuildWithoutAuthenticationFilesSaysSoWithoutAFault() {
         val result = Checks.carPlayAuthentication(context, bundled = false)
-        assertEquals(CheckStatus.FAIL, result.status)
+        assertEquals(CheckStatus.INFO, result.status)
         assertEquals(CarPlayAuthSource.MISSING, result.authSource)
         // Nothing in Settings can supply the files, so there is no Fix button.
         assertEquals(null, result.fix)

@@ -35,8 +35,8 @@
     <string name="carlink_diag_auth_ok">Có tệp xác thực CarPlay</string>
     <string name="carlink_diag_auth_bundled">Có sẵn trong bản dựng này.</string>
     <string name="carlink_diag_auth_installed">Do bản dựng trước cài. Bản này không kèm theo.</string>
-    <string name="carlink_diag_auth_missing">Bản dựng này thiếu tệp xác thực CarPlay</string>
-    <string name="carlink_diag_auth_missing_note">CarPlay chưa kết nối được cho đến khi bản dựng có các tệp này. Android Auto không bị ảnh hưởng.</string>
+    <string name="carlink_diag_auth_missing">Bản dựng này không kèm CarPlay</string>
+    <string name="carlink_diag_auth_missing_note">Cần màn hình có chip MFi mà CarLink dùng được. Nếu không có, hãy dùng CarLink gốc cho iPhone; hai app cài song song được. Android Auto không bị ảnh hưởng.</string>
     <string name="carlink_diag_auth_external">CarPlay dùng xác thực bên ngoài</string>
     <string name="carlink_diag_auth_external_body">Cài đặt CarPlay đang dùng %1$s nên không cần tệp có sẵn.</string>
     <string name="carlink_diag_auth_target_ch341">chip xác thực USB (CH341)</string>

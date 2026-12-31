@@ -158,9 +158,9 @@ mobile data on the phone.
 
 ## CarPlay
 
-**"CarPlay can't sign in".** This build has no CarPlay authentication files: you are running a
-build from source. Install the release APK from
-[Releases](https://github.com/hungnq131193-ux/CarLink/releases/latest). Android Auto works either way.
+**"CarPlay can't sign in".** CarLink VN carries no CarPlay authentication files, in its releases too,
+so CarPlay needs a stereo with an MFi chip that CarLink can use. For an iPhone on any other stereo, use the
+[original CarLink](https://github.com/F-e-n-y-x/CarLink/releases/latest) next to it. Android Auto works either way.
 
 **CarPlay: sound but black screen (iOS 27).** The iPhone connects and plays music, touches work,
 but no picture appears and Home stays on **Starting the picture**. On iOS 27 some iPhones open the

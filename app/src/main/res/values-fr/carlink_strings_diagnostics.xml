@@ -50,8 +50,8 @@
     <string name="carlink_diag_auth_ok">Les fichiers CarPlay sont présents</string>
     <string name="carlink_diag_auth_bundled">Inclus dans cette version.</string>
     <string name="carlink_diag_auth_installed">Installés par une version précédente. Cette version ne les contient pas.</string>
-    <string name="carlink_diag_auth_missing">Il manque des fichiers CarPlay dans cette version</string>
-    <string name="carlink_diag_auth_missing_note">CarPlay ne peut pas se connecter sans ces fichiers. Android Auto marche normalement.</string>
+    <string name="carlink_diag_auth_missing">Cette version n’inclut pas CarPlay</string>
+    <string name="carlink_diag_auth_missing_note">Il faut un écran avec une puce MFi que CarLink peut utiliser. Sinon, utilisez le CarLink d’origine pour l’iPhone ; les deux applis peuvent rester installées. Android Auto marche normalement.</string>
     <string name="carlink_diag_auth_external">CarPlay utilise une puce ou un serveur externe</string>
     <!-- %1$s is one of the carlink_diag_auth_target_* strings. -->
     <string name="carlink_diag_auth_external_body">CarPlay est réglé sur %1$s : les fichiers inclus ne sont pas nécessaires.</string>

@@ -52,7 +52,7 @@
     <string name="carlink_home_try_again">Poskusi znova</string>
     <string name="carlink_home_diagnostics">Diagnostika</string>
     <string name="carlink_home_error_auth_title">CarPlay se ne more prijaviti</string>
-    <string name="carlink_home_error_auth_body">Tej različici CarLinka manjkajo datoteke, ki jih CarPlay potrebuje, zato se noben iPhone ne more povezati. Podrobnosti so v Diagnostiki.</string>
+    <string name="carlink_home_error_auth_body">Ta različica brez čipa MFi v napravi ne more zagnati CarPlaya. Za iPhone uporabite izvirni CarLink; obe aplikaciji sta lahko nameščeni.</string>
     <string name="carlink_home_error_iphone_title">Najprej seznanite iPhone</string>
     <string name="carlink_home_error_iphone_body">Enkrat ga seznanite prek Bluetootha ali poskusite s kablom USB: ta ne potrebuje seznanjanja.</string>
     <string name="carlink_home_error_hotspot_details_title">Dodajte dostopno točko avtomobila</string>

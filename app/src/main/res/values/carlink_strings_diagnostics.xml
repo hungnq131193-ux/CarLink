@@ -50,8 +50,8 @@
     <string name="carlink_diag_auth_ok">CarPlay authentication files present</string>
     <string name="carlink_diag_auth_bundled">Included in this build.</string>
     <string name="carlink_diag_auth_installed">Installed by an earlier build. This build doesn’t include them.</string>
-    <string name="carlink_diag_auth_missing">CarPlay authentication files are missing from this build</string>
-    <string name="carlink_diag_auth_missing_note">CarPlay can’t connect until the build includes them. Android Auto is not affected.</string>
+    <string name="carlink_diag_auth_missing">CarPlay isn’t part of this build</string>
+    <string name="carlink_diag_auth_missing_note">It needs a stereo with an MFi chip that CarLink can use. Otherwise use the original CarLink for iPhones; both apps can stay installed. Android Auto is not affected.</string>
     <string name="carlink_diag_auth_external">CarPlay uses external authentication</string>
     <!-- %1$s is one of the carlink_diag_auth_target_* strings. -->
     <string name="carlink_diag_auth_external_body">CarPlay settings use %1$s, so the built-in files aren’t needed.</string>

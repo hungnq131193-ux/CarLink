@@ -52,7 +52,7 @@
     <string name="carlink_home_try_again">Réessayer</string>
     <string name="carlink_home_diagnostics">Diagnostic</string>
     <string name="carlink_home_error_auth_title">CarPlay ne peut pas se connecter</string>
-    <string name="carlink_home_error_auth_body">Il manque dans cette version de CarLink des fichiers nécessaires à CarPlay. Aucun iPhone ne peut se connecter. Plus de détails dans Diagnostic.</string>
+    <string name="carlink_home_error_auth_body">Cette version ne peut pas lancer CarPlay sans puce MFi dans l’écran. Pour un iPhone, utilisez le CarLink d’origine ; les deux applis peuvent rester installées.</string>
     <string name="carlink_home_error_iphone_title">Associez d’abord votre iPhone</string>
     <string name="carlink_home_error_iphone_body">Associez-le une fois à cet écran en Bluetooth. Sinon, branchez-le avec un câble USB : aucune association n’est nécessaire.</string>
     <string name="carlink_home_error_hotspot_details_title">Indiquez le Wi-Fi de la voiture</string>
