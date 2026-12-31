@@ -10,7 +10,7 @@ is what the in-app update popup shows.
 
 First version of CarLink VN. It installs next to the original CarLink, which you can keep; use one of them at a time.
 
-- **Vietnamese.** CarLink follows the stereo's language, as before. CarPlay and Android Auto themselves use the phone's language.
+- **Vietnamese,** with letters that match the rest of the text. CarLink follows the stereo's language, as before. CarPlay and Android Auto themselves use the phone's language.
 - **Smaller picture by default,** so more of the map and more apps fit. A size you already chose stays. Change it in Settings › Display or with the floating button.
 - **Pause Car Link 2.0 (FYT stereos):** when the stereo's own Car Link 2.0 blocks the Bluetooth module, the failure screen can now pause it: CarLink switches it off as it connects and on again about 30 seconds after it disconnects. Settings › Connection has the switch, and "Freeze" turns it off for good. Both need ADB or root on the stereo; CarLink explains how. Not yet confirmed on a stereo.
 - **Volume and brightness in the floating panel.** Brightness asks once for Android's permission; automatic brightness comes back after the session. After an idea in #161 and work by @reason706.

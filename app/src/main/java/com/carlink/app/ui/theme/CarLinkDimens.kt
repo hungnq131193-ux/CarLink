@@ -80,7 +80,7 @@ val CarLinkShapes = Shapes(
     extraLarge = RoundedCornerShape(40.dp),
 )
 
-/** Inter v4 (SIL OFL 1.1, assets/licenses/Inter-OFL.txt), subset to the characters CarLink uses. */
+/** Inter v4 (SIL OFL 1.1, assets/licenses/Inter-OFL.txt), subset to the characters CarLink uses: Latin with Latin Extended-A and Vietnamese. */
 val Inter = FontFamily(
     Font(R.font.carlink_inter_regular, FontWeight.Normal),
     Font(R.font.carlink_inter_medium, FontWeight.Medium),
