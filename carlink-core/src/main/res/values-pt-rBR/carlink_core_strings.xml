@@ -9,4 +9,6 @@
     <string name="carlink_core_phone_of_maker">Celular %1$s</string>
     <!-- After a phone's model in the list: the phone that connected last. -->
     <string name="carlink_core_last_used">usado por último</string>
+    <string name="carlink_core_pairing_renew">O telefone esqueceu esta tela. Confirme o pareamento no telefone e aqui.</string>
+    <string name="carlink_core_pairing_renew_failed">O pareamento não funcionou. Remova-o no telefone e nesta tela e pareie de novo.</string>
 </resources>

@@ -149,6 +149,7 @@ object Checks {
     const val AUTH_DIRECTORY = "offline-mfi"
     val AUTH_FILES = listOf("identity.pk8", "certificate.p7b")
 
+    @android.annotation.SuppressLint("MissingPermission") // Only the Bluetooth name: refused, it stays empty.
     fun evaluate(context: Context, inputs: CheckInputs): List<CheckResult> {
         val app = context.applicationContext
         val pm = app.packageManager

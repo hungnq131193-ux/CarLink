@@ -395,4 +395,6 @@
     <string name="carlink_diag_source_bluetooth">según el Bluetooth</string>
     <string name="carlink_diag_source_session">según el propio móvil</string>
     <string name="carlink_diag_source_driver">lo elegiste tú</string>
+    <string name="carlink_diag_stereo_bt_own_title">Este equipo tiene dos Bluetooth</string>
+    <string name="carlink_diag_stereo_bt_own_body">CarLink usa el de esta pantalla, como elegiste. En el teléfono, vincúlalo con «%1$s». El otro Bluetooth del equipo queda para llamadas y música.</string>
 </resources>

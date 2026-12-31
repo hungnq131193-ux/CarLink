@@ -402,4 +402,6 @@
     <string name="carlink_diag_source_bluetooth">storitve Bluetooth</string>
     <string name="carlink_diag_source_session">lastno poročilo telefona</string>
     <string name="carlink_diag_source_driver">vaša izbira</string>
+    <string name="carlink_diag_stereo_bt_own_title">Ta naprava ima dva Bluetootha</string>
+    <string name="carlink_diag_stereo_bt_own_body">CarLink uporablja Bluetooth tega zaslona, kot ste izbrali. Na telefonu ga seznanite z »%1$s«. Drugi Bluetooth naprave ostane za klice in glasbo.</string>
 </resources>

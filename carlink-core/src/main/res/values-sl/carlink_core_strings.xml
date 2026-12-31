@@ -9,4 +9,6 @@
     <string name="carlink_core_phone_of_maker">Telefon %1$s</string>
     <!-- After a phone's model in the list: the phone that connected last. -->
     <string name="carlink_core_last_used">nazadnje uporabljen</string>
+    <string name="carlink_core_pairing_renew">Telefon je pozabil ta zaslon. Potrdite seznanitev na telefonu in tukaj.</string>
+    <string name="carlink_core_pairing_renew_failed">Seznanitev ni uspela. Odstranite jo na telefonu in na tem zaslonu ter poskusite znova.</string>
 </resources>

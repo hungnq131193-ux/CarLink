@@ -395,4 +395,6 @@
     <string name="carlink_diag_source_bluetooth">d’après le Bluetooth</string>
     <string name="carlink_diag_source_session">indiqué par le téléphone</string>
     <string name="carlink_diag_source_driver">choisi par vous</string>
+    <string name="carlink_diag_stereo_bt_own_title">Cet autoradio a deux Bluetooth</string>
+    <string name="carlink_diag_stereo_bt_own_body">CarLink utilise celui de cet écran, comme vous l’avez choisi. Sur le téléphone, associez « %1$s ». L’autre Bluetooth de l’autoradio reste pour les appels et la musique.</string>
 </resources>

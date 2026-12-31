@@ -391,4 +391,6 @@
     <string name="carlink_diag_source_bluetooth">serviços Bluetooth</string>
     <string name="carlink_diag_source_session">informado pelo celular</string>
     <string name="carlink_diag_source_driver">você escolheu</string>
+    <string name="carlink_diag_stereo_bt_own_title">Esta central tem dois Bluetooth</string>
+    <string name="carlink_diag_stereo_bt_own_body">O CarLink usa o desta tela, como você escolheu. No telefone, pareie com “%1$s”. O outro Bluetooth da central continua para chamadas e música.</string>
 </resources>
