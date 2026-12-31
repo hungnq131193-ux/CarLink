@@ -18,12 +18,26 @@ import java.util.UUID
 object KindEvidence {
     /** What the published services say: Android Auto's wireless service, else iAP2. */
     fun fromServices(uuids: Set<UUID>): PhoneKind? = when {
+        isHeadUnit(uuids) -> null
         // Only Android phones publish Android Auto's service. Any Android app can open an RFCOMM listener
         // with the iAP2 UUID, so with both present the Android Auto one is the proof.
         PhoneClassifier.ANDROID_AUTO_BLUETOOTH_UUID in uuids -> PhoneKind.ANDROID
         PhoneClassifier.IAP2_BLUETOOTH_UUID in uuids -> PhoneKind.IPHONE
         else -> null
     }
+
+    /** Hands-Free, the car's side of a call (the phone's side is the audio gateway, 0x111F). */
+    private val HANDS_FREE_UNIT: UUID = UUID.fromString("0000111e-0000-1000-8000-00805f9b34fb")
+    private val HANDS_FREE_GATEWAY: UUID = UUID.fromString("0000111f-0000-1000-8000-00805f9b34fb")
+
+    /**
+     * A car's own Android Auto receiver, not a phone. The receiver is the side that listens on Android Auto's
+     * Bluetooth service, so a car or a wireless adapter publishes it too. CarLink on a phone paired with the
+     * car took the car for an Android phone, opened by itself and waited 54 s for it (HONOR BRT-AN00, 2026-12-31).
+     * It is told from a phone by its device class (audio/video), or by offering only the car's side of hands-free.
+     */
+    fun isHeadUnit(uuids: Set<UUID>, majorClass: Int? = null): Boolean = PhoneClassifier.ANDROID_AUTO_BLUETOOTH_UUID in uuids &&
+        (majorClass == PhoneClassifier.BLUETOOTH_MAJOR_AUDIO_VIDEO || HANDS_FREE_UNIT in uuids && HANDS_FREE_GATEWAY !in uuids)
 
     private val IPHONE_NAME = Regex("""iphone|ipad""", RegexOption.IGNORE_CASE)
     private val ANDROID_NAME = Regex(
@@ -85,6 +99,8 @@ object KindEvidence {
         val hint: PhoneKind?,
         /** Bluetooth services were readable (an SDP answer is cached). */
         val servicesKnown: Boolean,
+        /** Nothing stronger says it is a phone, and it shows itself as a car's receiver ([isHeadUnit]). */
+        val headUnit: Boolean = false,
     ) {
         /** Two pieces of evidence disagree: worth a fresh look at the phone's services. */
         val contradicted: Boolean get() = listOfNotNull(stored?.value, services, name, hint).distinct().size > 1
@@ -97,11 +113,15 @@ object KindEvidence {
             "stored ${stored?.let { "${it.value}: ${it.source.label}" } ?: "none"}",
             "services ${services ?: if (servicesKnown) "neither" else "not read"}",
             "name ${name ?: hint?.let { "hints $it" } ?: "neutral"}",
-        ).joinToString("; ") + (if (contradicted) "; contradicted" else "") + ")"
+        ).joinToString("; ") + (if (contradicted) "; contradicted" else "") + (if (headUnit) "; a car's Android Auto receiver, not a phone" else "") + ")"
     }
 
     /** The phone's kind from what is stored about it ([stored]), its services and its name, strongest source first. */
-    fun decide(stored: Fact<PhoneKind>?, name: String?, uuids: Set<UUID>): Decision {
+    fun decide(stored: Fact<PhoneKind>?, name: String?, uuids: Set<UUID>, majorClass: Int? = null): Decision {
+        // A type stored from those same services (or a guess) gives way; the driver's choice, a session or USB does not.
+        if (isHeadUnit(uuids, majorClass) && stored?.source !in setOf(FactSource.DRIVER, FactSource.SESSION, FactSource.USB)) {
+            return Decision(PhoneKind.UNKNOWN, null, null, null, null, null, servicesKnown = true, headUnit = true)
+        }
         val services = fromServices(uuids)
         val byName = fromClearName(name)
         val candidates = listOfNotNull(

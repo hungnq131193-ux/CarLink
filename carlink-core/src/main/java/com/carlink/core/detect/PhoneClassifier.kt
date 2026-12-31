@@ -22,6 +22,8 @@ object PhoneClassifier {
 
     /** Bluetooth major device class for phones (BluetoothClass.Device.Major.PHONE). */
     const val BLUETOOTH_MAJOR_PHONE = 0x0200
+    /** BluetoothClass.Device.Major.AUDIO_VIDEO: headsets, speakers, cars. */
+    const val BLUETOOTH_MAJOR_AUDIO_VIDEO = 0x0400
     /** BluetoothClass.Device.Major.UNCATEGORIZED: some phones report it. */
     const val BLUETOOTH_MAJOR_UNCATEGORIZED = 0x1F00
 
@@ -117,7 +119,7 @@ object PhoneClassifier {
      */
     fun decideBluetooth(device: BluetoothDeviceInfo, remembered: Fact<PhoneKind>?): KindEvidence.Decision {
         val phone = device.majorClass == null || device.majorClass == BLUETOOTH_MAJOR_PHONE || device.majorClass == BLUETOOTH_MAJOR_UNCATEGORIZED
-        return KindEvidence.decide(remembered, device.name.takeIf { phone }, device.uuids)
+        return KindEvidence.decide(remembered, device.name.takeIf { phone }, device.uuids, device.majorClass)
     }
 
     fun classifyBluetooth(device: BluetoothDeviceInfo, remembered: Fact<PhoneKind>?): PhoneKind = decideBluetooth(device, remembered).kind

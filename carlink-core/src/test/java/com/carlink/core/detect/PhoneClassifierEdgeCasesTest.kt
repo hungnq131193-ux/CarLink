@@ -95,6 +95,26 @@ class PhoneClassifierEdgeCasesTest {
             PhoneClassifier.classifyBluetooth(bt("Car phone", setOf(PhoneClassifier.ANDROID_AUTO_BLUETOOTH_UUID), wearable), null))
     }
 
+    /** A phone paired with a car that has wireless Android Auto: the car publishes the service, the phone does not. */
+    @Test fun aCarsAndroidAutoReceiverIsNotAPhone() {
+        val handsFreeUnit = UUID.fromString("0000111e-0000-1000-8000-00805f9b34fb")
+        val receiver = setOf(PhoneClassifier.ANDROID_AUTO_BLUETOOTH_UUID)
+        val byServices = bt("HONDA", receiver + handsFreeUnit)
+        val byClass = bt("HONDA", receiver, 0x0400)
+        for (car in listOf(byServices, byClass)) {
+            assertEquals(PhoneKind.UNKNOWN, PhoneClassifier.classifyBluetooth(car, null))
+            // What 1.2.0 stored about it gives way too.
+            val decision = PhoneClassifier.decideBluetooth(car, Fact(PhoneKind.ANDROID, FactSource.BLUETOOTH_UUID))
+            assertEquals(PhoneKind.UNKNOWN, decision.kind)
+            assertTrue(decision.headUnit)
+            assertEquals("the driver's word stands", PhoneKind.ANDROID,
+                PhoneClassifier.classifyBluetooth(car, Fact(PhoneKind.ANDROID, FactSource.DRIVER)))
+        }
+        assertEquals(null, PhoneFacts.fromBluetooth("HONDA", receiver + handsFreeUnit).kind)
+        // A phone running CarLink publishes the receiver's records next to its own hands-free gateway.
+        assertEquals(PhoneKind.ANDROID, PhoneClassifier.classifyBluetooth(bt("Work phone", receiver + handsFreeUnit + handsFree), null))
+    }
+
     @Test fun androidAutosServiceBeatsIap2() {
         // Only Android phones publish Android Auto's service; any Android app can publish iAP2's UUID.
         val both = setOf(PhoneClassifier.IAP2_BLUETOOTH_UUID, PhoneClassifier.ANDROID_AUTO_BLUETOOTH_UUID)

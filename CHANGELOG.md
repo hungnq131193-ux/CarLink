@@ -6,6 +6,14 @@ is what the in-app update popup shows.
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-31
+
+Fixes from two connection logs, both with a phone used as the screen. Not yet confirmed on those phones.
+
+- **A car is no longer taken for a phone.** On a phone or tablet that is also paired with a car, CarLink could take the car's own Android Auto receiver for an Android phone, open by itself and wait about a minute for an answer that never came. It now leaves such a device alone and out of the phones list. A type you chose yourself stays.
+- **Wireless Android Auto that dropped every few seconds:** when Android itself ends CarLink's Wi-Fi Direct link while this screen is on another Wi-Fi network, CarLink now makes the link again at once, on that network's channel. Before, it noticed only up to 15 seconds later and chose a different channel again. If the link still drops, disconnect this screen from the other Wi-Fi network (leave Wi-Fi on).
+- **Shared logs** now say when Android ended the Wi-Fi Direct link, and whether the original CarLink is installed too.
+
 ## [1.2.0] - 2026-12-31
 
 First version of CarLink VN. It installs next to the original CarLink, which you can keep; use one of them at a time.

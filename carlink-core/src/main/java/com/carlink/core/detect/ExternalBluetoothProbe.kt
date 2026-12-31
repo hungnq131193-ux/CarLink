@@ -331,11 +331,11 @@ object ExternalBluetoothProbe {
     /** `sys.fyt.bluetooth_type` as a number (0 when unset or not a number). */
     fun fytType(value: String?): Int = value?.trim()?.toIntOrNull() ?: 0
 
-    /** The installed apps worth naming: [KNOWN_PACKAGES] and names matching [PACKAGE_PATTERNS], never CarLink itself. */
+    /** The installed apps worth naming: [KNOWN_PACKAGES] and names matching [PACKAGE_PATTERNS], never this app itself; the original CarLink (com.carlink.app) is another app that uses the same radio. */
     fun relevantPackages(installed: List<InstalledApp>, own: Set<String>): List<InstalledApp> = installed
         .filter { app ->
             val name = app.packageName.lowercase(Locale.ROOT)
-            app.packageName !in own && !name.startsWith("com.carlink.app") &&
+            app.packageName !in own &&
                 (app.packageName in KNOWN_PACKAGES || PACKAGE_PATTERNS.any { it in name })
         }
         .distinctBy { it.packageName }

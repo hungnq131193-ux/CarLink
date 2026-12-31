@@ -21,6 +21,13 @@ or shows why it failed. You do not need to do anything unless it asks.
 phone and check that its Bluetooth is on, or plug it in with a cable. For an Android phone, keep
 it unlocked and near the screen; Android Auto starts by itself once it connects.
 
+**Wireless Android Auto shows a picture, then drops after a few seconds, again and again.** Some screens
+cannot stay on a Wi-Fi network and host the phone's link at the same time. CarLink moves its link to that
+network's channel by itself. If it still drops, disconnect the screen from that network and leave Wi-Fi on.
+
+**The phone's name is missing, but your car is paired.** CarLink connects phones to this screen. A car with
+its own Android Auto is not a phone, so it is not listed. Pair the phone with this screen instead.
+
 **"Your phone isn't answering" on a cable.** Unlock the phone and accept the prompt on its
 screen ("Use CarPlay", or Android Auto's screens). If nothing happens, unplug it and plug it in
 again. **"USB connection failed"**: try another cable.

@@ -213,11 +213,10 @@ class ExternalBluetoothProbeTest {
             InstalledApp("net.easyconn", "4.0", 40),
             InstalledApp("com.example.zlinkhelper", null, 1),
             InstalledApp("com.android.settings", "10", 29),
-            InstalledApp("com.carlink.app.hudtest", "1.0", 1),
             InstalledApp("com.carlink.app", "1.0", 1),
         )
         val report = Stereo(apps = apps).probe()
-        assertEquals(listOf("com.example.zlinkhelper", "com.syu.carlink", "com.zjinnova.zlink", "net.easyconn"),
+        assertEquals(listOf("com.carlink.app", "com.example.zlinkhelper", "com.syu.carlink", "com.zjinnova.zlink", "net.easyconn"),
             report.packages.map { it.packageName })
     }
 

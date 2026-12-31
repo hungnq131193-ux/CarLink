@@ -182,7 +182,7 @@ class PhonesRepository(
         val bonded = if (androidReady) runCatching { adapter!!.bondedDevices }.getOrNull().orEmpty() else emptySet()
         val listed = bonded
             .filter { device -> isPhone(device) }
-            .map { device ->
+            .mapNotNull { device ->
                 val address = KnownPhones.normalize(device.address)
                 val info = PhoneClassifier.BluetoothDeviceInfo(
                     address = address,
@@ -193,6 +193,7 @@ class PhonesRepository(
                 // Before learning from it, so the log shows what the new evidence met.
                 val decision = PhoneClassifier.decideBluetooth(info, knownPhones.kindFactOf(address))
                 logDecision(address, decision)
+                if (decision.headUnit) return@mapNotNull null
                 knownPhones.rememberName(address, info.name)
                 knownPhones.learn(address, PhoneFacts.fromBluetooth(info.name, info.uuids))
                 val btName = knownPhones.label(address, info.name?.takeIf { it.isNotBlank() }) ?: knownPhones.nameOf(address)

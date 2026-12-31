@@ -39,6 +39,8 @@ class WifiDirectManager(private val context: Context) : WifiP2pManager.Connectio
     private companion object {
         // CarLink: see cancelStuckCreate. The stamp is process-wide: the platform's window outlives a manager.
         @Volatile var acceptedCreateAtMs = 0L
+        /** CarLink: NativeGroupFrequencyPolicy.shareAfterLoss. Process-wide: every session of this run starts from it. */
+        @Volatile var shareStationChannel: Boolean? = null
         const val STUCK_CREATE_FLOOR_MS = 8_000L
         const val STUCK_CREATE_WINDOW_MS = 120_000L
         const val MAX_STUCK_CREATE_CANCELS = 3
@@ -88,6 +90,9 @@ class WifiDirectManager(private val context: Context) : WifiP2pManager.Connectio
     // NativeCreateWindow. Unlike isGroupCreatingOrCreated, no P2P broadcast clears it.
     @Volatile private var nativeCreateRequestedAtMs = 0L
     private var stuckCreateCancels = 0 // CarLink: cancelStuckCreate
+    // CarLink: our formed Native AA group, for onNativeGroupLost (0 = none up, or we are removing it).
+    private var nativeGroupUpSinceMs = 0L
+    private var nativeGroupFrequency = 0
     private fun nativeCreateInFlight() =
         NativeCreateWindow.inFlight(nativeCreateRequestedAtMs, SystemClock.elapsedRealtime())
     private val nativeRefreshRecheck = Runnable { refreshNativeAaCredentials() }
@@ -321,6 +326,7 @@ class WifiDirectManager(private val context: Context) : WifiP2pManager.Connectio
                         nativeCreateRequestedAtMs = 0L // CarLink
                         isConnected = false
                         isClientConnected = false
+                        nativeGroupUpSinceMs = 0L // CarLink
                         cancelNativeJoinWatchdog()
                         nativeRecreateCount = 0
                     }
@@ -363,10 +369,46 @@ class WifiDirectManager(private val context: Context) : WifiP2pManager.Connectio
                         lastNativeGroupStatusMessage = null
                         isGroupCreatingOrCreated = false
                         cancelNativeJoinWatchdog()
+                        checkNativeGroupLost() // CarLink
                     }
                 }
             }
         }
+    }
+
+    /** CarLink: a "not connected" broadcast while our group should be up: ask whether it still is. */
+    @SuppressLint("MissingPermission")
+    private fun checkNativeGroupLost() {
+        val upSince = nativeGroupUpSinceMs
+        if (upSince == 0L) return
+        val mgr = manager ?: return
+        val ch = channel ?: return
+        val gen = generation
+        mgr.requestGroupInfo(ch) { group ->
+            if (group == null && sessionOwnership.current(gen) && nativeGroupUpSinceMs == upSince) onNativeGroupLost(upSince)
+        }
+    }
+
+    /**
+     * CarLink: the system took our group down; nobody here asked for it. It used to pass without a line in the
+     * log, and the phone went on joining a network that was gone until the 15 s credential recheck. Now it is
+     * logged, the next group shares the station's channel where the two differed, and it is made at once
+     * unless a session is still closing (AapService restarts the group after that).
+     */
+    private fun onNativeGroupLost(upSince: Long) {
+        nativeGroupUpSinceMs = 0L
+        val livedMs = SystemClock.elapsedRealtime() - upSince
+        val wifi = context.applicationContext.getSystemService(Context.WIFI_SERVICE) as android.net.wifi.WifiManager
+        val info = try { wifi.connectionInfo } catch (e: Exception) { null }
+        val associated = info?.supplicantState == android.net.wifi.SupplicantState.COMPLETED
+        val station = info?.frequency ?: 0
+        shareStationChannel = NativeGroupFrequencyPolicy.shareAfterLoss(shareStationChannel, station, associated, nativeGroupFrequency)
+        val sessionUp = isNativeSessionConnected?.invoke() == true
+        val again = !sessionUp && wifi.isWifiEnabled && livedMs >= NativeGroupFrequencyPolicy.RECREATE_AFTER_MIN_LIFE_MS
+        AppLog.w("WifiDirectManager: the system ended our WiFi Direct group after ${livedMs}ms; CarLink did not ask for it " +
+            "(group $nativeGroupFrequency MHz, station ${if (associated) "$station MHz" else "not connected"}, session=$sessionUp). " +
+            "Next groups on the station's channel: ${shareStationChannel == true}; remade now: $again.")
+        if (again) startNativeAaQuietHost()
     }
 
     init {
@@ -698,6 +740,10 @@ class WifiDirectManager(private val context: Context) : WifiP2pManager.Connectio
             }
 
             val band = if (frequency > 4000) "5GHz" else if (frequency > 0) "2.4GHz" else "unknown"
+            if (isOwner && isNativeAaMode()) { // CarLink: checkNativeGroupLost
+                if (nativeGroupUpSinceMs == 0L) nativeGroupUpSinceMs = SystemClock.elapsedRealtime()
+                nativeGroupFrequency = frequency
+            }
             val channelLabel = if (P2pChannelPolicy.is24GHz(frequency)) ", ${P2pChannelPolicy.describe(frequency)}" else ""
             AppLog.i("WifiDirectManager: onGroupInfoAvailable: SSID: $ssid, BSSID: $bssid, GO: $isOwner, IFACE: ${iface ?: "null"}, Freq: $frequency MHz ($band$channelLabel)")
 
@@ -1439,7 +1485,7 @@ class WifiDirectManager(private val context: Context) : WifiP2pManager.Connectio
                     NativeGroupFrequencyPolicy.preferredFrequency(
                         info?.frequency ?: 0,
                         info?.supplicantState == android.net.wifi.SupplicantState.COMPLETED,
-                        force24, retryCount, nativeRecreateCount
+                        force24, retryCount, nativeRecreateCount, shareStationChannel == true // CarLink
                     )
                 } catch (e: Exception) {
                     AppLog.d("WifiDirectManager: Station channel unavailable: ${e.message}")
@@ -1470,7 +1516,8 @@ class WifiDirectManager(private val context: Context) : WifiP2pManager.Connectio
                 // Recorded here and not before the gate: this is the only branch that asks for a
                 // band, so it is the only one whose answer can be mismatched. Below Q the request
                 // does not exist and standardCreateGroup leaves the field UNSPECIFIED.
-                nativeRequestedBand = band
+                // CarLink: a group put on the station's 2.4 GHz channel is where it was asked to be.
+                nativeRequestedBand = if (P2pChannelPolicy.is24GHz(preferredFrequency)) NativeGroupBandPolicy.Band.GHZ_2_4 else band
                 AppLog.i("WifiDirectManager: Requesting Native AA P2P group on $bandLabel band.${if (force24) " Forced by debug setting." else ""}")
                 sessionOwnership.expect(networkName)
                 ownershipPrefs.edit().putString("network_name", networkName).apply()
@@ -1716,6 +1763,7 @@ class WifiDirectManager(private val context: Context) : WifiP2pManager.Connectio
         // be delivered for the new one.
         lastKnownBssid = null
         forgetPerGroupKeys() // CarLink: same SSID, new group
+        nativeGroupUpSinceMs = 0L // CarLink: our own removal is no loss
         nativeCreateRequestedAtMs = SystemClock.elapsedRealtime() // CarLink: NativeCreateWindow
         // The group this replaces is gone; any credential delivery still waiting on it describes a
         // network that will not exist by the time it lands.
@@ -1747,6 +1795,7 @@ class WifiDirectManager(private val context: Context) : WifiP2pManager.Connectio
         val ch = channel ?: return
         lastKnownBssid = null
         forgetPerGroupKeys() // CarLink: same SSID, new group
+        nativeGroupUpSinceMs = 0L // CarLink: our own removal is no loss
         nativeCreateRequestedAtMs = SystemClock.elapsedRealtime() // CarLink: NativeCreateWindow
         // Let an in-progress credential wait pick up the fresh group's creds, not stale ones.
         credentialsEpoch++
@@ -2004,6 +2053,7 @@ class WifiDirectManager(private val context: Context) : WifiP2pManager.Connectio
         credentialsEpoch++
         isGroupCreatingOrCreated = false
         nativeCreateRequestedAtMs = 0L // CarLink
+        nativeGroupUpSinceMs = 0L // CarLink
         stuckCreateCancels = 0 // CarLink: the accepted-create stamp outlives a stop, the platform's window does too
         handler.removeCallbacksAndMessages(null)
         // Both of these guard an operation that is finished the moment we stop, and both used to be
