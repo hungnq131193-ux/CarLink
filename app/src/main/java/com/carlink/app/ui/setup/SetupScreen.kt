@@ -376,6 +376,7 @@ fun SetupScreen(vm: CarLinkViewModel, start: SetupStep, onExit: () -> Unit) {
                 // The stereo's zLink: its own pause, then the warning re-reads (Car Link or another app may remain).
                 com.carlink.app.diagnostics.CheckFix.PauseZLink -> { vm.setPauseZLink(true); reads++ }
                 is com.carlink.app.diagnostics.CheckFix.OpenAppDetails -> vm.openAppDetails(fix.packageName)
+                com.carlink.app.diagnostics.CheckFix.PauseCarLink -> vm.openAppDetails(com.carlink.app.diagnostics.Checks.STEREO_CAR_LINK)
                 else -> Unit
             }
         }

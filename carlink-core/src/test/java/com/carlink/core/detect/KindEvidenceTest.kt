@@ -120,4 +120,13 @@ class KindEvidenceTest {
         assertEquals(null, KindEvidence.looksLike("Honor", emptySet()))
         assertEquals(null, KindEvidence.looksLike(null, emptySet()))
     }
+
+    /** Only what can be a phone is asked for its services; the car's own Bluetooth is left alone. */
+    @Test fun aCarOrAHeadsetIsNoPhone() {
+        assertTrue(KindEvidence.mayBePhone(null))
+        assertTrue(KindEvidence.mayBePhone(0x0200)) // phone
+        assertTrue(KindEvidence.mayBePhone(0x1F00)) // uncategorized
+        assertFalse(KindEvidence.mayBePhone(0x0400)) // audio/video: a car or a headset
+        assertFalse(KindEvidence.mayBePhone(0x0700)) // wearable
+    }
 }

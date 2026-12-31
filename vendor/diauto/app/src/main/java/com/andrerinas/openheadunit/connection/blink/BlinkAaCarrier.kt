@@ -59,6 +59,13 @@ class BlinkAaCarrier(
         /** How long to wait before starting the bridge again after an open bridge ended. */
         const val REOPEN_DELAY_MS = 5_000L
 
+        /** CarLink: how long after the port opened the phone may take before the host is asked to relink it. */
+        const val PHONE_SILENT_MS = 4_000L
+
+        /** CarLink: once per carrier, and never once a phone opened the channel or a session is up. */
+        internal fun askForPhone(openForMs: Long, asked: Boolean, phoneSeen: Boolean, sessionUp: Boolean): Boolean =
+            !asked && !phoneSeen && !sessionUp && openForMs >= PHONE_SILENT_MS
+
         /** How often the run loop looks at the flags the reader thread sets. */
         private const val POLL_MS = 200L
 
@@ -75,6 +82,12 @@ class BlinkAaCarrier(
     @Volatile private var phoneAddress: String? = null
     @Volatile private var stopped = false
     @Volatile private var carrierJob: Job? = null
+
+    /** CarLink: [askForPhone]. */
+    private var askedForPhone = false
+    @Volatile private var phoneSeen = false
+    /** The port opened, or the phone linked for calls after that: Android Auto may follow at once. */
+    @Volatile private var quietSince = 0L
 
     private var attempts = 0
     private var framesIn = 0
@@ -100,7 +113,14 @@ class BlinkAaCarrier(
                 while (keepRunning() && !opened.isFinished) {
                     if (!announced && opened.portOpened) {
                         announced = true
+                        quietSince = now()
                         markOpen()
+                    }
+                    // CarLink: blink arms Android Auto as the phone's hands-free link comes up; one that was up
+                    // before this port was ours never opens the channel, so the host has that link made again.
+                    if (announced && askForPhone(now() - quietSince, askedForPhone, phoneSeen, hooks.isSessionConnected())) {
+                        askedForPhone = true
+                        ExternalBtTransportPolicy.reportPhoneSilent(ExternalBtTransportPolicy.Route.BLINK)
                     }
                     // After a handoff the bridge stays up to answer the phone's pings, which the
                     // stock client does for the whole session, but no new handshake starts on it.
@@ -272,10 +292,12 @@ class BlinkAaCarrier(
         when (val event = BlinkAutoLine.parse(line)) {
             is BlinkAutoLine.Event.PhoneLinked -> {
                 phoneAddress = event.address
+                quietSince = now() // CarLink
                 AppLog.i("NativeAA: [BLINK] hands-free link up to ${event.address}.")
             }
             BlinkAutoLine.Event.ChannelOpened -> {
                 ExternalBtTransportPolicy.step(WirelessTimeline.Phase.PHONE_ON_MODULE, "blink AA: the phone opened the Android Auto channel")
+                phoneSeen = true // CarLink
                 // A new channel supersedes whatever handshake was waiting on the old one.
                 current?.close()
                 channelOpenedAt.set(now())

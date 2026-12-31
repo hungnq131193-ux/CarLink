@@ -223,7 +223,11 @@ class DeviceEnvironment(
         val moduleOn = preferences.wirelessOnExternalBluetooth
         return when (request.engine) {
             Engine.CARPLAY -> com.shilapi.xcertplay.transport.ModuleIap2Route.CONNECT_TIMEOUT_MILLIS.takeIf { moduleCarPlay(stereo, moduleOn) }
-            Engine.ANDROID_AUTO -> MODULE_AA_WAIT_MILLIS.takeIf { moduleRoute(stereo, moduleOn) != null }
+            Engine.ANDROID_AUTO -> when (moduleRoute(stereo, moduleOn)) {
+                null -> null
+                ExternalBtTransportPolicy.Route.BLINK -> FYT_AA_WAIT_MILLIS
+                else -> MODULE_AA_WAIT_MILLIS
+            }
         }
     }
 
@@ -350,6 +354,9 @@ class DeviceEnvironment(
             Problem.NO_IPHONE_SELECTED)
         /** DiAuto's ZBT carrier repeats the wake while the module reports no phone and speaks first by 20 s. */
         private const val MODULE_AA_WAIT_MILLIS = 20_000L
+
+        /** FYT's module: 4 s of silence, 2 s unlinked (FytPhoneLinkCut.relink), then the phone links and opens Android Auto. */
+        private const val FYT_AA_WAIT_MILLIS = 35_000L
 
         fun effective(context: Context, engine: Engine, report: com.carlink.core.detect.StereoBluetoothReport, phoneAddress: String? = null): StereoBluetooth =
             CarLinkPreferences(context).let {

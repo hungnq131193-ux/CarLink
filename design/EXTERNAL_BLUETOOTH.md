@@ -237,7 +237,9 @@ How a session uses it:
    `NativeAaHandshakeManager.start` hands over to the module carrier instead of opening RFCOMM
    listeners. The carrier hands each phone to the unchanged handshake (`WppHandshakeSession`) as a
    `HandshakeLink`. CarLink's wake pokes become `RequestReconn` on ZBT and nothing on BLINK (its
-   module opens Android Auto itself once the phone's hands-free link is up).
+   module opens Android Auto itself once the phone's hands-free link is up). A phone that was linked
+   before the port was open stays silent, so after 4 s (`MODULE_PHONE_SILENT`) CarLink has FYT's
+   MainServer unlink the phone and link it again (`FytPhoneLinkCut.relink`), never during a call.
 4. If the module cannot be reached (ZBT: nothing answers on 3152 for 30 s; BLINK: `com.syu.carlink`
    enabled or still running, `/dev/auto_serial` not openable and no root), the engine reports
    `EXTERNAL_MODULE_UNAVAILABLE`, CarLink fails the session with `FailureReason.EXTERNAL_MODULE`, and
@@ -253,7 +255,7 @@ Every step is logged in DiAuto's journal (`files/diagnostics/current.log`, in **
 | `module-reachable` | ZBT: the daemon accepted the connection and `RequestInit` went out. BLINK: whether `/dev/auto_serial` exists and the stock app's state |
 | `module-ready` | ZBT: the daemon answered. BLINK: the port is open and listening |
 | `module-wake` | ZBT: `RequestReconn` sent. BLINK: nothing to send (said once) |
-| `phone-on-module` | BLINK: the phone opened the Android Auto channel (`AA`) |
+| `phone-on-module` | BLINK: the phone opened the Android Auto channel (`AA`). Not there: turn the phone's Bluetooth off and on |
 | `phone-first-bytes` | the phone's first bytes arrived over the module |
 | `phone-rfcomm`, `wifi-start-request`, `wifi-info-response` | the handshake started, WifiStartRequest and the credentials went out (as on the normal route) |
 | `phone-joined`, `tcp-accepted`, `first-frame` | the phone joined Wi-Fi Direct and Android Auto started (as on the normal route) |

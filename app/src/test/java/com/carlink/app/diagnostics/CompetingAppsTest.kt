@@ -12,9 +12,10 @@ class CompetingAppsTest {
             .forEach { assertTrue(it, Checks.isCompeting(it)) }
     }
 
-    @Test fun zLinkIsOfferedItsPauseOthersTheirAppInfo() {
+    @Test fun zLinkAndCarLinkAreOfferedTheirPauseOthersTheirAppInfo() {
         assertEquals(CheckFix.PauseZLink, Checks.competingFix(listOf("com.syu.carlink", "com.zjinnova.zlink")))
-        assertEquals(CheckFix.OpenAppDetails("com.syu.carlink"), Checks.competingFix(listOf("com.syu.carlink")))
+        assertEquals(CheckFix.PauseCarLink, Checks.competingFix(listOf("com.carbit.http", "com.syu.carlink")))
+        assertEquals(CheckFix.OpenAppDetails("com.carbit.http"), Checks.competingFix(listOf("com.carbit.http")))
         // Only the stereo's zLink itself obeys the pause command; a look-alike name gets app info.
         assertEquals(CheckFix.OpenAppDetails("com.example.zlinkplus"), Checks.competingFix(listOf("com.example.zlinkplus")))
     }

@@ -166,6 +166,11 @@ object HostIntegration {
         EXTERNAL_BLUETOOTH,
         /** The host's module route (ZBT/BLINK) cannot reach the module. Detail: `route=;reason=`. */
         EXTERNAL_MODULE_UNAVAILABLE,
+        /**
+         * CarLink: the module's port is open, but the phone has not opened Android Auto on it. A phone that was
+         * already linked for calls opens it only when that link comes up again. Detail: `route=`.
+         */
+        MODULE_PHONE_SILENT,
         /** USB permission was denied, or its request failed. Detail: `device=`. */
         USB_PERMISSION_DENIED,
         /** The first video frame of a session was rendered. */

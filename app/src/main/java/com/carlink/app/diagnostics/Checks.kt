@@ -78,6 +78,9 @@ sealed interface CheckFix {
     /** Pause the stereo's zLink with its own command (connection/ZLinkPause): its app info usually cannot disable it. */
     data object PauseZLink : CheckFix
 
+    /** Pause the FYT stereo's own Car Link 2.0 while CarLink is connected (connection/StereoCarLink.borrow). */
+    data object PauseCarLink : CheckFix
+
     /** Ask for runtime permissions; when Android no longer shows the prompt, open app settings. */
     data class RequestPermissions(val permissions: List<String>) : CheckFix
 }
@@ -210,14 +213,17 @@ object Checks {
      * Vendor projection apps grab the phone before CarLink: ZLink takes the iPhone's CarPlay
      * Bluetooth link (DiPlay #630), Autokit or Car Link claim the USB phone. Enabled ones only; a
      * zLink the driver paused no longer counts, and an unpaused one is offered the pause first.
+     * An FYT stereo's Car Link 2.0 that is paused for each session no longer counts either.
      * [except]: packages the caller offers a switch of their own for.
      */
     fun competingApps(app: Context, except: Set<String> = emptySet()): CheckResult {
         val pm = app.packageManager
         val zLinkPaused = ZLinkPause.paused(app)
+        val carLinkPaused = com.carlink.core.settings.CarLinkPreferences(app).borrowStereoCarLink
         val found = runCatching { pm.getInstalledApplications(0) }.getOrDefault(emptyList())
             .filter { it.enabled && it.packageName != app.packageName && it.packageName !in except && isCompeting(it.packageName) }
             .filterNot { zLinkPaused && it.packageName == ZLinkPause.PACKAGE }
+            .filterNot { carLinkPaused && it.packageName == STEREO_CAR_LINK }
             // zLink first: its pause is the fix offered, so the setup's warning names it.
             .sortedByDescending { it.packageName == ZLinkPause.PACKAGE }
         if (found.isEmpty()) return CheckResult(CheckId.COMPETING_APPS, CheckStatus.PASS)
@@ -225,9 +231,14 @@ object Checks {
             apps = found.map { runCatching { pm.getApplicationLabel(it).toString() }.getOrDefault(it.packageName) })
     }
 
-    /** zLink, when found, gets its own pause; any other app its app info. */
-    fun competingFix(packages: List<String>): CheckFix =
-        if (ZLinkPause.PACKAGE in packages) CheckFix.PauseZLink else CheckFix.OpenAppDetails(packages.first())
+    /** zLink, when found, gets its own pause, then the stereo's Car Link 2.0; any other app its app info. */
+    fun competingFix(packages: List<String>): CheckFix = when {
+        ZLinkPause.PACKAGE in packages -> CheckFix.PauseZLink
+        STEREO_CAR_LINK in packages -> CheckFix.PauseCarLink
+        else -> CheckFix.OpenAppDetails(packages.first())
+    }
+
+    const val STEREO_CAR_LINK = com.andrerinas.openheadunit.connection.blink.StockCarLink.PACKAGE
 
     /** Earlier than this CarLink release can be: the clock was never set (1970 after a boot without network time). */
     const val EARLIEST_SANE_MILLIS = 1_767_225_600_000L // 2026-01-01T00:00:00Z

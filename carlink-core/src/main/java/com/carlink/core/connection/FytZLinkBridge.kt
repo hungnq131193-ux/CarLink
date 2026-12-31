@@ -109,6 +109,11 @@ object FytZLinkBridge {
         linkCut?.onPhoneState(state)
     }
 
+    /** Wireless Android Auto waits on the module for a phone that may be linked already ([FytPhoneLinkCut.relink]). */
+    internal fun relinkPhone() {
+        linkCut?.relink() ?: EventLog.add("CarLink", "FYT: the stereo's phone link cannot be made again here; on the phone, turn Bluetooth off and on")
+    }
+
     private fun zLinkPresent(context: Context): Boolean =
         runCatching { context.packageManager.getApplicationInfo(ZLINK_PACKAGE, 0) }.isSuccess
 

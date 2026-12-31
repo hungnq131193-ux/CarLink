@@ -70,6 +70,7 @@
     <string name="carlink_diag_stereo_bt_external">Bluetooth avtoradia je ločen modul</string>
     <!-- %1$s: the evidence, e.g. "a Bluetooth module service is running, the module's serial port". -->
     <string name="carlink_diag_stereo_bt_external_body">Najdeno: %1$s. Aplikacije tega modula ne morejo uporabljati, zato se brezžični CarPlay in Android Auto na tem avtoradiu še ne moreta zagnati. Kabel USB deluje.</string>
+    <string name="carlink_diag_stereo_bt_module_body">Najdeno: %1$s. Brezžična povezava poteka prek tega modula (preizkusno). Telefon seznanite v nastavitvah Bluetooth avtoradia in začasno ustavite njegov Car Link 2.0, če ga ima. Deluje tudi kabel USB.</string>
     <!-- #154: the module's socket exists, but SELinux keeps apps from it (PortState.DENIED). -->
     <string name="carlink_diag_stereo_bt_external_denied_body">Najdeno: %1$s. Vtičnica Bluetooth modula obstaja, a Android aplikacijam blokira njeno uporabo, zato se brezžični CarPlay in Android Auto prek nje na tem avtoradiu ne moreta zagnati. Kabel USB deluje.</string>
     <string name="carlink_diag_stereo_bt_maybe">Bluetooth avtoradia je morda ločen modul</string>
@@ -235,8 +236,10 @@
     <string name="carlink_diag_competing_ok">Ni druge aplikacije za projekcijo telefona</string>
     <string name="carlink_diag_competing_found">Nameščena je druga aplikacija za projekcijo telefona</string>
     <string name="carlink_diag_competing_body">%1$s lahko pred CarLinkom prevzame Bluetooth vašega telefona, USB ali povezavo Wi-Fi Direct. Če se CarLink ne more povezati, jo onemogočite. Če je Onemogoči sivo, jo prisilno ustavite in poskusite znova; morda se znova zažene z avtoradiem.</string>
+    <string name="carlink_diag_competing_car_link_body">%1$s: Car Link 2.0 zaseda modul Bluetooth avtoradia, zato se CarLink ne more povezati brezžično, dokler je vklopljen. Začasno ga ustavite: CarLink ga izklopi, ko se poveže, in ga nato znova vklopi.</string>
     <string name="carlink_diag_competing_zlink_body">%1$s lahko pred CarLinkom prevzame Bluetooth vašega telefona, USB ali povezavo Wi-Fi Direct. zLink avtoradia prevzame vrata USB, ko je priključen telefon: začasno ga ustavite. Znova ga lahko vklopite v Nastavitve › Povezava.</string>
     <string name="carlink_diag_pause_zlink">Začasno ustavi zLink</string>
+    <string name="carlink_diag_pause_car_link">Začasno ustavi Car Link 2.0</string>
     <string name="carlink_report_qr_with_log">Podrobnosti kot besedilo</string>
     <string name="carlink_report_qr_simple">Povezava do strani prijave</string>
     <string name="carlink_report_qr_body">Ta zaslon nima spletnega brskalnika. Kodo skenirajte s telefonom: odpre poročilo na GitHubu z izpolnjeno različico, tem zaslonom in napako.</string>

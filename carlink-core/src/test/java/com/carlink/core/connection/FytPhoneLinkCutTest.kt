@@ -259,6 +259,67 @@ class FytPhoneLinkCutTest {
         }
     }
 
+    private val androidAuto = SessionState.Active(iphone.copy(engine = Engine.ANDROID_AUTO), null, 1, SessionState.Phase.Starting)
+
+    @Test fun aLinkedSilentPhoneIsUnlinkedAndLinkedAgain() {
+        val h = Harness()
+        h.cut.onState(androidAuto, enabled = true)
+        h.cut.onPhoneState(2)
+        h.cut.relink()
+        assertEquals(listOf(true), h.sent)
+        assertTrue("owed while unlinked", h.flag.cut)
+        h.cut.relink() // under way: once
+        h.cut.onState(androidAuto.copy(connectedAt = 1L), enabled = true) // no early restore
+        assertEquals(listOf(true), h.sent)
+        assertEquals(listOf(FytPhoneLinkCut.RELINK_MILLIS), h.delays)
+        h.fireTimer()
+        assertEquals(listOf(true, false), h.sent)
+        assertFalse(h.flag.cut)
+    }
+
+    @Test fun aRelinkIsRestoredWithTheZLinkSwitchOffToo() {
+        val h = Harness()
+        h.cut.onState(androidAuto, enabled = false)
+        h.cut.onPhoneState(2)
+        h.cut.relink()
+        h.fireTimer()
+        assertEquals(listOf(true, false), h.sent)
+    }
+
+    @Test fun aPhoneThatIsNotLinkedIsCalledBack() {
+        val h = Harness()
+        h.cut.onState(androidAuto, enabled = true)
+        h.cut.onPhoneState(0)
+        h.cut.relink()
+        assertEquals(listOf(false), h.sent)
+        assertFalse(h.flag.cut)
+    }
+
+    @Test fun neverRelinksDuringACallWithoutAStateOrForCarPlay() {
+        for (state in listOf(null, 3, 4, 5)) {
+            val h = Harness()
+            h.cut.onState(androidAuto, enabled = true)
+            state?.let(h.cut::onPhoneState)
+            h.cut.relink()
+            assertTrue("$state", h.sent.isEmpty())
+        }
+        val h = Harness()
+        h.cut.onState(starting, enabled = true)
+        h.cut.onPhoneState(2)
+        h.cut.relink()
+        assertTrue(h.sent.isEmpty())
+    }
+
+    @Test fun aRefusedUnlinkOwesNothing() {
+        val h = Harness(answer = false)
+        h.cut.onState(androidAuto, enabled = true)
+        h.cut.onPhoneState(2)
+        h.cut.relink()
+        assertEquals(listOf(true), h.sent)
+        assertFalse(h.flag.cut)
+        assertTrue(h.timers.isEmpty())
+    }
+
     @Test fun nonFytUnitsGetNoLinkCut() {
         assertNull(FytHeadUnit.phoneLinkCutIf(fyt = false, mainServer = true, flag = Stored(true), send = { _, _ -> error("sent") }))
         assertNull(FytHeadUnit.phoneLinkCutIf(fyt = true, mainServer = false, flag = Stored(true), send = { _, _ -> error("sent") }))

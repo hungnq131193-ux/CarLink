@@ -51,6 +51,10 @@ add wireless for your stereo, tap **Report on GitHub** in Diagnostics (or **Shar
 [open an issue](https://github.com/hungnq131193-ux/CarLink/issues/new/choose)): the report says which kind
 of module it is. Details: [design/EXTERNAL_BLUETOOTH.md](../design/EXTERNAL_BLUETOOTH.md).
 
+**FYT stereo (such as WINCA), first time.** Install CarLink on the stereo only, not on the phone. Pair the phone
+in the stereo's own Bluetooth app. In Diagnostics tap **Pause Car Link 2.0**, then on Home open the phones list and
+tap your phone, or **New Android phone**. If it still waits, turn the phone's Bluetooth off and on.
+
 **Trying wireless Android Auto through the stereo's module (experimental).** Settings ›
 Connection › **Advanced** › **Wireless through the stereo's Bluetooth module (experimental)**
 (shown only on such stereos) lets Android Auto talk to the phone through the stereo's own module

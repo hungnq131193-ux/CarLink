@@ -80,8 +80,11 @@ class SystemEventReceiver : BroadcastReceiver() {
         // A guess, or evidence that disagrees: read the services again, so the next decision has fresh records.
         if (kind != PhoneKind.UNKNOWN && !sdpDone && (decision.weak || decision.contradicted)) runCatching { device.fetchUuidsWithSdp() }
         if (kind == PhoneKind.UNKNOWN) {
-            // No cached service records yet: ask once, and decide when the answer arrives.
-            if (!sdpDone) awaitSdp(context, device)
+            // No cached service records yet: ask once, and decide when the answer arrives. Never a car or a
+            // headset: with CarLink on the phone itself, a 12 s query at each link of the car's Bluetooth ran
+            // just as the phone's own Android Auto was starting over it (HONOR BRT-AN00, 2026-12-31).
+            if (!sdpDone && !decision.headUnit &&
+                KindEvidence.mayBePhone(runCatching { device.bluetoothClass?.majorDeviceClass }.getOrNull())) awaitSdp(context, device)
             return
         }
         act(context, device, kind)

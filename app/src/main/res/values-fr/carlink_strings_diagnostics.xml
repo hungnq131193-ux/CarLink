@@ -68,6 +68,7 @@
     <string name="carlink_diag_stereo_bt_external">L’autoradio a un Bluetooth à part</string>
     <!-- %1$s: the evidence, e.g. "a Bluetooth module service is running, the module's serial port". -->
     <string name="carlink_diag_stereo_bt_external_body">Détecté : %1$s. Les applications ne peuvent pas l’utiliser : CarPlay et Android Auto sans fil ne marchent pas encore sur cet autoradio. Utilisez un câble USB.</string>
+    <string name="carlink_diag_stereo_bt_module_body">Détecté : %1$s. Le sans fil passe par ce module (en test). Associez le téléphone dans les réglages Bluetooth de l’autoradio et mettez son Car Link 2.0 en pause s’il en a un. Un câble USB fonctionne aussi.</string>
     <!-- #154: the module's socket exists, but SELinux keeps apps from it (PortState.DENIED). -->
     <string name="carlink_diag_stereo_bt_external_denied_body">Détecté : %1$s. Android interdit aux applications d’utiliser ce Bluetooth : CarPlay et Android Auto sans fil ne marchent pas sur cet autoradio. Utilisez un câble USB.</string>
     <string name="carlink_diag_stereo_bt_maybe">L’autoradio a peut-être un Bluetooth à part</string>
@@ -227,8 +228,10 @@
     <string name="carlink_diag_competing_ok">Aucune autre application CarPlay ou Android Auto</string>
     <string name="carlink_diag_competing_found">Une autre application CarPlay ou Android Auto est installée</string>
     <string name="carlink_diag_competing_body">%1$s peut prendre le Bluetooth, l’USB ou le Wi-Fi Direct de votre téléphone avant CarLink. Si CarLink ne se connecte pas, désactivez cette application. Si Désactiver est grisé, appuyez sur Forcer l’arrêt et réessayez. Elle peut redémarrer avec l’autoradio.</string>
+    <string name="carlink_diag_competing_car_link_body">%1$s : Car Link 2.0 occupe le module Bluetooth de l’autoradio, donc CarLink ne peut pas se connecter sans fil tant qu’il est actif. Mettez-le en pause : CarLink le désactive en se connectant et le réactive ensuite.</string>
     <string name="carlink_diag_competing_zlink_body">%1$s peut prendre le Bluetooth, l’USB ou le Wi-Fi Direct de votre téléphone avant CarLink. zLink prend le port USB quand vous branchez un téléphone : mettez-le en pause. Vous pouvez le réactiver dans Paramètres › Connexion.</string>
     <string name="carlink_diag_pause_zlink">Mettre zLink en pause</string>
+    <string name="carlink_diag_pause_car_link">Mettre Car Link 2.0 en pause</string>
     <string name="carlink_report_qr_with_log">Détails en texte</string>
     <string name="carlink_report_qr_simple">Lien vers le signalement</string>
     <string name="carlink_report_qr_body">Cet écran n’a pas de navigateur. Scannez le code avec votre téléphone : le signalement s’ouvre sur GitHub, avec la version, l’écran et l’erreur déjà remplis.</string>

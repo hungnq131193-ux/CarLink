@@ -173,7 +173,7 @@ fun DiagnosticsScreen(vm: CarLinkViewModel, onBack: () -> Unit, openSettings: (S
         autoConnectEnabled = connection.autoConnectUsb || connection.autoConnectBluetooth,
         wirelessOnExternalBluetooth = connection.wirelessOnExternalBluetooth,
     )
-    val checks by produceState<List<CheckResult>?>(null, inputs, resumes) {
+    val checks by produceState<List<CheckResult>?>(null, inputs, resumes, connection.borrowStereoCarLink, connection.stereoCarLinkOff) {
         value = withContext(Dispatchers.Default) { Checks.sorted(Checks.evaluate(context, inputs)) }
     }
     val log = rememberConnectionLog()
@@ -220,6 +220,12 @@ fun DiagnosticsScreen(vm: CarLinkViewModel, onBack: () -> Unit, openSettings: (S
                         android.net.Uri.fromParts("package", fix.packageName, null)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
                 }.let { }
                 CheckFix.PauseZLink -> { vm.setPauseZLink(true); resumes += 1 }
+                // The checks are read again once it is paused; what went wrong is said in the dialog below.
+                CheckFix.PauseCarLink -> {
+                    // It takes seconds on a slow stereo, and longer while the stereo asks to allow debugging.
+                    android.widget.Toast.makeText(context, R.string.carlink_home_fix_pausing_car_link, android.widget.Toast.LENGTH_SHORT).show()
+                    vm.pauseCarLink()
+                }
                 is CheckFix.RequestPermissions ->
                     if (fix.permissions.isEmpty() || fix.permissions.any { it in asked }) vm.openAppSettings()
                     else {
@@ -242,6 +248,11 @@ fun DiagnosticsScreen(vm: CarLinkViewModel, onBack: () -> Unit, openSettings: (S
         value = withContext(Dispatchers.Default) { detectedDevices(context) }
     }
     DiagnosticsContent(DiagnosticsUi(home.link, home.connectedSince, attemptStartedAt, checks, log, health, detected), actions)
+    val stereoCarLink by vm.stereoCarLinkResult.collectAsStateWithLifecycle()
+    stereoCarLink?.let { result ->
+        com.carlink.app.ui.settings.StereoCarLinkDialog(result, off = connection.stereoCarLinkOff == true, onDismiss = vm::closeStereoCarLinkResult,
+            onOpenApp = { vm.closeStereoCarLinkResult(); vm.openAppDetails(Checks.STEREO_CAR_LINK) })
+    }
 }
 
 /**

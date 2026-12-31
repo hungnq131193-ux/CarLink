@@ -1,5 +1,6 @@
 package com.carlink.core.detect
 
+import android.bluetooth.BluetoothClass
 import com.carlink.core.core.Engine
 import com.carlink.core.core.PhoneKind
 import java.util.UUID
@@ -38,6 +39,10 @@ object KindEvidence {
      */
     fun isHeadUnit(uuids: Set<UUID>, majorClass: Int? = null): Boolean = PhoneClassifier.ANDROID_AUTO_BLUETOOTH_UUID in uuids &&
         (majorClass == PhoneClassifier.BLUETOOTH_MAJOR_AUDIO_VIDEO || HANDS_FREE_UNIT in uuids && HANDS_FREE_GATEWAY !in uuids)
+
+    /** Whether a device of this Bluetooth class can be a phone: a car, a headset or a watch never is. Null or none given: it may. */
+    fun mayBePhone(majorClass: Int?): Boolean = majorClass == null || majorClass == BluetoothClass.Device.Major.PHONE ||
+        majorClass == BluetoothClass.Device.Major.UNCATEGORIZED
 
     private val IPHONE_NAME = Regex("""iphone|ipad""", RegexOption.IGNORE_CASE)
     private val ANDROID_NAME = Regex(

@@ -3,7 +3,6 @@ package com.carlink.core.detect
 import android.Manifest
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothAdapter
-import android.bluetooth.BluetoothClass
 import android.bluetooth.BluetoothDevice
 import android.bluetooth.BluetoothManager
 import android.bluetooth.BluetoothProfile
@@ -315,8 +314,7 @@ class PhonesRepository(
         // A Bluetooth Low Energy-only device (a car's "CAR-BT BLE" key, a tag) has no hands-free or
         // RFCOMM: it was listed and woken as the Android phone (issue #18).
         if (runCatching { device.type }.getOrNull() == BluetoothDevice.DEVICE_TYPE_LE) return false
-        val major = runCatching { device.bluetoothClass?.majorDeviceClass }.getOrNull()
-        return major == null || major == BluetoothClass.Device.Major.PHONE || major == BluetoothClass.Device.Major.UNCATEGORIZED
+        return KindEvidence.mayBePhone(runCatching { device.bluetoothClass?.majorDeviceClass }.getOrNull())
     }
 
     private fun hasPermission() = Build.VERSION.SDK_INT < 31 ||

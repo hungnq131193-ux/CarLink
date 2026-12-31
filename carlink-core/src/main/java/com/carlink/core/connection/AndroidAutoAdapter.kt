@@ -125,6 +125,7 @@ class AndroidAutoAdapter internal constructor(
         val s = session ?: return@receiver
         if (kind == "PHONE_INFO") return@receiver learnPhone(s.plan, detail)
         if (kind == "WIFI_DIRECT_GROUP_FAILED") WifiDirectSupport.noteAndroidAutoGroupFailure(app, detail)
+        if (kind == "MODULE_PHONE_SILENT") return@receiver FytZLinkBridge.relinkPhone()
         deliver(s, s.tracker.onEvent(kind, detail, clock()))
     }
 

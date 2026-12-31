@@ -14,8 +14,8 @@ import com.carlink.core.core.Engine
  * installed, so CarLink cuts the link itself.
  *
  * Wired too: CarPlay carries calls and audio over the cable just as over Wi-Fi, FYT's link would show the
- * same call screen, and MainServer cuts for zLink's carplay_wired as well. Never for Android Auto: wireless
- * Android Auto needs the phone's hands-free link to this screen.
+ * same call screen, and MainServer cuts for zLink's carplay_wired as well. Never for a running Android Auto
+ * session: it needs the phone's hands-free link. Before one, [relink] makes that link again once.
  *
  * Two facts, kept apart because com.syu.ps relinks the phone by itself at every ACC-on and after a link loss
  * (fyt-system-apps.md §4), so CarLink never knows whether the link is cut right now:
@@ -99,6 +99,38 @@ internal class FytPhoneLinkCut(
         }
     }
 
+    /**
+     * Wireless Android Auto over the module: the phone opens Android Auto as its hands-free link comes up, so one
+     * that was linked before CarLink had the module's port is unlinked and linked again; one that is not linked is
+     * called back. Never during a call. The link is owed from the first command, so a kill or a failed restore
+     * still brings it back ([onState]).
+     */
+    fun relink() {
+        if (sending || flag.cut || latest?.first?.let(::carPlay) != null) return
+        when (phoneState) {
+            LINKED -> {
+                log("FYT: the phone is linked but silent; making its link again so that it opens Android Auto")
+                flag.cut = true
+                sending = true
+                send(true) { ok ->
+                    if (ok) schedule(RELINK_MILLIS) { sending = false; again() }
+                    else {
+                        sending = false
+                        flag.cut = false
+                        log("FYT: the stereo did not unlink the phone")
+                        again()
+                    }
+                }
+            }
+            DISCONNECTED -> {
+                log("FYT: no phone is linked to the stereo; asking it to link the last one")
+                flag.cut = true
+                again()
+            }
+            else -> log("FYT: the phone's link is left alone (stereo phone state ${phoneState ?: "unknown"})")
+        }
+    }
+
     private fun sendCut() {
         val wasOwed = flag.cut
         flag.cut = true // first, so a kill between the send and its answer still owes a restore
@@ -168,6 +200,9 @@ internal class FytPhoneLinkCut(
     companion object {
         /** Backoff for a failed restore: 10 s, 30 s, then every 60 s while it is owed. */
         val RETRY_MILLIS = longArrayOf(10_000, 30_000, 60_000)
+
+        /** How long [relink] leaves the phone unlinked: the phone has to see the link go. */
+        const val RELINK_MILLIS = 2_000L
 
         /** How long a link that came back is left before each further cut; no more cuts after the last. */
         val RECUT_MILLIS = longArrayOf(1_000, 5_000, 15_000)

@@ -105,6 +105,12 @@ object ExternalBtTransportPolicy {
         WirelessTiming.mark(phase, detail)
     }
 
+    /** The module listens, but no phone has opened Android Auto on it: the host may make the phone link again. */
+    fun reportPhoneSilent(route: Route) {
+        AppLog.i("NativeAA: [$route] the phone has not opened Android Auto on the module yet; asking for its Bluetooth link to be made again.")
+        HostIntegration.engineEvent(null, HostIntegration.EngineEvent.MODULE_PHONE_SILENT, "route=$route")
+    }
+
     /**
      * The module route cannot reach the module (no daemon, the serial port refused, the stock
      * FYT app holds it). The host fails the session with a reason that says to use USB.

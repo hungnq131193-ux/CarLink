@@ -18,6 +18,14 @@ class StereoCheckTextTest {
         assertEquals(R.string.carlink_diag_stereo_bt_ok_body, stereoBodyRes(StereoBluetooth.NONE, socketDenied = false))
     }
 
+    /** A WINCA stereo's Diagnostics said "apps can't use this module" next to the switch that uses it (2026-12-31). */
+    @Test fun aModuleRouteThatIsOnIsNotCalledImpossible() {
+        assertEquals(R.string.carlink_diag_stereo_bt_module_body, stereoBodyRes(StereoBluetooth.FYT_MODULE, socketDenied = false, moduleOn = true))
+        assertEquals(R.string.carlink_diag_stereo_bt_external_body, stereoBodyRes(StereoBluetooth.FYT_MODULE, socketDenied = false, moduleOn = false))
+        assertEquals(R.string.carlink_diag_stereo_bt_external_denied_body, stereoBodyRes(StereoBluetooth.FYT_MODULE, socketDenied = true, moduleOn = true))
+        assertEquals(R.string.carlink_diag_stereo_bt_maybe_body, stereoBodyRes(StereoBluetooth.LIKELY_FALSE_POSITIVE, socketDenied = false, moduleOn = true))
+    }
+
     /** #183: once sessions connected over one of the two Bluetooths, the check is fine and names it. */
     @Test fun aBluetoothThatConnectedIsFineAndNamed() {
         val report = previewStereoChecks(likely = false).first { it.id == CheckId.STEREO_BLUETOOTH }.stereo!!
