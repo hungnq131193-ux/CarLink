@@ -101,6 +101,11 @@ class CarLinkPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_USE_STEREO_BT, false)
         set(value) = prefs.edit().putBoolean(KEY_USE_STEREO_BT, value).apply()
 
+    /** The name an FYT stereo's module shows phones, as the stereo last reported it; "" until then. */
+    var stereoBluetoothName: String
+        get() = prefs.getString(KEY_STEREO_BT_NAME, null).orEmpty()
+        set(value) = prefs.edit().putString(KEY_STEREO_BT_NAME, value).apply()
+
     /**
      * "Wireless through the stereo's Bluetooth module (experimental)": where this stereo's
      * Bluetooth is an external module (detect/ExternalBluetoothProbe), CarLink stops blocking
@@ -133,6 +138,7 @@ class CarLinkPreferences(context: Context) {
         private const val KEY_TURN_BLUETOOTH_ON = "turn_bluetooth_on"
         private const val KEY_WIRELESS_EXTERNAL_BT = "wireless_on_external_bluetooth"
         private const val KEY_USE_ANDROID_BT = "use_android_bluetooth"
+        private const val KEY_STEREO_BT_NAME = "stereo_bluetooth_name"
         private const val KEY_USE_STEREO_BT = "use_stereo_bluetooth"
         private const val KEY_ROOT_MODE = "root_mode"
         private const val KEY_AUTO_CAR_HOTSPOT = "auto_car_hotspot"

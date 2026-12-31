@@ -35,12 +35,18 @@ object BlinkAutoLine {
         /** The phone closed the Android Auto channel on the module. */
         object ChannelClosed : Event()
 
+        /** CarLink: the module's own address, the answer to [ASK_ADDRESS]. */
+        object ModuleAddress : Event()
+
         /** One frame from the phone. */
         class Frame(val bytes: ByteArray) : Event()
 
         /** Anything else. Kept so the log can show it. */
         data class Other(val line: String) : Event()
     }
+
+    /** CarLink: asks the daemon for the module's own address (`DB<12 hex>`); changes nothing. */
+    const val ASK_ADDRESS = "AT#VE\r\n"
 
     /** One line from the daemon, CR/LF already stripped or not. */
     fun parse(raw: String): Event {
@@ -55,6 +61,7 @@ object BlinkAutoLine {
             val hex = line.substring(2)
             if (isHex(hex)) return Event.PhoneLinked(hex.chunked(2).joinToString(":").uppercase())
         }
+        if (line.startsWith("DB") && line.length == 14 && isHex(line.substring(2))) return Event.ModuleAddress // CarLink
         if (line.startsWith("ZB")) {
             // Any valid hex, even shorter than a WPP header: the handshake reads a byte stream, so
             // a frame split across two records must not lose its tail. Only idleReply needs whole

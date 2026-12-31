@@ -782,7 +782,6 @@ class CarLinkViewModel(application: Application) : AndroidViewModel(application)
         _connection.value = readConnection()
         phonesRepository.refresh()
         com.carlink.core.diagnostics.EventLog.add("CarLink", "Bluetooth: ${if (on) "this screen's own" else "the stereo's module"}")
-        com.carlink.core.connection.HandsFreeStandIn.refresh()
         // A start the other Bluetooth blocked or failed (picked from its failure card) goes ahead without another tap.
         session.onBluetoothChosen()
     }
@@ -795,7 +794,6 @@ class CarLinkViewModel(application: Application) : AndroidViewModel(application)
         _connection.value = readConnection()
         phonesRepository.refresh()
         com.carlink.core.diagnostics.EventLog.add("CarLink", "Always use the stereo's Bluetooth: ${if (on) "on" else "off"}")
-        com.carlink.core.connection.HandsFreeStandIn.refresh()
     }
     /**
      * "Switch the car hotspot on" (#36): Android's tethering call needs "Modify system settings",

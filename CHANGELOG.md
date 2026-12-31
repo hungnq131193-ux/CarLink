@@ -6,6 +6,16 @@ is what the in-app update popup shows.
 
 ## [Unreleased]
 
+## [1.2.6] - 2026-12-31
+
+Wireless Android Auto on FYT stereos (such as WINCA) now goes through the stereo's own Bluetooth, as the stereo's Car Link 2.0 does. Versions 1.2.3 to 1.2.5 used the screen's second Bluetooth (often named `carkit_bt`), and no phone answered there. Not yet confirmed on a stereo.
+
+- **Pair the phone with the stereo's own Bluetooth**, the one for calls, in the stereo's Bluetooth app, and leave calls on. `carkit_bt` is not needed: remove it on the phone.
+- **Car Link 2.0 can stay on, no ADB:** CarLink used to refuse the stereo's Bluetooth while Car Link 2.0 was enabled. It now opens it and checks whether anyone else is reading it. Only if so, it says the Bluetooth is busy: turn off the wireless connection inside Car Link 2.0.
+- **"This screen's Bluetooth" picked earlier:** if the phone stays silent there, CarLink changes to the stereo's Bluetooth by itself.
+- **Clearer help:** a phone that does not answer is told which Bluetooth name to pair with. The log says `blink answered 10 of 10` when the way is free.
+- **Removed:** the call answering added in 1.2.5. It could take the phone's calls away from the stereo's Bluetooth, which Android Auto needs.
+
 ## [1.2.5] - 2026-12-31
 
 Wireless Android Auto on FYT stereos (such as WINCA) whose phone says call audio is refused. From photos of the stereo; not yet confirmed on a stereo.

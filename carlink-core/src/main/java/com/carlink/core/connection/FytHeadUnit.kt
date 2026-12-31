@@ -55,6 +55,11 @@ internal class FytHeadUnit(context: Context) {
     private val btLog = BtUpdateLog { EventLog.add("CarLink", it) }
     private val btWatch = object : ModuleCallback.Stub() {
         override fun update(updateCode: Int, ints: IntArray?, floats: FloatArray?, strings: Array<String>?) {
+            if (updateCode == BtUpdateLog.LOCAL_NAME) strings?.firstOrNull()?.trim()?.takeIf { it.isNotEmpty() }?.let { name ->
+                val preferences = com.carlink.core.settings.CarLinkPreferences(app)
+                if (preferences.stereoBluetoothName != name) EventLog.add("CarLink", "FYT: the module's Bluetooth name is $name")
+                preferences.stereoBluetoothName = name
+            }
             btLog.update(updateCode, ints)
             val state = ints?.firstOrNull()?.takeIf { updateCode == BtUpdateLog.PHONE_STATE } ?: return
             Handler(Looper.getMainLooper()).post { FytZLinkBridge.onStereoPhoneState(state) } // binder thread here
@@ -296,8 +301,8 @@ internal class FytHeadUnit(context: Context) {
         /** com.syu.ps C_LINK_CUT: [1] cut the phone's HFP/A2DP, [0] reconnect the last phone. */
         private const val CMD_LINK_CUT = 13
         private const val LINK_CUT_TIMEOUT_MILLIS = 5_000L
-        /** Module 2 updates: 9 the hands-free phone state, 13 the play state (fyt-carlink.md §4b). */
-        private val BT_WATCHED = intArrayOf(BtUpdateLog.PHONE_STATE, BtUpdateLog.PLAY_STATE)
+        /** Module 2 updates: 9 the hands-free phone state, 13 the play state, 15 the module's own name (fyt-carlink.md §4b). */
+        private val BT_WATCHED = intArrayOf(BtUpdateLog.PHONE_STATE, BtUpdateLog.PLAY_STATE, BtUpdateLog.LOCAL_NAME)
 
         /** Null off FYT firmware, so other head units never see these calls. */
         fun createIfFyt(context: Context): FytHeadUnit? = if (HeadUnitDetector.isFyt) FytHeadUnit(context) else null
@@ -348,6 +353,7 @@ internal class BtUpdateLog(private val log: (String) -> Unit) {
         const val APP_ID = 0
         const val PHONE_STATE = 9
         const val PLAY_STATE = 13
+        const val LOCAL_NAME = 15
         const val MAX_LINES = 20
         private val NAMES = mapOf(
             APP_ID to "audio source APPID (0/$APP_ID)", // 1 radio, 2 phone, 3 Bluetooth music, 10 Android apps, 15 a projected call

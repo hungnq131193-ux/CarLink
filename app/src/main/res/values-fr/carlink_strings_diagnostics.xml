@@ -228,7 +228,7 @@
     <string name="carlink_diag_competing_ok">Aucune autre application CarPlay ou Android Auto</string>
     <string name="carlink_diag_competing_found">Une autre application CarPlay ou Android Auto est installée</string>
     <string name="carlink_diag_competing_body">%1$s peut prendre le Bluetooth, l’USB ou le Wi-Fi Direct de votre téléphone avant CarLink. Si CarLink ne se connecte pas, désactivez cette application. Si Désactiver est grisé, appuyez sur Forcer l’arrêt et réessayez. Elle peut redémarrer avec l’autoradio.</string>
-    <string name="carlink_diag_competing_car_link_body">%1$s : Car Link 2.0 occupe le module Bluetooth de l’autoradio, donc CarLink ne peut pas se connecter sans fil tant qu’il est actif. Mettez-le en pause : CarLink le désactive en se connectant et le réactive ensuite.</string>
+    <string name="carlink_diag_competing_car_link_body">%1$s : Car Link 2.0 partage le module Bluetooth de l’autoradio avec CarLink. Si CarLink le dit occupé, désactivez le sans-fil dans Car Link 2.0 ou mettez-le en pause.</string>
     <string name="carlink_diag_competing_zlink_body">%1$s peut prendre le Bluetooth, l’USB ou le Wi-Fi Direct de votre téléphone avant CarLink. zLink prend le port USB quand vous branchez un téléphone : mettez-le en pause. Vous pouvez le réactiver dans Paramètres › Connexion.</string>
     <string name="carlink_diag_pause_zlink">Mettre zLink en pause</string>
     <string name="carlink_diag_pause_car_link">Mettre Car Link 2.0 en pause</string>

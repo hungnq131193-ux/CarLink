@@ -16,6 +16,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import java.io.InputStream
 import java.io.OutputStream
+import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
 
@@ -66,6 +67,16 @@ class BlinkAaCarrier(
         internal fun askForPhone(openForMs: Long, asked: Boolean, phoneSeen: Boolean, sessionUp: Boolean): Boolean =
             !asked && !phoneSeen && !sessionUp && openForMs >= PHONE_SILENT_MS
 
+        /** CarLink: [portShared]'s questions, and the time between two of them and after the last. */
+        private const val PORT_ASKS = 10
+        private const val PORT_ASK_GAP_MS = 150L
+
+        /**
+         * CarLink: two readers on the port take turns, so of [asked] questions the other one gets about half the
+         * answers. One lost answer is not held against it. None at all: a daemon that does not know the question.
+         */
+        internal fun portShared(asked: Int, answered: Int): Boolean = answered in 1 until asked - 1
+
         /** How often the run loop looks at the flags the reader thread sets. */
         private const val POLL_MS = 200L
 
@@ -89,6 +100,9 @@ class BlinkAaCarrier(
     /** The port opened, or the phone linked for calls after that: Android Auto may follow at once. */
     @Volatile private var quietSince = 0L
 
+    /** CarLink: answers to [BlinkAutoLine.ASK_ADDRESS]. */
+    private val portAnswers = AtomicInteger(0)
+
     private var attempts = 0
     private var framesIn = 0
 
@@ -109,10 +123,13 @@ class BlinkAaCarrier(
             val opened = openChannel { why -> ended.set(why) } ?: continue
             channel = opened
             var announced = false
+            var shared: String? = null // CarLink
             try {
                 while (keepRunning() && !opened.isFinished) {
                     if (!announced && opened.portOpened) {
                         announced = true
+                        shared = sharedPort(opened) // CarLink
+                        if (shared != null) break
                         quietSince = now()
                         markOpen()
                     }
@@ -141,7 +158,9 @@ class BlinkAaCarrier(
                 channel = null
             }
             if (!keepRunning()) break
-            if (opened.portOpened) {
+            if (shared != null) {
+                refuse(BlinkRefusal.PORT_SHARED, shared) // CarLink
+            } else if (opened.portOpened) {
                 AppLog.i("NativeAA: [BLINK] bridge ended: ${ended.get() ?: "closed"}")
                 delay(REOPEN_DELAY_MS)
             } else {
@@ -168,13 +187,10 @@ class BlinkAaCarrier(
             return null
         }
         val stock = stockClient()
-        if (stock == StockCarLink.State.ENABLED) {
-            // Refused without su: nothing root could do would make the port safe to share.
-            refuse(BlinkRefusal.STOCK_CLIENT_ENABLED, "${StockCarLink.PACKAGE} is enabled")
-            return null
-        }
         // Anything the package manager cannot vouch for goes to the bridge, whose guard asks with root.
-        if (stock.allowsDirectOpen) {
+        // CarLink: an enabled Car Link too. It only reads the port while its own wireless connection is on (Revv runs
+        // beside it on a UIS8581A), and [sharedPort] finds out; refusing it here shut the only route of such stereos.
+        if (stock.allowsDirectOpen || stock == StockCarLink.State.ENABLED) {
             try {
                 openDirectly(onEnded)?.let { return it }
             } catch (_: DirectChannelStuck) {
@@ -190,6 +206,25 @@ class BlinkAaCarrier(
             refuse(BlinkRefusal.ROOT_DENIED, "could not run su: ${e.message}")
             null
         }
+    }
+
+    /**
+     * CarLink: why the port just opened cannot be used because another app reads it too, or null. Only a disabled
+     * Car Link needs no question: a force-stopped one may be back already.
+     */
+    private suspend fun sharedPort(open: BlinkAutoSerialChannel): String? {
+        val stock = stockClient()
+        if (stock == StockCarLink.State.DISABLED) return null
+        portAnswers.set(0)
+        repeat(PORT_ASKS) {
+            runCatching { open.sendCommand(BlinkAutoLine.ASK_ADDRESS) }
+            delay(PORT_ASK_GAP_MS)
+        }
+        delay(PORT_ASK_GAP_MS)
+        val answered = portAnswers.get()
+        ExternalBtTransportPolicy.step(WirelessTimeline.Phase.MODULE_REACHABLE,
+            "blink answered $answered of $PORT_ASKS (stock=$stock)")
+        return if (portShared(PORT_ASKS, answered)) "$answered of $PORT_ASKS answers arrived; ${StockCarLink.PACKAGE} is $stock" else null
     }
 
     private var lastStockState: StockCarLink.State? = null
@@ -324,6 +359,7 @@ class BlinkAaCarrier(
                     AppLog.d("NativeAA: [BLINK] [RX] unowned frame ${BlinkAutoLine.toHex(event.bytes)}")
                 }
             }
+            BlinkAutoLine.Event.ModuleAddress -> portAnswers.incrementAndGet() // CarLink
             is BlinkAutoLine.Event.Other -> AppLog.d("NativeAA: [BLINK] [RX] ${event.line}")
         }
     }

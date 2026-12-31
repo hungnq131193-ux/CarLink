@@ -236,7 +236,7 @@
     <string name="carlink_diag_competing_ok">Ni druge aplikacije za projekcijo telefona</string>
     <string name="carlink_diag_competing_found">Nameščena je druga aplikacija za projekcijo telefona</string>
     <string name="carlink_diag_competing_body">%1$s lahko pred CarLinkom prevzame Bluetooth vašega telefona, USB ali povezavo Wi-Fi Direct. Če se CarLink ne more povezati, jo onemogočite. Če je Onemogoči sivo, jo prisilno ustavite in poskusite znova; morda se znova zažene z avtoradiem.</string>
-    <string name="carlink_diag_competing_car_link_body">%1$s: Car Link 2.0 zaseda modul Bluetooth avtoradia, zato se CarLink ne more povezati brezžično, dokler je vklopljen. Začasno ga ustavite: CarLink ga izklopi, ko se poveže, in ga nato znova vklopi.</string>
+    <string name="carlink_diag_competing_car_link_body">%1$s: Car Link 2.0 si z aplikacijo CarLink deli modul Bluetooth avtoradia. Če CarLink javi, da je zaseden, v Car Link 2.0 izklopite brezžično povezavo ali ga začasno ustavite.</string>
     <string name="carlink_diag_competing_zlink_body">%1$s lahko pred CarLinkom prevzame Bluetooth vašega telefona, USB ali povezavo Wi-Fi Direct. zLink avtoradia prevzame vrata USB, ko je priključen telefon: začasno ga ustavite. Znova ga lahko vklopite v Nastavitve › Povezava.</string>
     <string name="carlink_diag_pause_zlink">Začasno ustavi zLink</string>
     <string name="carlink_diag_pause_car_link">Začasno ustavi Car Link 2.0</string>

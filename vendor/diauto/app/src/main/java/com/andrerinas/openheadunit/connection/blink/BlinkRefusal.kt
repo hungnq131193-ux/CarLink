@@ -12,6 +12,9 @@ enum class BlinkRefusal(val message: String) { // CarLink: English text, not ups
     /** The stock Car Link app is installed and enabled, and reads the same port. */
     STOCK_CLIENT_ENABLED("the stereo's own Car Link app (com.syu.carlink) is enabled and reads the same port; disable or force-stop it first"),
 
+    /** CarLink: the port opened, but part of the daemon's answers went to another reader. */
+    PORT_SHARED("the stereo's own Car Link app (com.syu.carlink) is reading the same port; turn off its wireless connection or force-stop it"),
+
     /** Car Link is disabled but still has a running process. */
     STOCK_CLIENT_RUNNING("the stereo's own Car Link app (com.syu.carlink) is off but still running; restart the stereo"),
 

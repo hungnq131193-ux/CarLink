@@ -260,6 +260,7 @@
     <string name="carlink_home_error_decoder_body">The phone connected, but the video chip couldn’t play the picture. A lighter one may work.</string>
     <string name="carlink_home_error_no_answer_title">Your phone didn’t answer</string>
     <string name="carlink_home_error_no_answer_body">Unlock it and check that its Bluetooth is on.</string>
+    <string name="carlink_home_error_no_answer_body_module">On the phone, pair with “%1$s” and leave calls on for it. Then try again.</string>
     <string name="carlink_home_error_bluetooth_title">Bluetooth connection failed</string>
     <string name="carlink_home_error_bluetooth_body">On your phone, turn Bluetooth off and on, then try again.</string>
     <!-- The stereo's Bluetooth is an external module apps cannot use (detect/ExternalBluetoothProbe). -->

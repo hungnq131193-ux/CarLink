@@ -253,6 +253,7 @@
     <string name="carlink_home_error_decoder_body">O celular conectou, mas o chip de vídeo não conseguiu mostrar a imagem. Uma mais leve pode funcionar.</string>
     <string name="carlink_home_error_no_answer_title">O celular não respondeu</string>
     <string name="carlink_home_error_no_answer_body">Desbloqueie-o e confira se o Bluetooth dele está ativado.</string>
+    <string name="carlink_home_error_no_answer_body_module">No celular, pareie com “%1$s” e deixe as chamadas ativadas nele. Depois tente de novo.</string>
     <string name="carlink_home_error_bluetooth_title">Falha na conexão Bluetooth</string>
     <string name="carlink_home_error_bluetooth_body">No celular, desative e reative o Bluetooth e tente de novo.</string>
     <!-- The stereo's Bluetooth is an external module apps cannot use (detect/ExternalBluetoothProbe). -->

@@ -9,6 +9,7 @@
     <string name="carlink_core_phone_of_maker">Móvil %1$s</string>
     <!-- After a phone's model in the list: the phone that connected last. -->
     <string name="carlink_core_last_used">último usado</string>
+    <string name="carlink_core_module_instead">El móvil no responde al Bluetooth de esta pantalla. Conectando por el Bluetooth del autorradio…</string>
     <string name="carlink_core_pairing_renew">El teléfono ha olvidado esta pantalla. Confirma la vinculación en el teléfono y aquí.</string>
     <string name="carlink_core_pairing_renew_failed">No se pudo vincular. Elimina esta vinculación en el teléfono y en esta pantalla, y vuelve a vincular.</string>
 </resources>

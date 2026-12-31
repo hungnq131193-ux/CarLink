@@ -220,6 +220,16 @@ class BlinkAutoSerialChannel internal constructor(
         AppLog.d("NativeAA: [BLINK] [TX] frame of ${frame.size} bytes")
     }
 
+    /** CarLink: one plain command to the daemon, line end included. */
+    @Throws(IOException::class)
+    fun sendCommand(command: String) {
+        if (isFinished) throw IOException("the $PORT bridge is closed")
+        synchronized(writeLock) {
+            sink.write(command.toByteArray(Charsets.US_ASCII))
+            sink.flush()
+        }
+    }
+
     fun close() {
         isFinished = true
         readerPid = null

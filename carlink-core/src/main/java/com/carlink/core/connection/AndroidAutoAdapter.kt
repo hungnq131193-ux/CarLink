@@ -126,8 +126,17 @@ class AndroidAutoAdapter internal constructor(
         if (kind == "PHONE_INFO") return@receiver learnPhone(s.plan, detail)
         if (kind == "WIFI_DIRECT_GROUP_FAILED") WifiDirectSupport.noteAndroidAutoGroupFailure(app, detail)
         if (kind == "MODULE_PHONE_SILENT") return@receiver FytZLinkBridge.relinkPhone()
-        if (kind == "HANDS_FREE_SILENT") return@receiver (s.plan.phoneAddress ?: s.plan.pokeAddress)?.let { PairingRenewal.renew(app, it) } ?: Unit
+        if (kind == "HANDS_FREE_SILENT") return@receiver (s.plan.phoneAddress ?: s.plan.pokeAddress)?.let(::silentPhone) ?: Unit
         deliver(s, s.tracker.onEvent(kind, detail, clock()))
+    }
+
+    /** The phone took this screen's hands-free link and said nothing: the stereo's module where it has one, else a new pairing. */
+    private fun silentPhone(address: String) {
+        if (!DeviceEnvironment.leaveSilentBluetooth(app, address)) return PairingRenewal.renew(app, address)
+        com.carlink.core.diagnostics.EventLog.add("CarLink", "the phone is silent over this screen's Bluetooth; going over the stereo's module")
+        android.widget.Toast.makeText(app, com.carlink.core.R.string.carlink_core_module_instead, android.widget.Toast.LENGTH_LONG).show()
+        // After this report: the restart ends the session that is being reported on.
+        handler.post { if (session != null) Connection.get(app).restartOverModule() }
     }
 
     /**

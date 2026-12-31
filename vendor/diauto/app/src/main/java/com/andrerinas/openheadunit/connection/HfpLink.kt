@@ -18,7 +18,7 @@ import java.io.OutputStream
  * wants a hands-free profile that reached connected, which only happens once this exchange finishes.
  * [HfpSlcInitiator] holds the walk, [HfpAtResponder] the answers.
  */
-object HfpLink { // CarLink: public, HandsFreeStandIn (carlink-core) answers with it between sessions
+internal object HfpLink {
 
     /** How far one channel got, readable after it ends (the caller cancels it). */
     class Progress {

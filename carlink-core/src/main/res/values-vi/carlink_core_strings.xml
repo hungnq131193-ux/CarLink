@@ -7,6 +7,7 @@
     <string name="carlink_core_phone_of_maker">Điện thoại %1$s</string>
     <string name="carlink_core_last_used">dùng gần nhất</string>
     <!-- A short message while CarLink replaces a pairing the phone no longer has. -->
+    <string name="carlink_core_module_instead">Điện thoại không trả lời Bluetooth của màn hình này. Đang kết nối qua Bluetooth của đầu xe…</string>
     <string name="carlink_core_pairing_renew">Điện thoại đã quên màn hình này. Hãy xác nhận ghép nối trên điện thoại và tại đây.</string>
     <string name="carlink_core_pairing_renew_failed">Chưa ghép nối được. Hãy xóa ghép nối cũ trên điện thoại và trên màn hình này, rồi ghép nối lại.</string>
 </resources>

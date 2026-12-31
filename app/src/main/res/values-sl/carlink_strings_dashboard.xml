@@ -256,6 +256,7 @@
     <string name="carlink_home_error_decoder_body">Telefon se je povezal, a video čip slike ni mogel predvajati. Lažja slika morda deluje.</string>
     <string name="carlink_home_error_no_answer_title">Telefon se ni odzval</string>
     <string name="carlink_home_error_no_answer_body">Odklenite ga in preverite, ali je Bluetooth vklopljen.</string>
+    <string name="carlink_home_error_no_answer_body_module">Na telefonu seznanite »%1$s« in zanj pustite vklopljene klice. Nato poskusite znova.</string>
     <string name="carlink_home_error_bluetooth_title">Povezava Bluetooth ni uspela</string>
     <string name="carlink_home_error_bluetooth_body">Na telefonu izklopite in znova vklopite Bluetooth, nato poskusite znova.</string>
     <!-- The stereo's Bluetooth is an external module apps cannot use (detect/ExternalBluetoothProbe). -->

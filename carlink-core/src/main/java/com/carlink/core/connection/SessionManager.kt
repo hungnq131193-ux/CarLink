@@ -885,6 +885,13 @@ class SessionManager(
         start(request)
     }
 
+    /** The running wireless request starts over, now that its Bluetooth is the stereo's module ([DeviceEnvironment.leaveSilentBluetooth]). */
+    internal fun restartOverModule() {
+        val request = (_state.value as? SessionState.Active)?.request?.takeIf { it.transport == Transport.WIRELESS } ?: return
+        note("${request.engine}: starting over through the stereo's module")
+        start(request)
+    }
+
     /**
      * "Use Wi-Fi Direct once": the failed or blocked wireless request starts again over Wi-Fi Direct. The saved
      * connection type stays, and applies again from the next request on.

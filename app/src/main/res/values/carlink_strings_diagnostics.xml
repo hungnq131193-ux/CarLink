@@ -232,7 +232,7 @@
     <string name="carlink_diag_competing_ok">No other phone-projection app</string>
     <string name="carlink_diag_competing_found">Another phone-projection app is installed</string>
     <string name="carlink_diag_competing_body">%1$s can take your phone’s Bluetooth, USB or the Wi-Fi Direct link before CarLink. If CarLink cannot connect, disable it. If Disable is grey, force-stop it and try again; it may start again with the stereo.</string>
-    <string name="carlink_diag_competing_car_link_body">%1$s: Car Link 2.0 holds the stereo’s Bluetooth module, so CarLink cannot connect through it. Pause Car Link 2.0, or pair the phone with this screen’s own Bluetooth: that needs no pause.</string>
+    <string name="carlink_diag_competing_car_link_body">%1$s: Car Link 2.0 shares the stereo’s Bluetooth module with CarLink. If CarLink says the module is busy, turn off wireless in Car Link 2.0, or pause it.</string>
     <string name="carlink_diag_competing_zlink_body">%1$s can take your phone’s Bluetooth, USB or the Wi-Fi Direct link before CarLink. The stereo’s zLink takes the USB port when a phone is plugged in: pause it. You can turn it back on in Settings › Connection.</string>
     <string name="carlink_diag_pause_zlink">Pause zLink</string>
     <string name="carlink_diag_pause_car_link">Pause Car Link 2.0</string>

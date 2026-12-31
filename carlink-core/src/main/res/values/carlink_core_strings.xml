@@ -10,6 +10,7 @@
     <!-- After a phone's model in the list: the phone that connected last. -->
     <string name="carlink_core_last_used">last used</string>
     <!-- A short message while CarLink replaces a pairing the phone no longer has. -->
+    <string name="carlink_core_module_instead">The phone does not answer this screen’s Bluetooth. Connecting through the stereo’s own Bluetooth…</string>
     <string name="carlink_core_pairing_renew">The phone has forgotten this screen. Confirm the pairing on the phone and here.</string>
     <string name="carlink_core_pairing_renew_failed">Pairing did not work. Remove this pairing on the phone and on this screen, then pair again.</string>
 </resources>

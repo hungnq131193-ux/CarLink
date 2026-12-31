@@ -696,7 +696,7 @@ internal fun heroCopy(mode: HomeMode, ui: HomeUi): Pair<String, String> {
         HomeMode.CONNECTED -> stringResource(R.string.carlink_home_connected_title, engine) to
             listOfNotNull(phoneName, sessionPathLabel(ui)).joinToString(" · ")
         HomeMode.FAILED -> failureCopy(link, ui.network, ui.wirelessUnavailable(Engine.ANDROID_AUTO), ui.stereoSocketDenied, ui.carLinkApp, ui.lightPicture,
-            failureActionsFor(ui).first())
+            failureActionsFor(ui).first(), ui.failedOverModule)
     }
 }
 
@@ -764,7 +764,7 @@ internal fun cableOnlyBodyRes(socketDenied: Boolean): Int =
 @Composable
 internal fun failureCopy(link: LinkState, network: com.carlink.app.ui.NetworkPreview? = null,
                          androidAutoBlocked: Boolean = false, socketDenied: Boolean = false, carLinkApp: Boolean = false,
-                         lightPicture: Boolean = false, main: FailureAction? = null): Pair<String, String> {
+                         lightPicture: Boolean = false, main: FailureAction? = null, overModule: Boolean = false): Pair<String, String> {
     if (link.problem == LinkProblem.SAME_WIFI_NOT_JOINED) wifiMismatch(network)?.let { (joined, saved) ->
         return stringResource(R.string.carlink_home_error_wifi_other_title, isolate(saved)) to
             stringResource(R.string.carlink_home_error_wifi_other_body, isolate(joined), isolate(saved))
@@ -778,6 +778,13 @@ internal fun failureCopy(link: LinkState, network: com.carlink.app.ui.NetworkPre
     }
     if (carLinkApp && link.problem == LinkProblem.EXTERNAL_MODULE)
         return stringResource(R.string.carlink_home_error_car_link_title) to stringResource(R.string.carlink_home_error_car_link_pause_body)
+    // The phone has to be linked to that module for calls; paired with this screen only, it never answers there.
+    if (overModule && link.engine == Engine.ANDROID_AUTO && link.problem == LinkProblem.PHONE_DID_NOT_ANSWER) {
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val name = remember(link) { com.carlink.core.settings.CarLinkPreferences(context).stereoBluetoothName }
+        return stringResource(title) to stringResource(R.string.carlink_home_error_no_answer_body_module,
+            isolate(name.ifEmpty { stringResource(R.string.carlink_choose_bt_module) }))
+    }
     if (needsWifiDetails(link.problem)) knownWifi(link.problem == LinkProblem.CAR_HOTSPOT_DETAILS_MISSING, network)?.let {
         return stringResource(R.string.carlink_home_error_wifi_details_title_named, isolate(it)) to stringResource(copyBody)
     }

@@ -142,7 +142,6 @@ object CarLinkCore {
             // FYT units: announce CarPlay sessions to MainServer as zLink (the wheel's voice and call keys).
             FytZLinkBridge.install(app)
             StereoCarLink.install(app)
-            HandsFreeStandIn.install(app)
             // The decoder probe for Automatic picture, so the first session does not pay for it.
             Thread({ runCatching { DeviceCapabilities.read(app) } }, "carlink-capabilities").apply {
                 priority = Thread.MIN_PRIORITY

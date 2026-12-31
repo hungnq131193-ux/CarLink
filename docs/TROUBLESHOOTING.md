@@ -51,21 +51,22 @@ add wireless for your stereo, tap **Report on GitHub** in Diagnostics (or **Shar
 [open an issue](https://github.com/hungnq131193-ux/CarLink/issues/new/choose)): the report says which kind
 of module it is. Details: [design/EXTERNAL_BLUETOOTH.md](../design/EXTERNAL_BLUETOOTH.md).
 
-**FYT stereo (such as WINCA), first time.** Install CarLink on the stereo only, not on the phone.
-Without ADB or root: open CarLink and pair the phone with this screen (Home › **New Android phone**); while Car Link
-2.0 is on, CarLink uses this screen's own Bluetooth by itself. The phone says the screen refused call audio? Remove the
-pairing on both, then pair again with CarLink open: the log should show `hands-free: ready for the phone`. Car Link 2.0 can stay on: while it connects, CarLink has the
-stereo's module let the phone go, and gives it back for calls when the picture is up. The log then shows
-`unlinking it so that it answers CarLink` and `hfp-slc-done`.
-Through the module instead (needs ADB or root): pair the phone in the stereo's own Bluetooth app. In Diagnostics tap **Pause Car Link 2.0**, then on Home open the phones list and
-tap your phone, or **New Android phone**. If it still waits, turn the phone's Bluetooth off and on.
+**FYT stereo (such as WINCA), first time.** Install CarLink on the stereo only, not on the phone. No ADB or root needed:
+1. Pair the phone in the stereo's own Bluetooth app (the one for calls) and leave calls on. Not with `carkit_bt`, the
+   screen's second Bluetooth: Android Auto gets no answer there.
+2. In CarLink, tap the phone or **New Android phone**. Car Link 2.0 can stay on. The log shows `blink answered 10 of 10`
+   when the stereo's Bluetooth is free, then `the phone opened the Android Auto channel`.
+3. CarLink says the stereo's Bluetooth is busy (`blink answered 5 of 10`)? Car Link 2.0 is reading it too: turn off its
+   wireless or automatic connection, or Force stop it, and tap Connect again.
+
+If it still waits, turn the phone's Bluetooth off and on.
 
 **Trying wireless Android Auto through the stereo's module (experimental).** Settings ›
 Connection › **Advanced** › **Wireless through the stereo's Bluetooth module (experimental)**
 (shown only on such stereos) lets Android Auto talk to the phone through the stereo's own module
 instead. It is on by default. It works on some stereos (see
 [stereos confirmed on a module route](../design/EXTERNAL_BLUETOOTH.md#stereos-confirmed-on-a-module-route));
-others are still untested. On an FYT stereo, first disable
+others are still untested. On an FYT stereo where CarLink says the Bluetooth is busy, disable
 the stereo's own **Car Link 2.0** app (`com.syu.carlink`): Settings › Connection › **Pause Car
 Link 2.0 only while connected** (off as CarLink connects, on again about 30 seconds after), or **Freeze the stereo's Car
 Link 2.0** (off for good). **Pause Car Link 2.0 and connect** is also on the screen that says the stereo's Bluetooth is busy.

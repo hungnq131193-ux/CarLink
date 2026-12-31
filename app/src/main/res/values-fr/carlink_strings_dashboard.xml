@@ -253,6 +253,7 @@
     <string name="carlink_home_error_decoder_body">Le téléphone est connecté, mais cet écran n’arrive pas à lire la vidéo. Une qualité d’image plus légère peut marcher.</string>
     <string name="carlink_home_error_no_answer_title">Votre téléphone n’a pas répondu</string>
     <string name="carlink_home_error_no_answer_body">Déverrouillez-le et vérifiez que son Bluetooth est activé.</string>
+    <string name="carlink_home_error_no_answer_body_module">Sur le téléphone, associez « %1$s » et laissez-y les appels activés. Puis réessayez.</string>
     <string name="carlink_home_error_bluetooth_title">La connexion Bluetooth a échoué</string>
     <string name="carlink_home_error_bluetooth_body">Sur votre téléphone, désactivez puis réactivez le Bluetooth, puis réessayez.</string>
     <!-- The stereo's Bluetooth is an external module apps cannot use (detect/ExternalBluetoothProbe). -->

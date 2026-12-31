@@ -198,6 +198,7 @@
     <string name="carlink_home_error_decoder_body">Điện thoại đã kết nối nhưng chip video không phát được hình. Hình nhẹ hơn có thể chạy được.</string>
     <string name="carlink_home_error_no_answer_title">Điện thoại không trả lời</string>
     <string name="carlink_home_error_no_answer_body">Mở khóa máy và kiểm tra Bluetooth đang bật.</string>
+    <string name="carlink_home_error_no_answer_body_module">Trên điện thoại, hãy ghép nối với “%1$s” và để bật Cuộc gọi cho thiết bị đó, rồi thử lại.</string>
     <string name="carlink_home_error_bluetooth_title">Kết nối Bluetooth không thành công</string>
     <string name="carlink_home_error_bluetooth_body">Trên điện thoại, tắt rồi bật lại Bluetooth, sau đó thử lại.</string>
     <string name="carlink_home_error_external_bt_title">Đầu xe này chưa dùng được không dây</string>

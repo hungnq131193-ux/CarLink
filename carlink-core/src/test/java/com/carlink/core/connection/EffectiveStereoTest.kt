@@ -123,10 +123,21 @@ class BluetoothChoiceTest {
         "Home choice=not chosen", "Always use the stereo's Bluetooth=off", "Wireless through the stereo's module=on",
         "probe FYT_MODULE -> FYT_MODULE", "Android Auto route=BLINK (module switch on)", "CarPlay=module FYT_RF_SERIAL")
 
-    // WINCA uis8581a, 2026-12-31: every try over the module was refused while Car Link 2.0 was on, even a chosen one.
-    @Test fun aModuleCarLink2HoldsGivesWayToThisScreensBluetooth() {
+    // WINCA uis8581a, 2026-12-31: this screen's Bluetooth never reached the phone, also while Car Link 2.0 was on.
+    @Test fun androidAutoGoesOverAnFytModuleFirst() {
+        val bonded = fyt(phoneBondedToAndroid = true)
+        assertEquals(StereoBluetooth.LIKELY_FALSE_POSITIVE, bonded.classification)
+        assertEquals(true, DeviceEnvironment.fytModuleFirst(Engine.ANDROID_AUTO, bonded, moduleOn = true))
+        assertEquals("CarPlay works over this screen's (#132)", false, DeviceEnvironment.fytModuleFirst(Engine.CARPLAY, bonded, moduleOn = true))
+        assertEquals("module switch off", false, DeviceEnvironment.fytModuleFirst(Engine.ANDROID_AUTO, bonded, moduleOn = false))
+        assertEquals(StereoBluetooth.FYT_MODULE, DeviceEnvironment.effective(false, false, bonded, BluetoothRoute.MODULE))
+        assertEquals("not back to a Bluetooth without an answer", null,
+            DeviceEnvironment.routeWorthTrying(Engine.ANDROID_AUTO, false, false, true, bonded, overModule = true, reachedBefore = null, pairedHere = true))
+    }
+
+    @Test fun aModuleCarLink2HoldsGivesWayForCarPlayOnly() {
         for (chosen in listOf(false, true)) assertHas(DeviceEnvironment.bluetoothChoice(false, chosen, true, fyt(), moduleHeld = true),
-            "probe FYT_MODULE -> NONE", "Android Auto route=NORMAL (Car Link 2.0 holds the module), CarPlay=this screen's Bluetooth")
+            "probe FYT_MODULE -> FYT_MODULE", "Android Auto route=BLINK (module switch on), CarPlay=this screen's Bluetooth")
         val on = com.andrerinas.openheadunit.connection.blink.StockCarLink.State.ENABLED
         val stopped = com.andrerinas.openheadunit.connection.blink.StockCarLink.State.STOPPED
         assertEquals(true, DeviceEnvironment.moduleHeld(StereoBluetooth.FYT_MODULE, mayPause = false) { on })
@@ -151,7 +162,7 @@ class BluetoothChoiceTest {
 
     @Test fun theLastSessionsBluetoothIsNamedAsTheReason() {
         assertHas(DeviceEnvironment.bluetoothChoice(false, false, true, fyt(phoneBondedToAndroid = true), { BluetoothRoute.MODULE }),
-            "probe LIKELY_FALSE_POSITIVE -> FYT_MODULE", "route=BLINK (a phone last connected over the module)", "CarPlay=module FYT_RF_SERIAL")
+            "probe LIKELY_FALSE_POSITIVE -> FYT_MODULE", "route=BLINK (FYT: phones reach Android Auto over the module)", "CarPlay=module FYT_RF_SERIAL")
         assertHas(DeviceEnvironment.bluetoothChoice(false, false, true, fyt(phoneBondedToAndroid = true), { BluetoothRoute.OWN }),
             "route=NORMAL (a phone last connected over this screen's Bluetooth)")
         assertHas(DeviceEnvironment.bluetoothChoice(false, false, true, fyt(phoneBondedToAndroid = true),
