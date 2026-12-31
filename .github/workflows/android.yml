@@ -1,0 +1,121 @@
+# Every push and pull request: resource check, all five unit-test suites, lint, and an APK to download.
+# On main, a version (versionName in app/build.gradle.kts) that has no release yet is published by itself.
+name: Build, test and release
+
+on:
+  push:
+    branches: ['**']
+    paths-ignore: ['**/*.md', 'docs/**', 'design/**']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: app, task: ':app:testDebugUnitTest' }
+          - { name: core, task: ':carlink-core:testDebugUnitTest' }
+          - { name: android-auto, task: ':androidauto:testGithubDebugUnitTest' }
+          - { name: carplay, task: ':carplay-shared:testDebugUnitTest :carplay-common:testDebugUnitTest' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: ./gradlew --continue ${{ matrix.task }}
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report-${{ matrix.name }}
+          path: '**/build/test-results/**/*.xml'
+          retention-days: 7
+
+  lint:
+    name: Resource check and lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/resource_collisions.py --check
+      - uses: ./.github/actions/setup
+      - run: ./gradlew :app:lintDebug
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: lint-report, path: 'app/build/reports/lint-results-debug.*', retention-days: 7 }
+
+  build:
+    name: Build APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      # Empty for pull requests from other forks: they get the debug APK only.
+      SIGNED: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - id: version
+        run: echo "version=$(sed -n 's/^ *versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts | head -1)" >> "$GITHUB_OUTPUT"
+      - name: Debug APK (pull request without the signing key)
+        if: env.SIGNED != 'true'
+        run: ./gradlew :app:assembleDebug && mkdir -p dist && cp app/build/outputs/apk/debug/*.apk dist/
+      - name: Signed release APKs
+        if: env.SIGNED == 'true'
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          # Optional: a tar.gz holding offline-mfi/identity.pk8 and offline-mfi/certificate.p7b. Without it
+          # the APK has no CarPlay accessory identity (docs/BUILDING.md).
+          CARPLAY_IDENTITY: ${{ secrets.CARPLAY_IDENTITY_BASE64 }}
+        run: |
+          export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/release.jks"
+          base64 -d <<<"$KEYSTORE" > "$ANDROID_KEYSTORE_PATH"
+          if [ -n "$CARPLAY_IDENTITY" ]; then
+            mkdir "$RUNNER_TEMP/carplay" && base64 -d <<<"$CARPLAY_IDENTITY" | tar xz -C "$RUNNER_TEMP/carplay"
+            export DIPLAY_AUTH_ASSETS_DIR="$RUNNER_TEMP/carplay"
+          else
+            echo "::warning::No CARPLAY_IDENTITY_BASE64 secret: CarPlay needs the stereo's own MFi chip in this APK"
+          fi
+          # No configuration cache: it would store the passwords on disk.
+          ./gradlew --no-configuration-cache :app:assembleRelease -Pcarlink.abiSplits=true
+          scripts/package_release.sh "${{ steps.version.outputs.version }}"
+      - uses: actions/upload-artifact@v4
+        with: { name: 'CarLink-${{ steps.version.outputs.version }}', path: dist/, if-no-files-found: error, retention-days: 30 }
+
+  release:
+    name: Publish the release
+    needs: [test, lint, build]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: 'CarLink-${{ needs.build.outputs.version }}', path: dist }
+      - run: |
+          set -euo pipefail
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "v$VERSION is out already; raise versionName to publish. This build's APK is in the run's artifacts." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          awk -v v="$VERSION" '$0 ~ "^## \\[" v "\\]" { on = 1; next } on && /^## / { exit } on' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md || { echo "::error::CHANGELOG.md has no section [$VERSION]"; exit 1; }
+          { echo; echo '<!-- more -->'; echo; sed "s|{{TAG}}|v$VERSION|g; s|{{APK}}|CarLink-$VERSION.apk|g" scripts/release-notes-footer.md; } >> notes.md
+          gh release create "v$VERSION" dist/*.apk dist/*.sha256 --target "$GITHUB_SHA" --title "CarLink VN $VERSION" --notes-file notes.md --latest

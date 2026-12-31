@@ -4,9 +4,9 @@ import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 
-/** Where CarLink's releases are published (built locally and uploaded; docs/RELEASING.md). */
+/** Where CarLink's releases are published (GitHub Actions; docs/RELEASING.md). */
 object ReleaseRepo {
-    const val OWNER_REPO = "F-e-n-y-x/CarLink"
+    const val OWNER_REPO = com.carlink.app.BuildConfig.GITHUB_REPO
     const val LATEST_URL = "https://api.github.com/repos/$OWNER_REPO/releases/latest"
     /** The newest releases, pre-releases included (drafts are visible only when signed in): the Beta channel. */
     const val LIST_URL = "https://api.github.com/repos/$OWNER_REPO/releases?per_page=20"

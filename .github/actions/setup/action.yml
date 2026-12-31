@@ -1,0 +1,21 @@
+name: Set up the Android build
+description: JDK 25, the SDK parts and NDKs the engines pin, and Gradle's cache
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v4
+      with: { distribution: temurin, java-version: '25' }
+    - uses: android-actions/setup-android@v3
+      with: { packages: platform-tools, log-accepted-android-sdk-licenses: false }
+    # Retried: sdkmanager downloads occasionally arrive corrupt on hosted runners.
+    - shell: bash
+      run: |
+        for attempt in 1 2 3; do
+          sdkmanager "platforms;android-36" "platforms;android-37.0" "platforms;android-37.1" "build-tools;35.0.0" "build-tools;36.0.0" \
+            "ndk;29.0.14206865" "ndk;28.2.13676358" "cmake;3.22.1" >/dev/null && exit 0
+          echo "sdkmanager attempt $attempt failed; retrying in 15 s" >&2
+          sleep 15
+        done
+        exit 1
+    - uses: gradle/actions/setup-gradle@v4
+      with: { cache-read-only: "${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/carlink-vn' }}" }

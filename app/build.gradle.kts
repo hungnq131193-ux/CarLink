@@ -147,9 +147,13 @@ android {
         // Releases: change versionName only. versionCode = major * 10000 + minor * 100 + patch
         // (1.0.0 → 10000, 1.2.3 → 10203), so minor and patch stay below 100. The in-app updater
         // (update/AppVersion.kt) and scripts/release.sh rely on it; docs/RELEASING.md.
-        versionName = "1.1.2"
+        versionName = "1.2.0"
         versionCode = carLinkVersionCode(versionName!!)
         buildConfigField("String", "LANGUAGES", "\"${carLinkLanguageTags.joinToString(",")}\"")
+        for ((field, property) in listOf("RELEASE_PACKAGE" to "carlink.applicationId", "GITHUB_REPO" to "carlink.githubRepo",
+            "RELEASE_CERT_SHA256" to "carlink.releaseCertSha256")) {
+            buildConfigField("String", field, "\"${providers.gradleProperty(property).get()}\"")
+        }
         buildConfigField("String", "DIPLAY_VERSION_NAME", "\"$diPlayVersionName\"")
         // Field builds for the performance loop (docs/perf/LEDGER.md): `-Pcarlink.field=<label>`
         // adds "-field-<label>" to the version and alternates experiment variants per session.
