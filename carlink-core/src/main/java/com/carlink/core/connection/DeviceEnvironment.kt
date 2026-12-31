@@ -167,14 +167,16 @@ class DeviceEnvironment(
         val device = bluetoothDevice(phoneAddress)
         val name = runCatching { device?.name }.getOrNull() ?: knownPhones.nameOf(phoneAddress)
         val uuids = runCatching { device?.uuids?.map { it.uuid }?.toSet() }.getOrNull().orEmpty()
+        // Without it a car's receiver passed for an Android phone here and was stored as one (HONOR BRT-AN00, 2026-12-31).
+        val majorClass = runCatching { device?.bluetoothClass?.majorDeviceClass }.getOrNull()
         val stored = knownPhones.kindFactOf(phoneAddress)
         val wrong = KindEvidence.wrongType(engine, stored, name, uuids, knownPhones.factsOf(phoneAddress).session)
-        val line = "$engine got no answer; phone type: ${KindEvidence.decide(stored, name, uuids).describe()}" +
+        val line = "$engine got no answer; phone type: ${KindEvidence.decide(stored, name, uuids, majorClass).describe()}" +
             (wrong?.let { "; may be ${it.likely} (${it.evidence}; ${if (it.strong) "strong" else "weak"}${if (it.explicit) ", the driver chose the type" else ""})" } ?: "")
         // Asked again at every retry: logged when something changed.
         if (typeLines.put(phoneAddress, line) != line) EventLog.add("CarLink", line)
         // What the phone shows now is kept with its own source; a stored guess gives way to it.
-        knownPhones.learn(phoneAddress, PhoneFacts.fromBluetooth(name, uuids))
+        knownPhones.learn(phoneAddress, PhoneFacts.fromBluetooth(name, uuids, majorClass))
         return wrong
     }
 

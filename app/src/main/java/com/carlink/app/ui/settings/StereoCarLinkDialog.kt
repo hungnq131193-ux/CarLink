@@ -18,7 +18,8 @@ internal fun stereoCarLinkCommand(off: Boolean) =
 
 /** What came of switching the stereo's Car Link 2.0, when it did not simply work. [off]: how the app is now. */
 @Composable
-internal fun StereoCarLinkDialog(result: StereoCarLink.Result, off: Boolean, onDismiss: () -> Unit, onOpenApp: () -> Unit) =
+internal fun StereoCarLinkDialog(result: StereoCarLink.Result, off: Boolean, onDismiss: () -> Unit, onOpenApp: () -> Unit,
+    onScreenBluetooth: () -> Unit) =
     com.carlink.app.ui.flow.FlowMaterial {
         val scheme = MaterialTheme.colorScheme
         val byHand = result == StereoCarLink.Result.NO_ACCESS || result == StereoCarLink.Result.REFUSED
@@ -41,10 +42,13 @@ internal fun StereoCarLinkDialog(result: StereoCarLink.Result, off: Boolean, onD
                     stereoCarLinkCommand(off))
             }, Modifier.verticalScroll(rememberScrollState()), color = scheme.onSurfaceVariant) },
             confirmButton = {
-                if (byHand) IonButton(stringResource(R.string.carlink_stereo_car_link_open), onOpenApp)
+                if (byHand && !off) IonButton(stringResource(R.string.carlink_home_use_screen_bt), onScreenBluetooth)
+                else if (byHand) IonButton(stringResource(R.string.carlink_stereo_car_link_open), onOpenApp)
                 else IonButton(stringResource(R.string.carlink_restore_error_ok), onDismiss)
             },
-            dismissButton = if (byHand) ({ GhostDismiss(onDismiss) }) else null,
+            dismissButton = if (byHand && !off) ({
+                com.carlink.app.ui.premium.GlassButton(stringResource(R.string.carlink_stereo_car_link_open), onOpenApp)
+            }) else if (byHand) ({ GhostDismiss(onDismiss) }) else null,
             containerColor = scheme.surfaceContainerHigh,
         )
     }

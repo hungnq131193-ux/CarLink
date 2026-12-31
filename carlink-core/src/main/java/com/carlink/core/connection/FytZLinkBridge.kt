@@ -92,12 +92,14 @@ object FytZLinkBridge {
         }
         // Also at start-up: a cut left by a killed process is restored while no CarPlay session runs.
         CoroutineScope(SupervisorJob() + Dispatchers.Main).launch {
-            Connection.get(app).state.collect { linkCut?.onState(it, preferences.actAsZLink) }
+            Connection.get(app).state.collect { linkCut?.onState(it, preferences.actAsZLink, ownBluetooth()) }
         }
     }
 
     /** Main thread only. */
     private var linkCut: FytPhoneLinkCut? = null
+
+    private fun ownBluetooth() = BluetoothRouteMemory.written == BluetoothRoute.OWN
 
     /** FYT ACC on ([HeadUnitSignals]): an owed restore of the stereo's phone link is tried at once. */
     fun onAccOn() {
@@ -123,7 +125,7 @@ object FytZLinkBridge {
         if (!installed) return
         val state = Connection.get(context).state.value
         follow(context.applicationContext, connectedCarPlay(state))
-        linkCut?.onState(state, on)
+        linkCut?.onState(state, on, ownBluetooth())
     }
 
     fun mainServerPresent(context: Context): Boolean =

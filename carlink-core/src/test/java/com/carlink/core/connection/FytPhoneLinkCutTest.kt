@@ -320,6 +320,53 @@ class FytPhoneLinkCutTest {
         assertTrue(h.timers.isEmpty())
     }
 
+    private val waiting = androidAuto.copy(phase = SessionState.Phase.Progress(1, 5, ProgressStage.WAITING_FOR_PHONE))
+
+    @Test fun theModuleLetsThePhoneGoUntilAndroidAutoHasItsPicture() {
+        for (zLink in listOf(true, false)) {
+            val h = Harness()
+            h.cut.onState(androidAuto, zLink, ownBluetooth = true)
+            h.cut.onPhoneState(2)
+            assertTrue("the route is not known yet", h.sent.isEmpty())
+            h.cut.onState(waiting, zLink, ownBluetooth = true)
+            assertEquals(listOf(true), h.sent)
+            assertTrue(h.flag.cut)
+            h.cut.onState(waiting.copy(attempt = 2), zLink, ownBluetooth = true) // still going down: once
+            assertEquals(listOf(true), h.sent)
+            h.cut.onPhoneState(0)
+            h.cut.onPhoneState(2) // the stereo linked it again
+            assertEquals(listOf(true, true), h.sent)
+            h.cut.onState(waiting.copy(phase = SessionState.Phase.Connected), zLink, ownBluetooth = true)
+            assertEquals("calls again", listOf(true, true, false), h.sent)
+            assertFalse(h.flag.cut)
+        }
+    }
+
+    @Test fun aFailedAndroidAutoTryGivesThePhoneBack() {
+        val h = Harness()
+        h.cut.onState(waiting, true, ownBluetooth = true)
+        h.cut.onPhoneState(2)
+        h.cut.onState(failed, true, ownBluetooth = true)
+        assertEquals(listOf(true, false), h.sent)
+    }
+
+    @Test fun thePhoneIsLeftOnTheModuleWhenItCarriesAndroidAutoInACallOrOverUsb() {
+        val usb = waiting.copy(request = waiting.request.copy(transport = Transport.USB))
+        for ((state, own, phone) in listOf(Triple(waiting, false, 2), Triple(waiting, true, 5), Triple(waiting, true, 0), Triple(usb, true, 2))) {
+            val h = Harness()
+            h.cut.onState(state, true, ownBluetooth = own)
+            h.cut.onPhoneState(phone)
+            assertTrue("$state $own $phone", h.sent.isEmpty())
+        }
+    }
+
+    @Test fun aPhoneThatKeepsComingBackIsUnlinkedThreeTimesAtMost() {
+        val h = Harness()
+        h.cut.onState(waiting, true, ownBluetooth = true)
+        repeat(6) { h.cut.onPhoneState(2); h.cut.onPhoneState(0) }
+        assertEquals(List(FytPhoneLinkCut.MAX_FREES) { true }, h.sent)
+    }
+
     @Test fun nonFytUnitsGetNoLinkCut() {
         assertNull(FytHeadUnit.phoneLinkCutIf(fyt = false, mainServer = true, flag = Stored(true), send = { _, _ -> error("sent") }))
         assertNull(FytHeadUnit.phoneLinkCutIf(fyt = true, mainServer = false, flag = Stored(true), send = { _, _ -> error("sent") }))

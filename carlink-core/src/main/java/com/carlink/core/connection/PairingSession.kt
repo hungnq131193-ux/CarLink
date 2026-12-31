@@ -101,14 +101,14 @@ class PairingSession(context: Context) {
     @SuppressLint("MissingPermission")
     private fun classify(device: BluetoothDevice, uuids: Set<java.util.UUID>) {
         val name = runCatching { device.name }.getOrNull()
+        val majorClass = runCatching { device.bluetoothClass?.majorDeviceClass }.getOrNull()
         val decision = PhoneClassifier.decideBluetooth(
-            PhoneClassifier.BluetoothDeviceInfo(device.address, name, uuids,
-                runCatching { device.bluetoothClass?.majorDeviceClass }.getOrNull()),
+            PhoneClassifier.BluetoothDeviceInfo(device.address, name, uuids, majorClass),
             knownPhones.kindFactOf(device.address),
         )
         com.carlink.core.diagnostics.EventLog.add("CarLink", "phone paired; type: ${decision.describe()}")
         // Kept with its real source (a service record or a name guess), so later, stronger evidence still wins.
-        knownPhones.learn(device.address, PhoneFacts.fromBluetooth(name, uuids))
+        knownPhones.learn(device.address, PhoneFacts.fromBluetooth(name, uuids, majorClass))
         _state.value = State.Paired(device.address, name, decision.kind)
     }
 

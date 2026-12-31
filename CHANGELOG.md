@@ -6,6 +6,15 @@ is what the in-app update popup shows.
 
 ## [Unreleased]
 
+## [1.2.3] - 2026-12-31
+
+Wireless Android Auto on FYT stereos (such as WINCA) without ADB, from a new log and photos of the stereo. Not yet confirmed on a stereo.
+
+- **No need to pause Car Link 2.0:** such a stereo has two Bluetooths, its own module and the screen's. Pair the phone with this screen's Bluetooth. While CarLink connects, it now asks the stereo to let the phone go from the module, so the phone can answer CarLink and Car Link 2.0 does not take it. When the picture is up, the phone goes back to the module for calls. Never during a call.
+- **Pause Car Link 2.0 without ADB or root:** Android lets no app stop another, so the message now offers **Use this screen's Bluetooth** instead.
+- **CarLink installed on the phone too:** after a failed try it saved the car as an Android phone and kept opening by itself. Fixed, and the wrong entry is removed the next time CarLink sees the car. The phone does not need CarLink.
+- **Shared logs** now say when a Bluetooth pairing is removed or fails, and Android's reason.
+
 ## [1.2.2] - 2026-12-31
 
 Wireless Android Auto on FYT stereos (such as WINCA) whose Bluetooth is a separate module. Not yet confirmed on a stereo.

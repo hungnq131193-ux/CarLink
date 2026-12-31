@@ -179,7 +179,7 @@
     <string name="carlink_diag_competing_ok">Không có ứng dụng chiếu điện thoại khác</string>
     <string name="carlink_diag_competing_found">Có ứng dụng chiếu điện thoại khác</string>
     <string name="carlink_diag_competing_body">%1$s có thể chiếm Bluetooth, USB hoặc Wi-Fi Direct của điện thoại trước CarLink. Nếu CarLink không kết nối được, hãy tắt ứng dụng đó. Nếu nút Tắt bị mờ, hãy buộc dừng rồi thử lại; nó có thể tự chạy lại cùng đầu xe.</string>
-    <string name="carlink_diag_competing_car_link_body">%1$s: Car Link 2.0 đang giữ mô-đun Bluetooth của đầu xe nên CarLink không kết nối không dây được khi nó còn bật. Hãy tạm dừng: CarLink tắt nó khi kết nối và bật lại sau đó.</string>
+    <string name="carlink_diag_competing_car_link_body">%1$s: Car Link 2.0 đang giữ mô-đun Bluetooth của đầu xe nên CarLink không kết nối qua mô-đun được. Hãy tạm dừng Car Link 2.0, hoặc ghép nối điện thoại với Bluetooth của chính màn hình này: cách này không cần tạm dừng.</string>
     <string name="carlink_diag_competing_zlink_body">%1$s có thể chiếm Bluetooth, USB hoặc Wi-Fi Direct của điện thoại trước CarLink. zLink của đầu xe chiếm cổng USB khi cắm điện thoại: hãy tạm dừng nó. Bạn có thể bật lại trong Cài đặt › Kết nối.</string>
     <string name="carlink_diag_pause_zlink">Tạm dừng zLink</string>
     <string name="carlink_diag_pause_car_link">Tạm dừng Car Link 2.0</string>

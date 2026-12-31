@@ -277,7 +277,8 @@ fun SettingsScreen(vm: CarLinkViewModel, onBack: () -> Unit, navigate: (Route) -
     val stereoCarLink by vm.stereoCarLinkResult.collectAsStateWithLifecycle()
     stereoCarLink?.let { result ->
         StereoCarLinkDialog(result, off = connection.stereoCarLinkOff == true, onDismiss = vm::closeStereoCarLinkResult,
-            onOpenApp = { vm.closeStereoCarLinkResult(); vm.openAppDetails(com.andrerinas.openheadunit.connection.blink.StockCarLink.PACKAGE) })
+            onOpenApp = { vm.closeStereoCarLinkResult(); vm.openAppDetails(com.andrerinas.openheadunit.connection.blink.StockCarLink.PACKAGE) },
+            onScreenBluetooth = { vm.closeStereoCarLinkResult(); vm.setUseAndroidBluetooth(true) })
     }
     if (askPasswords) BackupPasswordsDialog(onChoose = { include ->
         askPasswords = false

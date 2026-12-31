@@ -111,6 +111,8 @@ class PhoneClassifierEdgeCasesTest {
                 PhoneClassifier.classifyBluetooth(car, Fact(PhoneKind.ANDROID, FactSource.DRIVER)))
         }
         assertEquals(null, PhoneFacts.fromBluetooth("HONDA", receiver + handsFreeUnit).kind)
+        // Known by its class alone: a failed try stored it as an Android phone (HONOR BRT-AN00, 2026-12-31).
+        assertEquals(null, PhoneFacts.fromBluetooth("HONDA", receiver, 0x0400).kind)
         // A phone running CarLink publishes the receiver's records next to its own hands-free gateway.
         assertEquals(PhoneKind.ANDROID, PhoneClassifier.classifyBluetooth(bt("Work phone", receiver + handsFreeUnit + handsFree), null))
     }

@@ -395,7 +395,7 @@ private fun settingsEntries(): List<GalleryEntry> = listOf(
     },
     // Neither adb nor root: the steps by hand for the stereo's Car Link 2.0.
     GalleryEntry("settings", "stereo-car-link-by-hand", opensWindow = true) {
-        com.carlink.app.ui.settings.StereoCarLinkDialog(com.carlink.core.connection.StereoCarLink.Result.NO_ACCESS, off = false, onDismiss = {}, onOpenApp = {})
+        com.carlink.app.ui.settings.StereoCarLinkDialog(com.carlink.core.connection.StereoCarLink.Result.NO_ACCESS, off = false, onDismiss = {}, onOpenApp = {}, onScreenBluetooth = {})
     },
     GalleryEntry("settings", "connection-advanced") {
         SettingsContent(settingsPreviewUi().copy(rootAvailable = true), SettingsPreviewActions, onBack = {},

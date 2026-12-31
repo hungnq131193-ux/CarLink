@@ -68,10 +68,19 @@ class PhonesRepository(
             when (intent.action) {
                 BluetoothDevice.ACTION_ACL_CONNECTED -> address(intent)?.let { connected += KnownPhones.normalize(it) }
                 BluetoothDevice.ACTION_ACL_DISCONNECTED -> address(intent)?.let { connected -= KnownPhones.normalize(it) }
+                BluetoothDevice.ACTION_BOND_STATE_CHANGED -> logUnpaired(intent)
                 BluetoothAdapter.ACTION_STATE_CHANGED -> if (adapter?.isEnabled == true) queryConnected() else connected.clear()
             }
             refresh()
         }
+    }
+
+    /** A pairing that ends says who ended it (Android's hidden reason: 1 rejected key, 3 other side, 5 time, 9 removed here...). */
+    private fun logUnpaired(intent: Intent) {
+        if (intent.getIntExtra(BluetoothDevice.EXTRA_BOND_STATE, BluetoothDevice.ERROR) != BluetoothDevice.BOND_NONE) return
+        val paired = intent.getIntExtra(BluetoothDevice.EXTRA_PREVIOUS_BOND_STATE, BluetoothDevice.ERROR) == BluetoothDevice.BOND_BONDED
+        com.carlink.core.diagnostics.EventLog.add("CarLink", (if (paired) "Bluetooth pairing removed" else "Bluetooth pairing failed") +
+            " (reason ${intent.getIntExtra("android.bluetooth.device.extra.REASON", -1)})")
     }
 
     private val profileListener = object : BluetoothProfile.ServiceListener {
@@ -192,9 +201,13 @@ class PhonesRepository(
                 // Before learning from it, so the log shows what the new evidence met.
                 val decision = PhoneClassifier.decideBluetooth(info, knownPhones.kindFactOf(address))
                 logDecision(address, decision)
-                if (decision.headUnit) return@mapNotNull null
+                if (decision.headUnit) {
+                    // Up to 1.2.2 a failed try stored it as an Android phone, and once unpaired it kept opening CarLink.
+                    if (knownPhones.kindFactOf(address) != null) knownPhones.forget(address)
+                    return@mapNotNull null
+                }
                 knownPhones.rememberName(address, info.name)
-                knownPhones.learn(address, PhoneFacts.fromBluetooth(info.name, info.uuids))
+                knownPhones.learn(address, PhoneFacts.fromBluetooth(info.name, info.uuids, info.majorClass))
                 val btName = knownPhones.label(address, info.name?.takeIf { it.isNotBlank() }) ?: knownPhones.nameOf(address)
                 PairedPhone(
                     address = address,

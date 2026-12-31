@@ -101,7 +101,8 @@ data class PhoneFacts(
         private const val SESSION_FIELD = 5
 
         /** Bluetooth service UUIDs and the device name (a name is the phone's own text; as a type it is only a guess, KindEvidence). */
-        fun fromBluetooth(name: String?, uuids: Set<UUID>): PhoneFacts {
+        fun fromBluetooth(name: String?, uuids: Set<UUID>, majorClass: Int? = null): PhoneFacts {
+            if (KindEvidence.isHeadUnit(uuids, majorClass)) return PhoneFacts() // a car: nothing about it is a phone's
             val kind = KindEvidence.fromServices(uuids)?.let { Fact(it, FactSource.BLUETOOTH_UUID) }
                 ?: KindEvidence.fromClearName(name)?.let { Fact(it, FactSource.NAME) }
             // iAP2 without Android Auto's service: an Apple device, so the maker follows the UUID.

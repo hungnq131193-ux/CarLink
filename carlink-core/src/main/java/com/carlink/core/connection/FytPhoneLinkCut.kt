@@ -1,6 +1,8 @@
 package com.carlink.core.connection
 
 import com.carlink.core.core.Engine
+import com.carlink.core.core.Transport
+import com.carlink.core.settings.WirelessPath
 
 /**
  * While CarPlay runs on an FYT unit, the stereo's own Bluetooth phone link (com.syu.ps: HFP hands-free
@@ -16,6 +18,12 @@ import com.carlink.core.core.Engine
  * Wired too: CarPlay carries calls and audio over the cable just as over Wi-Fi, FYT's link would show the
  * same call screen, and MainServer cuts for zLink's carplay_wired as well. Never for a running Android Auto
  * session: it needs the phone's hands-free link. Before one, [relink] makes that link again once.
+ *
+ * Wireless Android Auto over this screen's own Bluetooth ([needsFreePhone]) is the other way round: Android Auto
+ * starts only once this screen is the phone's hands-free device, and a phone that gives that link to the stereo's
+ * module answers CarLink nothing (WINCA uis8581a, 2026-12-31: "hfp-slc-failed stage=BRSF"). So the module lets the
+ * phone go while CarLink reaches it, and gets it back as soon as the picture is up, for calls. This also keeps
+ * the stereo's own Car Link 2.0 from taking the phone, without switching that app off (no adb, no root).
  *
  * Two facts, kept apart because com.syu.ps relinks the phone by itself at every ACC-on and after a link loss
  * (fyt-system-apps.md §4), so CarLink never knows whether the link is cut right now:
@@ -56,10 +64,18 @@ internal class FytPhoneLinkCut(
     private var recuts = 0
     private var gaveUp = false
     private var cancelRecut: (() -> Unit)? = null
+    /** The current state is one for which the module has to let the phone go ([needsFreePhone]). */
+    private var freePhone = false
+    private var frees = 0
 
-    /** Every session state (main thread), and once at start-up; [enabled] is "Act as zLink for the stereo". */
-    fun onState(state: SessionState, enabled: Boolean) {
+    /** Every session state (main thread), and once at start-up; [enabled] is "Act as zLink for the stereo";
+     * [ownBluetooth]: the attempt goes over this screen's own Bluetooth, not the module. */
+    fun onState(state: SessionState, enabled: Boolean, ownBluetooth: Boolean = false) {
         latest = state to enabled
+        freePhone = ownBluetooth && needsFreePhone(state)
+        // Reported anew by the next session's watch: an old value could hide a call.
+        if (state !is SessionState.Active) phoneState = null
+        if (!freePhone) frees = 0
         if (!enabled || !connectedCarPlay(state)) {
             sentThisConnection = false
             cancelRecut()
@@ -67,6 +83,7 @@ internal class FytPhoneLinkCut(
             gaveUp = false
         }
         if (sending) return
+        if (freePhone) return considerFree()
         when (decide(state, flag.cut, sentThisConnection, enabled)) {
             Command.CUT -> {
                 cancelRetries()
@@ -131,6 +148,15 @@ internal class FytPhoneLinkCut(
         }
     }
 
+    /** The phone is linked to the module while CarLink needs it: unlinked, again if it came back, at most [MAX_FREES] times. */
+    private fun considerFree() {
+        if (!freePhone || sending || phoneState != LINKED || frees > 0 && !downSinceCut || frees >= MAX_FREES) return
+        frees++
+        log("FYT: the phone is linked to the stereo's module; unlinking it so that it answers CarLink ($frees of $MAX_FREES)")
+        cancelRetries()
+        sendCut()
+    }
+
     private fun sendCut() {
         val wasOwed = flag.cut
         flag.cut = true // first, so a kill between the send and its answer still owes a restore
@@ -153,6 +179,7 @@ internal class FytPhoneLinkCut(
         phoneState = state
         if (state == DISCONNECTED) downSinceCut = true
         if (state == LINKED) considerRecut() else cancelRecut() // dialling, ringing or talking: never cut a call
+        considerFree()
     }
 
     private fun relinked() = sentThisConnection && !sending && downSinceCut && phoneState == LINKED
@@ -194,7 +221,7 @@ internal class FytPhoneLinkCut(
 
     /** The latest state again: one that came while a command was on its way, or a retry. */
     private fun again() {
-        latest?.let { (state, enabled) -> onState(state, enabled) }
+        latest?.let { (state, enabled) -> onState(state, enabled, freePhone) }
     }
 
     companion object {
@@ -206,6 +233,15 @@ internal class FytPhoneLinkCut(
 
         /** How long a link that came back is left before each further cut; no more cuts after the last. */
         val RECUT_MILLIS = longArrayOf(1_000, 5_000, 15_000)
+
+        /** How often one connection attempt unlinks the phone from the module. */
+        const val MAX_FREES = 3
+
+        /** Wireless Android Auto that has not reached its picture, first or after a drop. */
+        fun needsFreePhone(state: SessionState): Boolean = state is SessionState.Active && state.phase != SessionState.Phase.Connected &&
+            state.phase != SessionState.Phase.Starting && // the route is only known once its settings are written
+            state.request.engine == Engine.ANDROID_AUTO && state.request.transport == Transport.WIRELESS &&
+            !state.request.selfMode && state.path != WirelessPath.HEADUNIT_SERVER
 
         /** com.syu.ps phone states (FinalBt PHONE_STATE_*): 0 not linked, 2 linked and idle; 3 dial, 4 ring, 5 talk. */
         private const val DISCONNECTED = 0

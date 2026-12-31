@@ -355,7 +355,8 @@ fun HomeScreen(vm: CarLinkViewModel, navigate: (Route) -> Unit,
     val frozen by vm.stereoCarLinkResult.collectAsStateWithLifecycle()
     frozen?.let { result ->
         com.carlink.app.ui.settings.StereoCarLinkDialog(result, off = connection.stereoCarLinkOff == true, onDismiss = vm::closeStereoCarLinkResult,
-            onOpenApp = { vm.closeStereoCarLinkResult(); actions.fix(LinkProblem.EXTERNAL_MODULE) })
+            onOpenApp = { vm.closeStereoCarLinkResult(); actions.fix(LinkProblem.EXTERNAL_MODULE) },
+            onScreenBluetooth = { vm.closeStereoCarLinkResult(); vm.setUseAndroidBluetooth(true) })
     }
     // A second USB phone: the floating overlay asks over any screen; without the overlay
     // permission Home asks itself.

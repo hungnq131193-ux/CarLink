@@ -35,7 +35,7 @@ Needs Android 7.1 or newer on the stereo.<br>
 
 - **Cài song song:** gói `vn.carlink.app`, khóa ký riêng, tự cập nhật từ kho này. Không cần gỡ CarLink gốc
   (`com.carlink.app`); chỉ nên mở một app chiếu tại một thời điểm.
-- **Car Link 2.0 của đầu xe FYT:** CarLink có thể chỉ *tạm dừng* nó khi đang kết nối rồi bật lại, thay vì phải tắt hẳn.
+- **Car Link 2.0 của đầu xe FYT:** không cần ADB: ghép nối điện thoại với Bluetooth của chính màn hình, CarLink tự ngắt điện thoại khỏi mô-đun của đầu xe khi kết nối (chưa xác nhận trên xe). Có ADB hoặc root, CarLink còn có thể *tạm dừng* Car Link 2.0 khi đang kết nối rồi bật lại.
   Cần ADB hoặc root trên đầu xe.
 - **Hình mặc định nhỏ hơn** để thấy nhiều nội dung hơn. Đổi ở Cài đặt › Hiển thị hoặc nút nổi.
 - **Tiếng Việt**, theo ngôn ngữ của đầu Android. Màn hình CarPlay / Android Auto theo ngôn ngữ của điện thoại.

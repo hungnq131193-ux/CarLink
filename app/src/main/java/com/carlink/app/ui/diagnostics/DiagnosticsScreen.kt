@@ -251,7 +251,8 @@ fun DiagnosticsScreen(vm: CarLinkViewModel, onBack: () -> Unit, openSettings: (S
     val stereoCarLink by vm.stereoCarLinkResult.collectAsStateWithLifecycle()
     stereoCarLink?.let { result ->
         com.carlink.app.ui.settings.StereoCarLinkDialog(result, off = connection.stereoCarLinkOff == true, onDismiss = vm::closeStereoCarLinkResult,
-            onOpenApp = { vm.closeStereoCarLinkResult(); vm.openAppDetails(Checks.STEREO_CAR_LINK) })
+            onOpenApp = { vm.closeStereoCarLinkResult(); vm.openAppDetails(Checks.STEREO_CAR_LINK) },
+            onScreenBluetooth = { vm.closeStereoCarLinkResult(); vm.setUseAndroidBluetooth(true) })
     }
 }
 
